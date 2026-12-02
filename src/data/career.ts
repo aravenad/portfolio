@@ -54,7 +54,7 @@ export const experiences: CareerEntry[] = withFrenchSpacing([
         contract: "CDI",
         period: "Mai – juin 2026",
         description:
-          "Masterisation et préparation du matériel informatique destiné au client grand compte Saint-Gobain, au sein du pôle technique. Configuration de matériels Lenovo, Microsoft, Honeywell et Cisco.",
+          "Masterisation et préparation du matériel informatique destiné au client Saint-Gobain, au sein du pôle technique. Configuration de matériels Lenovo, Microsoft, Honeywell et Cisco.",
       },
       {
         title: "Technicien diagnostic",
@@ -153,7 +153,7 @@ export const experiencesEn: CareerEntry[] = [
         contract: "Permanent contract",
         period: "May – June 2026",
         description:
-          "Imaged and prepared IT equipment for the key account Saint-Gobain, within the technical department. Configured Lenovo, Microsoft, Honeywell and Cisco hardware.",
+          "Imaged and prepared IT equipment for the client Saint-Gobain, within the technical department. Configured Lenovo, Microsoft, Honeywell and Cisco hardware.",
       },
       {
         title: "Diagnostic technician",

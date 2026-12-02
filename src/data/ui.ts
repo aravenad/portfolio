@@ -118,7 +118,7 @@ const fr = {
       paragraphs: [
         "La plupart de mes projets se sont déroulés en équipe, de deux à sept personnes, et j'en ai mené trois comme chef de projet. J'y ai appris à répartir le travail, à tenir des délais et à documenter mes choix pour que les autres puissent reprendre le code derrière moi.",
         "Plusieurs d'entre eux m'ont demandé de sortir du code : recueillir un besoin auprès d'un client, vulgariser un sujet technique pour un public qui ne l'est pas, ou rédiger en anglais un guide d'installation suffisamment précis pour être reproduit pas à pas.",
-        "Mon année chez Horizon Groupe m'a appris la rigueur d'un service technique : trois postes en un an, de la réception du matériel à sa préparation pour des clients grands comptes. En 2026, j'ai aussi repris seul trois anciens projets d'équipe : audit du code, tests avant chaque correction, puis finitions.",
+        "Mon année chez Horizon Groupe m'a appris la rigueur d'un service technique : trois postes en un an, de la réception du matériel à sa préparation pour de grandes entreprises. En 2026, j'ai aussi repris seul trois anciens projets d'équipe : audit du code, tests avant chaque correction, puis finitions.",
       ],
     },
   },
