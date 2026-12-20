@@ -26,7 +26,7 @@ test("les pages publiées ont leur traduction, leurs métadonnées et des liens 
   expect(redirects.get("/en/projects/developpement-application/")).toBe("/en/projects/musigma/");
   for (const [from, to] of redirects) expect(pages.has(to), from).toBe(true);
 
-  for (const route of ["/", "/projects/", "/legal/", "/accessibility/", "/sitemap/", "/colophon/"]) {
+  for (const route of ["/", "/projects/", "/legal/", "/accessibility/", "/sitemap/"]) {
     expect(pages.has(route), route).toBe(true);
   }
   const targets = new Set<string>();

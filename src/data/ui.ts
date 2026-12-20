@@ -374,7 +374,6 @@ const fr = {
     sitemap: "Plan du site",
     legal: "Mentions légales",
     accessibility: "Accessibilité",
-    colophon: "Comment ce site est fait",
   },
 };
 
@@ -689,7 +688,6 @@ const en = {
     sitemap: "Site map",
     legal: "Legal notice",
     accessibility: "Accessibility",
-    colophon: "How this site is built",
   },
 } satisfies Dictionary;
 

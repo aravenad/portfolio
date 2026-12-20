@@ -13,8 +13,6 @@ import Legal from "../../src/pages/legal.astro";
 import LegalEn from "../../src/pages/en/legal.astro";
 import Accessibility from "../../src/pages/accessibility.astro";
 import AccessibilityEn from "../../src/pages/en/accessibility.astro";
-import Colophon from "../../src/pages/colophon.astro";
-import ColophonEn from "../../src/pages/en/colophon.astro";
 import Sitemap from "../../src/pages/sitemap.astro";
 import SitemapEn from "../../src/pages/en/sitemap.astro";
 import NotFound from "../../src/pages/404.astro";
@@ -77,7 +75,6 @@ it.each([
 it.each([
   ["legal/", Legal], ["en/legal/", LegalEn],
   ["accessibility/", Accessibility], ["en/accessibility/", AccessibilityEn],
-  ["colophon/", Colophon], ["en/colophon/", ColophonEn],
   ["sitemap/", Sitemap], ["en/sitemap/", SitemapEn],
 ] as const)("les liens de /%s respectent la langue et la base", async (path, component) => {
   const { document } = await renderPage(component, { request: request(path) });

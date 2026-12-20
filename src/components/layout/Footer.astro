@@ -18,8 +18,8 @@ const pageLink = "whitespace-nowrap transition hover:text-zinc-200";
   le pied de page au lieu de garder l'ancien texte.
 
   Le pied de page reste une seule ligne : le plan du site, les mentions
-  légales, la déclaration d'accessibilité et « Comment ce site est fait » n'y
-  sont que des liens vers leurs pages (src/components/pages).
+  légales et la déclaration d'accessibilité n'y sont que des liens vers leurs
+  pages (src/components/pages).
 */}
 <footer transition:persist={`footer-${lang}`} class="page-enter border-t border-zinc-900 py-10" style="--index: 3">
   <Container
@@ -41,8 +41,6 @@ const pageLink = "whitespace-nowrap transition hover:text-zinc-200";
         <a href={localizedUrl("/legal", lang)} class={pageLink}>{t.footer.legal}</a>
         <span aria-hidden="true" class="mx-2 hidden text-zinc-700 lg:inline">·</span>
         <a href={localizedUrl("/accessibility", lang)} class={pageLink}>{t.footer.accessibility}</a>
-        <span aria-hidden="true" class="mx-2 hidden text-zinc-700 lg:inline">·</span>
-        <a href={localizedUrl("/colophon", lang)} class={pageLink}>{t.footer.colophon}</a>
       </span>
     </p>
 
