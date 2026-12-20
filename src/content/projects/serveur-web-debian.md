@@ -15,51 +15,42 @@ ac: ["AC13.02", "AC13.03", "AC13.04"]
 
 ## Contexte
 
-Projet individuel consistant à rédiger, en anglais, un guide d'installation
-d'un serveur Debian 12 équipé d'Apache, PostgreSQL et PHP. Le serveur devait être
-fonctionnel et interrogeable depuis la machine hôte. L'exercice associait
-administration système et rédaction technique.
+Projet individuel : rédiger en anglais le guide d'installation d'un serveur
+Debian 12 avec Apache, PostgreSQL et PHP, accessible depuis la machine hôte.
+L'exercice associait administration système et rédaction technique.
 
 ## Objectifs
 
-- Installer et configurer Apache pour servir des pages web.
-- Installer et configurer PostgreSQL pour la gestion des bases de données.
-- Installer et configurer PHP pour interroger la base depuis les pages web.
-- Vérifier que le serveur est accessible depuis la machine hôte.
-- Documenter chaque étape dans un guide rédigé en anglais.
+- Installer et configurer Apache, PostgreSQL et PHP pour servir des pages qui
+  interrogent la base.
+- Rendre le serveur accessible depuis la machine hôte.
+- Documenter chaque étape dans un guide en anglais.
 
 ## Réalisation
 
 ### Phase 1 : préparation
 
-Installation de QEMU/KVM pour l'émulation, téléchargement de l'ISO de
-Debian 12 et vérification de son intégrité, puis installation en mode
-graphique : langue, localisation, clavier, hostname, mot de passe root et
-création de l'utilisateur. Le partitionnement a été suivi de l'installation des
-utilitaires système standards, sans environnement graphique, et du
-chargeur de démarrage GRUB.
+Machine virtuelle sous QEMU/KVM, image de Debian 12 vérifiée, puis
+installation sans environnement graphique.
 
 ### Phase 2 : installation des services
 
-- **Apache** : installation via `apt-get install apache2`, démarrage,
-  vérification du statut du service et configuration de la redirection de port
-  pour y accéder depuis l'hôte.
-- **PostgreSQL** : installation via `apt-get install postgresql`, création d'un
-  utilisateur et d'une base, puis ouverture des connexions externes en
-  modifiant `postgresql.conf` et `pg_hba.conf`.
-- **PHP** : installation de `php`, `libapache2-mod-php` et `php-pgsql`, puis
-  création d'un fichier `info.php` pour valider la configuration.
+- **Apache** : installé, démarré, et rendu accessible depuis l'hôte par une
+  redirection de port.
+- **PostgreSQL** : un utilisateur et une base créés, puis les connexions
+  externes ouvertes dans `postgresql.conf` et `pg_hba.conf`.
+- **PHP** : installé avec le module Apache et le pilote PostgreSQL, puis
+  validé par une page `info.php`.
 
 ### Phase 3 : validation
 
-Accès au serveur Apache depuis l'hôte via `http://localhost:8080`, connexion à
-PostgreSQL depuis l'hôte et exécution de requêtes, puis gestion des bases via
-l'interface web phpPgAdmin. Chaque étape a été documentée par des captures
-d'écran et rédigée en anglais.
+Depuis l'hôte : le site sur `http://localhost:8080`, des requêtes sur
+PostgreSQL, puis la gestion des bases avec phpPgAdmin. Chaque étape est
+documentée par des captures d'écran.
 
 ## Résultats
 
-Le guide permet de reconstituer pas à pas un serveur Debian 12 complet, et le
-serveur obtenu sert des pages dynamiques interrogeant la base. Au-delà de
-l'administration système, ce projet m'a fait travailler la rédaction technique
-en anglais, où la moindre imprécision rend une étape irreproductible.
+Le guide permet de reconstruire pas à pas le serveur, qui sert des pages
+dynamiques interrogeant la base. Ce projet m'a fait travailler la rédaction
+technique en anglais, où la moindre imprécision rend une étape
+irreproductible.

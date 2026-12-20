@@ -31,80 +31,64 @@ learned:
 
 ## Context
 
-A first-year project, carried out in pairs from January 15 to 19, 2024 for the
-"Comparing algorithmic approaches" course unit. The client, a fictional one, was
-a news website that wanted to sort its articles by category automatically to
-make archiving easier, relying only on the associated dispatches.
-
-The university provided the program's skeleton in Java and two sets of
-dispatches from 2008: 500 for training and 500 for testing, a hundred per
-category.
+SAÉ 1.02 in the first year of my BUT, "Comparing algorithmic approaches", done
+in pairs from January 15 to 19, 2024. A fictional news site wanted to sort its
+articles by category based on the related news dispatches. The IUT provided
+the program's Java skeleton and two sets of 500 dispatches from 2008, one for
+training, one for testing.
 
 ## Goals
 
-- Assign each dispatch to one of five categories: environment-science,
+- Sort each dispatch into one of five categories: environment-science,
   culture, economy, politics and sports.
-- Write a lexicon of weighted words by hand for each category, then generate
-  these lexicons automatically from dispatches already classified.
-- Analyze the complexity of the algorithms and reduce the running time.
+- Write a lexicon of weighted words for each category by hand, then generate
+  them automatically.
+- Analyze the algorithms' complexity and reduce the running time.
 
 ## Implementation
 
 ### Phase 1: hand-written lexicons
 
 Each lexicon lists the words typical of a category, with a weight from 1 to 3:
-"match" or "player" for sports. A dispatch's score for a category is the sum of
-the weights of its words found in the lexicon, and the dispatch goes to the
-category with the highest score. We each wrote some of the lexicons, then the
-functions that load them, compute the scores and classify the dispatches.
+"match" or "player" for sports. A dispatch goes to the category whose words
+weigh the most in its text.
 
 ### Phase 2: automatic generation
 
-The program then builds the lexicons on its own. For a category, it collects
-the words of its dispatches, leaving out stop words ("the", "of", "with"…).
-Each word gains a point every time it appears in a dispatch of the category and
-loses one elsewhere, then this score is turned into a weight of 1, 2 or 3.
+The program then builds the lexicons on its own: each word gains a point every
+time it appears in a dispatch of the category and loses one elsewhere, and
+that score becomes a weight from 1 to 3. Stop words (the, of, with…) are left
+out.
 
 ### Phase 3: efficiency
 
-The brief asked us to measure the running time and improve it. We kept the
-lists sorted to search them by binary search, stored the stop words in a
-HashSet and computed the scores with a HashMap instead of a nested loop.
-Lexicon generation runs in one thread per category.
+To cut the running time, we used binary search in sorted lists, stored stop
+words in a HashSet, computed the scores with a HashMap and generated each
+lexicon in its own thread.
 
 ## 2026 rework
 
-In October 2026, I reworked the project on my own. The version handed in
-reported 98% of dispatches correctly classified, but it was evaluated on the
-very dispatches used to build its lexicons: on unseen dispatches, it dropped to
-74%. Its classification also used the lexicons from the previous run, because
-the threads were only started after the lexicons had been read.
+In October 2026, I took the project over on my own. The submitted version
+showed 98% accuracy, but it was evaluated on the dispatches used to build its
+lexicons: on unseen dispatches, it fell to 74%.
 
-- **Reliability**: training and testing on separate dispatches, threads waited
-  for before classification, accents read correctly on Windows, errors reported
-  instead of being ignored. The code is now a Maven project, covered by about
-  thirty JUnit 5 tests and checked by GitHub Actions.
-- **Efficiency**: an index of the lexicons and a word list sorted only once
-  bring the generation of the five lexicons down from 210 to 15 ms, and the
-  computation of the 2,500 scores from 560 to 5 ms, with identical results.
-- **Tuning**: the minimum word length and the weight thresholds are chosen by
-  cross-validation on the training dispatches only, among 10,140 combinations.
-  Keeping three-letter words brings back acronyms (GDP, PSG, GMO). The generated
-  lexicons go from 74 to 76% accuracy.
-- **Comparison**: I implemented other machine learning methods without a
-  library, evaluated with the same protocol. The best one is naive Bayes applied
-  to 3 to 6 letter chunks of the words, so that "footballeurs" looks like
-  "football": 78%.
+- **Reliability**: training and testing on separate dispatches, threads
+  awaited before classifying, errors reported instead of ignored. The project
+  moves to Maven, with about thirty JUnit 5 tests run by GitHub Actions.
+- **Efficiency**: generating the five lexicons drops from 210 to 15 ms, and
+  computing the 2,500 scores from 560 to 5 ms, with identical results.
+- **Tuning**: minimum word length and weight thresholds chosen by
+  cross-validation on the training dispatches alone. The generated lexicons go
+  from 74 to 76%.
+- **Comparison**: other learning methods, written without libraries and
+  evaluated with the same protocol. The best, naive Bayes on fragments of
+  words, reaches 78%.
 
 ## Results
 
 On the 500 test dispatches, the hand-written lexicons classify 58% correctly,
-the generated lexicons 76% and naive Bayes 78%. Every method tried ends up
-between 75 and 79%: the dispatches are short, 40 words on average, training
-relies on only 500 examples, and the categories overlap. A dispatch about GMOs
-voted on in the National Assembly, labeled environment-science, is just as much
-about politics.
-
-In 2024, the project taught me to make an algorithm faster. The rework taught
-me to check a good result before believing it: our 98% came from a flaw in the
-protocol, not from the quality of the lexicons.
+the generated lexicons 76% and naive Bayes 78%. Every method tops out at
+around 75 to 79%: the dispatches are short and the categories overlap. In
+2024, the project taught me to make an algorithm faster; the rework, to check
+a good result before believing it, since our 98% came from a flaw in the
+protocol.

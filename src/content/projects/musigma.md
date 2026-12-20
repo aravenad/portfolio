@@ -32,83 +32,72 @@ learned:
 
 ## Contexte
 
-Projet de fin de première année de BUT, mené d'avril à juin 2024. Cette
-« Méga SAÉ » réunissait quatre SAÉ : développer une application, explorer un
-problème par l'algorithmique, conduire un projet et organiser un travail
-d'équipe. Elle mobilisait aussi la conception, les interfaces, les graphes, les
-mathématiques, la communication et l'anglais, pour environ 100 heures de travail
-par étudiant, six rendus et trois présentations.
-
-Le sujet : concevoir et développer une application de bureau qui aide des
-organisateurs d'événements à piloter leur projet. Nous avons choisi les
-festivals de musique et appelé l'application **Musigma**.
+Projet de fin de première année de BUT, d'avril à juin 2024. Cette « Méga SAÉ
+» réunissait quatre SAÉ, du développement d'une application à l'organisation
+d'un travail d'équipe, pour environ 100 heures par étudiant. Le sujet : une
+application de bureau qui aide des organisateurs d'événements à piloter leur
+projet. Nous avons choisi les festivals de musique et appelé l'application
+**Musigma**.
 
 ## Objectifs
 
 - Créer un festival : dates, lieu, surface, prix de location et scènes.
 - Engager des artistes et planifier leurs représentations sans chevauchement.
-- Définir des types de tickets, avec leurs prix et leurs avantages.
-- Calculer les stocks nécessaires d'après les avantages des tickets vendus.
+- Définir des types de tickets, avec leurs prix et leurs avantages, et en
+  déduire les stocks nécessaires.
 - Simuler les recettes et trouver la vente de tickets la plus rentable.
 
 ## Réalisation
 
 ### Phase 1 : cadrage
 
-La [note de cadrage](https://github.com/aravenad/musigma/blob/master/conception/note-de-cadrage.pdf) posait les besoins fonctionnels, sous forme de cas
-d'utilisation classés par priorité, et les besoins non fonctionnels. Nous y
-avons analysé douze risques, de la mésentente dans l'équipe à la panne d'un
-outil, chacun noté avant et après atténuation, puis classés dans une matrice de
-criticité. Les rôles étaient répartis avec la méthode RACI. L'équipe
-communiquait sur Discord, planifiait sur Asana et partageait le code sur le
-GitLab de l'université.
+La [note de
+cadrage](https://github.com/aravenad/musigma/blob/master/conception/note-de-cadrage.pdf)
+classait les cas d'utilisation par priorité et notait douze risques avant et
+après atténuation, dans une matrice de criticité. Les rôles étaient répartis
+avec la méthode RACI.
 
 ### Phase 2 : conception
 
-Le [dossier de conception](https://github.com/aravenad/musigma/blob/master/conception/dossier-de-conception.pdf) décrivait chaque cas d'utilisation en détail, puis
-l'architecture en UML : diagrammes de classes, de séquence et d'objets. Le
-[document des interfaces](https://github.com/aravenad/musigma/blob/master/conception/conception-des-interfaces.pdf) partait de personas pour aboutir à des maquettes,
-vérifiées avec des critères ergonomiques. En parallèle, nous avons modélisé la
-vente des tickets comme un [programme linéaire](https://github.com/aravenad/musigma/blob/master/conception/optimisation-des-ventes.pdf) : sur notre exemple, vendre
-2 000 tickets VIP et 3 000 tickets standard rapporte au plus 205 000 €, un
-résultat trouvé graphiquement puis confirmé en R.
+Le [dossier de
+conception](https://github.com/aravenad/musigma/blob/master/conception/dossier-de-conception.pdf)
+détaillait les cas d'utilisation et l'architecture en UML ; le [document des
+interfaces](https://github.com/aravenad/musigma/blob/master/conception/conception-des-interfaces.pdf)
+menait des personas aux maquettes, vérifiées avec des critères ergonomiques.
+Nous avons aussi modélisé la vente des tickets comme un [programme
+linéaire](https://github.com/aravenad/musigma/blob/master/conception/optimisation-des-ventes.pdf)
+: sur notre exemple, elle rapporte au plus 205 000 €, un résultat trouvé
+graphiquement puis confirmé en R.
 
 ### Phase 3 : développement
 
-L'application est écrite en Java avec JavaFX, en MVC, et le planning
-s'appuie sur la bibliothèque CalendarFX. Nous avions d'abord réparti le travail
-par couche : deux camarades sur le modèle de données, un autre et moi sur les
-interfaces. Chaque partie attendait l'autre, ce qui a causé des retards, en
-plus d'une panne du GitLab et de bibliothèques incompatibles avec notre
-environnement. La programmation en binôme nous a ensuite donné une
-vision commune du code. Le projet s'est conclu le 21 juin 2024 par une démonstration, un
-pitch en anglais et la présentation de notre Lean Canvas.
+L'application est écrite en Java avec JavaFX, en MVC, et le planning s'appuie
+sur CalendarFX. Réparti par couche, le travail a pris du retard, chaque partie
+attendant l'autre ; la programmation en binôme nous a ensuite donné une vision
+commune du code. Le projet s'est conclu le 21 juin 2024 par une démonstration
+et un pitch en anglais.
 
 ## Reprise en 2026
 
-En octobre 2026, j'ai repris l'application seul pour la rendre conforme à notre
-dossier de conception. La version rendue en 2024 n'exécutait en réalité aucun
-de ses tests, n'avait pas d'écran pour les artistes, et son optimisation des
-ventes donnait un résultat faux.
+En octobre 2026, j'ai repris l'application seul pour la rendre conforme à
+notre conception : la version de 2024 n'exécutait aucun de ses tests, n'avait
+pas d'écran pour les artistes, et son optimisation des ventes donnait un
+résultat faux.
 
-- **La fiabilité** : les tests s'exécutent enfin, chaque défaut trouvé est
-  d'abord reproduit par un test, et SpotBugs et PMD analysent le code. Le projet
-  compte plus de 80 tests.
-- **Les fonctionnalités** : les cas d'utilisation prioritaires sont terminés.
-  Le festival a ses scènes et sa date de fin, les artistes leur écran, et le
-  planning refuse deux concerts en même temps sur la même scène. L'écran des
-  prévisions présente un bilan complet, et l'optimisation retrouve les
-  205 000 € de notre modèle.
-- **L'ergonomie** : thème sombre, zoom, aide contextuelle, infobulles,
-  raccourcis clavier et guide d'utilisation refait. L'application distribuable,
-  qui ne démarrait pas, fonctionne sous Windows, Linux et macOS.
+- **La fiabilité** : plus de 80 tests, qui s'exécutent enfin ; chaque défaut
+  est d'abord reproduit par un test, et SpotBugs et PMD analysent le code.
+- **Les fonctionnalités** : les cas prioritaires sont terminés. Le planning
+  refuse deux concerts en même temps sur la même scène, et l'optimisation
+  retrouve les 205 000 € du modèle.
+- **L'ergonomie** : thème sombre, zoom, aide contextuelle, raccourcis clavier
+  et guide refait. L'application distribuable, qui ne démarrait pas,
+  fonctionne sous Windows, Linux et macOS.
 
 ## Résultats
 
-Musigma couvre aujourd'hui tous les cas d'utilisation prioritaires de notre
-conception, de la création du festival à la prévision des recettes. Comme chef de projet,
-j'ai surtout retenu notre erreur d'organisation : répartir le travail par module
-complet, modèle, contrôleur et interface ensemble, aurait évité que chacun
-attende les autres. La reprise m'a appris à travailler sur un code que je
-n'avais pas entièrement écrit, en le sécurisant par des tests avant de le
-modifier.
+Musigma couvre tous les cas d'utilisation prioritaires de notre conception, de
+la création du festival à la prévision des recettes. Comme chef de projet,
+j'ai retenu notre erreur d'organisation : répartir le travail par module
+complet aurait évité que chacun attende les autres. La reprise m'a appris à
+sécuriser par des tests un code que je n'avais pas entièrement écrit, avant de
+le modifier.

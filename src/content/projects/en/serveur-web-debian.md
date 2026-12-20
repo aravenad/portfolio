@@ -15,50 +15,42 @@ ac: ["AC13.02", "AC13.03", "AC13.04"]
 
 ## Context
 
-An individual project: writing, in English, an installation guide for a Debian 12
-server running Apache, PostgreSQL and PHP. The server had to be working and
-reachable from the host machine. The exercise combined system administration
-and technical writing.
+An individual project: writing, in English, the installation guide for a
+Debian 12 server with Apache, PostgreSQL and PHP, reachable from the host
+machine. The exercise combined system administration and technical writing.
 
 ## Goals
 
-- Install and configure Apache to serve web pages.
-- Install and configure PostgreSQL to manage databases.
-- Install and configure PHP to query the database from web pages.
-- Check that the server is reachable from the host machine.
+- Install and configure Apache, PostgreSQL and PHP to serve pages that query
+  the database.
+- Make the server reachable from the host machine.
 - Document every step in a guide written in English.
 
 ## Implementation
 
 ### Phase 1: preparation
 
-I installed QEMU/KVM for emulation, downloaded the Debian 12 ISO and checked
-its integrity, then ran the graphical installer: language, locale, keyboard,
-hostname, root password and user creation. After partitioning, I installed the
-standard system utilities, without a desktop environment, and the GRUB boot
-loader.
+A QEMU/KVM virtual machine, a verified Debian 12 image, then an installation
+without a desktop environment.
 
 ### Phase 2: installing the services
 
-- **Apache**: installed it with `apt-get install apache2`, started it, checked
-  the service status and set up port forwarding to reach it from the host.
-- **PostgreSQL**: installed it with `apt-get install postgresql`, created a user
-  and a database, then opened external connections by editing
-  `postgresql.conf` and `pg_hba.conf`.
-- **PHP**: installed `php`, `libapache2-mod-php` and `php-pgsql`, then created
-  an `info.php` file to validate the configuration.
+- **Apache**: installed, started, and made reachable from the host through
+  port forwarding.
+- **PostgreSQL**: a user and a database created, then external connections
+  opened in `postgresql.conf` and `pg_hba.conf`.
+- **PHP**: installed with the Apache module and the PostgreSQL driver, then
+  validated with an `info.php` page.
 
 ### Phase 3: validation
 
-From the host, I reached the Apache server at `http://localhost:8080`,
-connected to PostgreSQL and ran queries, then managed the database through the
-phpPgAdmin web interface. Every step was documented in English, with
+From the host: the site at `http://localhost:8080`, queries on PostgreSQL,
+then database management with phpPgAdmin. Every step is documented with
 screenshots.
 
 ## Results
 
-The guide makes it possible to rebuild a complete Debian 12 server step by
-step, and the resulting server serves dynamic pages that query the database.
-Beyond system administration, this project made me practice technical writing
-in English, where the slightest imprecision makes a step impossible to
-reproduce.
+The guide makes it possible to rebuild the server step by step, and the server
+serves dynamic pages that query the database. This project made me practice
+technical writing in English, where the slightest imprecision makes a step
+impossible to reproduce.

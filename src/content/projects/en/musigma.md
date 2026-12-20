@@ -32,78 +32,67 @@ learned:
 
 ## Context
 
-An end-of-first-year project, run from April to June 2024. This "Mega SAÉ"
-combined four course projects: developing an application, exploring a problem
-through algorithms, running a project and organizing teamwork. It also drew on
-design, user interfaces, graph theory, mathematics, communication and English,
-for about 100 hours of work per student, six deliverables and three
-presentations.
-
-The brief: design and build a desktop application that helps event organizers
-run their project. We chose music festivals and named the application
-**Musigma**.
+An end-of-first-year BUT project, from April to June 2024. This "Mega SAÉ"
+combined four course projects, from developing an application to organizing
+teamwork, for about 100 hours per student. The brief: a desktop application
+that helps event organizers run their project. We chose music festivals and
+named the application **Musigma**.
 
 ## Goals
 
 - Create a festival: dates, venue, area, rental price and stages.
 - Book artists and schedule their performances without overlaps.
-- Define ticket types, with their prices and perks.
-- Work out the stock needed from the perks of the tickets sold.
+- Define ticket types, with their prices and perks, and work out the stock
+  needed.
 - Simulate revenue and find the most profitable ticket sales.
 
 ## Implementation
 
 ### Phase 1: framing
 
-The [project charter](https://github.com/aravenad/musigma/blob/master/conception/note-de-cadrage.pdf) set out the functional requirements, as use cases ranked by
-priority, and the non-functional ones. We analyzed twelve risks in it, from
-disagreements within the team to a tool going down, each scored before and
-after mitigation, then ranked in a criticality matrix. Roles were assigned with
-the RACI method. The team talked on Discord, planned on Asana and shared the
-code on the university's GitLab.
+The [project
+charter](https://github.com/aravenad/musigma/blob/master/conception/note-de-cadrage.pdf)
+ranked the use cases by priority and scored twelve risks before and after
+mitigation, in a criticality matrix. Roles were assigned with the RACI method.
 
 ### Phase 2: design
 
-The [design document](https://github.com/aravenad/musigma/blob/master/conception/dossier-de-conception.pdf) described each use case in detail, then the architecture in
-UML: class, sequence and object diagrams. The [user interface document](https://github.com/aravenad/musigma/blob/master/conception/conception-des-interfaces.pdf) went from
-personas to mockups, checked against usability criteria. In parallel, we
-modeled ticket sales as a [linear program](https://github.com/aravenad/musigma/blob/master/conception/optimisation-des-ventes.pdf): in our example, selling 2,000 VIP and
-3,000 standard tickets brings in at most €205,000, a result found graphically
-and then confirmed in R.
+The [design
+document](https://github.com/aravenad/musigma/blob/master/conception/dossier-de-conception.pdf)
+detailed the use cases and the UML architecture; the [user interface
+document](https://github.com/aravenad/musigma/blob/master/conception/conception-des-interfaces.pdf)
+went from personas to mockups, checked against ergonomic criteria. We also
+modeled ticket sales as a [linear
+program](https://github.com/aravenad/musigma/blob/master/conception/optimisation-des-ventes.pdf):
+in our example, they bring in at most €205,000, a result found graphically,
+then confirmed in R.
 
 ### Phase 3: development
 
-The application is written in Java with JavaFX, following MVC, and the schedule
-relies on the CalendarFX library. We first split the work by layer: two
-teammates on the data model, another one and I on the user interfaces. Each part
-kept waiting for the other, which caused delays, on top of a GitLab outage and
-libraries incompatible with our setup. Pair programming then gave us a shared
-view of the code. The project ended on June 21, 2024 with a demo, a pitch in
-English and the presentation of our Lean Canvas.
+The application is written in Java with JavaFX, using MVC, and the schedule
+relies on CalendarFX. Split by layer, the work fell behind, each part waiting
+for the other; pair programming then gave us a shared view of the code. The
+project ended on June 21, 2024 with a demo and a pitch in English.
 
 ## 2026 rework
 
-In October 2026, I reworked the application on my own to match our design
-document. The version handed in in 2024 did not actually run any of its tests,
-had no screen for artists, and its sales optimization gave a wrong result.
+In October 2026, I took the application over on my own to bring it in line
+with our design: the 2024 version ran none of its tests, had no screen for
+artists, and its sales optimization gave a wrong result.
 
-- **Reliability**: the tests finally run, every bug found is first reproduced
-  by a test, and SpotBugs and PMD analyze the code. The project has more than
-  80 tests.
-- **Features**: the priority use cases are complete. The festival has its
-  stages and an end date, artists have their own screen, and the schedule
-  refuses two concerts at the same time on the same stage. The forecast screen
-  shows a full balance sheet, and the optimization finds the €205,000 of our
-  model.
-- **Usability**: dark theme, zoom, contextual help, tooltips, keyboard
-  shortcuts and a rewritten user guide. The distributable application, which
-  did not start, now runs on Windows, Linux and macOS.
+- **Reliability**: more than 80 tests, which finally run; each bug is first
+  reproduced by a test, and SpotBugs and PMD analyze the code.
+- **Features**: the priority use cases are done. The schedule refuses two
+  concerts at the same time on the same stage, and the optimization finds the
+  model's €205,000 again.
+- **Usability**: dark theme, zoom, contextual help, keyboard shortcuts and a
+  rewritten user guide. The packaged application, which wouldn't start, runs
+  on Windows, Linux and macOS.
 
 ## Results
 
-Musigma now covers every priority use case of our design, from creating the
+Musigma covers every priority use case of our design, from creating the
 festival to forecasting revenue. As project manager, I learned from our
-organizational mistake: splitting the work by complete module, with model,
-controller and interface together, would have kept everyone from waiting on the
-others. The rework taught me to work on code I had not entirely written, making
-it safe with tests before changing it.
+organizational mistake: splitting the work by complete module would have kept
+everyone from waiting on each other. The rework taught me to secure code I
+hadn't entirely written with tests before changing it.
