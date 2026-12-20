@@ -166,9 +166,6 @@ const fr = {
     viewer: {
       label: "Capture agrandie",
       open: "Agrandir l'image",
-      zoomIn: "Zoomer",
-      zoomOut: "Dézoomer",
-      level: "Niveau de zoom",
       close: "Fermer",
     },
     sections: {
@@ -205,15 +202,6 @@ const fr = {
     title: "Me contacter",
     description:
       `Je recherche un stage de 10 à 12 semaines, du ${datesFr.start} au ${datesFr.end}, prolongeable jusqu'au ${datesFr.extendedTo}, pour valider ma deuxième année de BUT Informatique. Idéalement à Grenoble, mais je peux aussi me déplacer dans les environs. Une question, une opportunité ? Écrivez-moi.`,
-    email: "Envoyer un e-mail",
-    /*
-     * Pour qui n'a pas de client mail configuré : le lien `mailto:` n'ouvre
-     * alors rien. `copy` nomme le bouton, `copied` l'annonce une fois l'adresse
-     * copiée, et `copyFailed` précède l'adresse quand la copie est refusée.
-     */
-    copy: "Copier l'adresse e-mail",
-    copied: "Adresse copiée",
-    copyFailed: "Copie impossible, l'adresse :",
     cv: "Télécharger mon CV",
     github: "Voir mon GitHub",
     linkedin: "Voir mon LinkedIn",
@@ -232,7 +220,6 @@ const fr = {
 
   toc: { title: "Sur cette page" },
 
-  readMore: { more: "Lire la suite", less: "Réduire" },
 
   legal: {
     title: "Mentions légales",
@@ -339,7 +326,6 @@ const fr = {
       after: "pour le signaler et l'obtenir sous une autre forme.",
     },
   },
-  backToTop: "Revenir en haut de la page",
   /**
    * Le plan du site, une page à part entière : le RGAA le définit comme une
    * page (critères 12.3 et 12.4), et une page se partage et s'audite.
@@ -498,9 +484,6 @@ const en = {
     viewer: {
       label: "Enlarged screenshot",
       open: "Enlarge the image",
-      zoomIn: "Zoom in",
-      zoomOut: "Zoom out",
-      level: "Zoom level",
       close: "Close",
     },
     sections: {
@@ -537,10 +520,6 @@ const en = {
     title: "Contact me",
     description:
       `I am looking for a 10- to 12-week internship, from ${datesEn.start} to ${datesEn.end}, extendable until ${datesEn.extendedTo}, to complete the second year of my computer science degree. Ideally in Grenoble, but I can also work in nearby towns. Questions or an opportunity? Get in touch.`,
-    email: "Send an email",
-    copy: "Copy the email address",
-    copied: "Address copied",
-    copyFailed: "Couldn't copy. The address is:",
     cv: "Download my résumé",
     github: "See my GitHub",
     linkedin: "See my LinkedIn",
@@ -559,7 +538,6 @@ const en = {
 
   toc: { title: "On this page" },
 
-  readMore: { more: "Read more", less: "Show less" },
 
   legal: {
     title: "Legal notice",
@@ -661,7 +639,6 @@ const en = {
       after: "to report it and get it in another form.",
     },
   },
-  backToTop: "Back to top",
   sitemap: {
     title: "Site map",
     metaTitle: `Site map | ${site.author}`,

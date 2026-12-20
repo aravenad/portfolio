@@ -20,7 +20,6 @@ import { ClientRouter } from "astro:transitions";
  * sharp(hq).resize({ width: 480 }).webp({ quality: 70, effort: 6 }).toFile("src/assets/chrome-glyph.webp")
  */
 import chromeGlyph from "../assets/chrome-glyph.webp";
-import BackToTop from "../components/ui/BackToTop.astro";
 import Footer from "../components/layout/Footer.astro";
 import GlyphEchoes from "../components/ui/GlyphEchoes.astro";
 import GlyphField from "../components/ui/GlyphField.astro";
@@ -327,7 +326,6 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
         <slot />
       </main>
 
-      <BackToTop />
       <Footer />
     </div>
 
