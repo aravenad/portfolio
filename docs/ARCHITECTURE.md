@@ -14,8 +14,8 @@ justifie : ce document n'en donne que la carte.
   vivent dans `src/data/` et `src/content/`. Les modifier ne demande pas de
   toucher aux composants.
 - **Le moins de JavaScript possible.** Un routeur de transitions, la trame de
-  glyphes du fond et quelques comportements : environ 60 Ko pour tout le site,
-  27 Ko compressé (`npm run budget` donne le chiffre à jour). Sans JavaScript,
+  glyphes du fond et quelques comportements : environ 53 Ko pour tout le site,
+  23 Ko compressé (`npm run budget` donne le chiffre à jour). Sans JavaScript,
   tout le contenu reste lisible et tous les liens fonctionnent.
 - **Toute décision est testable hors navigateur.** Les scripts des composants
   mesurent le DOM et appliquent un résultat ; la règle qui décide est dans
@@ -150,7 +150,7 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 | Bouton de retour en haut | `ui/BackToTop.astro` | `lib/back-to-top.ts` |
 | Copie de l'adresse e-mail à côté du lien `mailto:`, adresse affichée si la copie est refusée | `ui/CopyButton.astro` | `lib/copy.ts`, `e2e/contact.spec.ts` |
 | Sommaire des fiches et curseur de lecture | `ui/TableOfContents.astro` | `lib/toc.ts` |
-| Bouton de thème, front de glyphes qui descend puis remonte | `layout/Header.astro` | `lib/theme.ts`, `lib/theme-front.ts` |
+| Bouton de thème, changement en fondu | `layout/Header.astro` | `lib/theme.ts` |
 | Lien de langue recalé après chaque navigation | `layout/Header.astro` | `lib/i18n.ts` |
 | Position de lecture gardée en changeant de langue | `layout/Header.astro` | `lib/lang-switch.ts` |
 | Apparition au défilement, ancres depuis une autre page | `layouts/BaseLayout.astro` | `e2e/header.spec.ts` |
@@ -283,19 +283,10 @@ quand ni le thème ni `data-glyph` n'ont changé.
 - **Aucun flash** : un script en ligne du `<head>` applique le thème mémorisé
   avant le premier rendu, et le reporte sur la page suivante à chaque
   navigation.
-- **Un front de glyphes au changement** : le bouton bascule le thème dans une
-  View Transition, qui couvre aussi ce que CSS ne sait pas animer, comme la
-  matière qui s'inverse. Le nouveau thème se découvre du haut vers le bas, puis
-  du bas vers le haut au changement suivant (1 s), derrière un bord irrégulier
-  (colonnes décalées par une houle tirée au hasard), par un masque fondu sur
-  l'épaisseur d'une bande de glyphes peinte sur un canvas (même rampe, même
-  Bayer, mêmes teintes que la trame du fond ; `lib/theme-front.ts`). Pour la
-  fluidité, le bord du masque est une image SVG dessinée une fois puis glissée
-  par une animation du navigateur, dont l'horloge règle aussi le canvas ; celui-ci
-  ne parcourt que les lignes du front. La trame du fond se fige pendant la
-  course et se repeint aux nouvelles couleurs par tranches de 3 ms, lignes
-  visibles d'abord, avant que le front ne l'atteigne. Sous `prefers-reduced-motion`, un simple fondu de
-  0,6 s ; sans View Transitions, le changement est immédiat.
+- **Un fondu au changement** : le bouton bascule le thème dans une View
+  Transition de 0,6 s, qui couvre aussi ce que CSS ne sait pas animer, comme
+  la matière qui s'inverse. La trame du fond se fige pendant le fondu. Sans
+  View Transitions, le changement est immédiat.
 - **Le clair retourne l'échelle `zinc`** au lieu d'ajouter des classes : sous
   `data-theme="light"`, `global.css` redonne à chaque nuance une valeur claire
   (`zinc-950`, le fond, devient un papier crème `#ECE5DA` ; `zinc-100`, les
