@@ -32,79 +32,61 @@ learned:
 
 ## Contexte
 
-Projet de première année de BUT, mené de septembre 2023 à janvier 2024 et
-commun à deux SAE : la 1.05, « Recueil de besoins », et la 1.06, « Découverte de
-l'environnement économique et écologique ». Chaque groupe choisissait une
-entreprise du numérique dans une liste de onze ; le nôtre a pris Capgemini.
-
-Le sujet partait d'un constat : les sites d'entreprise sont souvent commerciaux,
-écrits pour des professionnels et prompts à mettre en avant les thèmes du
-moment. Il fallait en faire un qui présente l'entreprise à des élèves de
-troisième qui cherchent un stage et ne connaissent pas le monde du travail.
+Projet de première année de BUT, de septembre 2023 à janvier 2024, commun aux
+SAÉ 1.05, « Recueil de besoins », et 1.06, « Découverte de l'environnement
+économique et écologique ». Chaque groupe choisissait une entreprise du
+numérique ; le nôtre a pris Capgemini. Le site devait la présenter à des
+élèves de troisième qui cherchent un stage et ne connaissent pas le monde du
+travail.
 
 ## Objectifs
 
-- Rechercher et synthétiser des informations sur l'entreprise : activité,
-  services, organisation, concurrents, clients, financement, stratégie et
-  valeurs.
-- Analyser sa transition numérique et écologique : situation actuelle,
-  contraintes, avantages attendus.
+- Synthétiser des informations sur l'entreprise : activité, organisation,
+  concurrents, stratégie et valeurs.
+- Analyser sa transition numérique et écologique.
 - Expliquer le vocabulaire de l'économie et du management à des collégiens.
-- Concevoir une maquette, puis réaliser un site sobre visuellement et
-  écologiquement.
+- Réaliser un site sobre, visuellement et écologiquement.
 
 ## Réalisation
 
 ### Phase 1 : recueil des besoins
 
-Chacun a d'abord cherché des informations sur l'ensemble de l'entreprise, sur
-son site institutionnel et sur d'autres sources pour garder un regard objectif,
-puis sur sa transition écologique. Nous avons mis nos notes en commun dans un
-Google Doc. Le rendu était une fiche « synthèse entreprise » rédigée sous Word,
-avec les normes d'un document professionnel : page de titre, sommaire
-automatique, pages numérotées, figures légendées et sitographie datée.
+Chacun a cherché des informations sur l'entreprise et sa transition
+écologique, sur son site et ailleurs pour garder un regard objectif. Le rendu
+était une fiche de synthèse aux normes d'un document professionnel.
 
 ### Phase 2 : conception
 
-Après l'analyse du besoin, chacun a maquetté une ou plusieurs des six pages du
-site sur Whimsical, et Notion nous a servi à organiser la SAE. La maquette a été
-rendue mi-décembre, puis revue en TP : ces retours ont fait évoluer la
-conception avant la réalisation.
+Chacun a maquetté une partie des six pages sur Whimsical. La maquette, revue
+en TP mi-décembre, a évolué avant la réalisation.
 
 ### Phase 3 : réalisation
 
-Le site a été développé en HTML5 et CSS3 sous Visual Studio Code, avec
-l'extension Live Server pour voir les modifications en direct. Le début a été
-difficile, faute de méthode pour travailler à plusieurs sur le même code. Un
-dépôt GitHub et l'extension Live Share ont réglé le problème, y compris pour
-travailler chacun de chez soi. La SAE s'est conclue par une présentation du site
-en groupe et un oral individuel sur nos grilles d'auto-évaluation.
+Le site est écrit en HTML5 et CSS3. Le début a été difficile, faute de méthode
+pour travailler à plusieurs sur le même code ; un dépôt GitHub et l'extension
+Live Share ont réglé le problème. La SAÉ s'est conclue par une présentation en
+groupe et un oral individuel d'auto-évaluation.
 
 ## Reprise en 2026
 
 En octobre 2026, j'ai repris le site seul pour le rapprocher du sujet : la
-version rendue en janvier 2024 chargeait 25 Mo d'images et n'était pas prévue pour le
+version de janvier 2024 chargeait 25 Mo d'images et n'était pas prévue pour le
 téléphone.
 
-- **Le contenu** : de nouvelles pages sur l'entreprise (chiffres, histoire,
-  organisation, concurrents), ses engagements pour le climat, ses métiers, la
-  recherche d'un stage de troisième et un lexique des mots de l'entreprise. Les
-  valeurs et les services sont réécrits avec des exemples concrets, les secteurs
-  refaits à partir de ceux de Capgemini, et les sources mortes remplacées.
-- **La sobriété** : les images passent en WebP et sont redimensionnées, de
-  25 Mo à moins de 1 Mo. Font Awesome disparaît, la police est servie en local,
-  et le site n'appelle plus aucun service externe. Chaque page pèse moins de
-  250 Ko.
-- **L'affichage** : le site s'adapte désormais au téléphone, où les collégiens
-  le consulteront le plus, avec un menu dédié. L'en-tête et le pied de page sont
-  refaits, et le code passe le validateur du W3C.
+- **Le contenu** : de nouvelles pages sur l'entreprise, ses engagements pour
+  le climat, ses métiers, la recherche d'un stage de troisième et un lexique.
+  Les valeurs et les services sont réécrits avec des exemples concrets, et les
+  sources mortes remplacées.
+- **La sobriété** : images en WebP, de 25 Mo à moins de 1 Mo, police servie en
+  local et plus aucun service externe. Chaque page pèse moins de 250 Ko.
+- **L'affichage** : le site s'adapte au téléphone, où les collégiens le
+  consulteront le plus, et son code passe le validateur du W3C.
 
 ## Résultats
 
 Le site présente Capgemini de façon pédagogique à des élèves de troisième, en
-mettant en avant ses engagements environnementaux. Dans mon auto-évaluation de
-2024, j'avais jugé la compétence de conduite de projet acquise, et celle du
-travail en équipe en cours d'acquisition : la collaboration sur le code nous
-avait d'abord posé problème. C'est ce que ce projet m'a le plus appris, avec la
-traduction d'un besoin client en architecture de site et la vulgarisation pour
-un public non technique.
+mettant en avant ses engagements environnementaux. En 2024, j'avais jugé ma
+compétence de travail en équipe encore en cours d'acquisition, car la
+collaboration sur le code nous avait d'abord posé problème. C'est ce que ce
+projet m'a le plus appris, avec la traduction d'un besoin client en site et la
+vulgarisation pour un public non technique.

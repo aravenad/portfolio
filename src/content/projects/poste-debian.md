@@ -16,49 +16,38 @@ ac: ["AC13.02", "AC13.03"]
 ## Contexte
 
 Projet individuel de BUT Informatique : installer et configurer un poste de
-travail sous Debian, destiné au développement logiciel. Il couvrait la mise en
-place du système d'exploitation, l'installation des outils de développement et
-la gestion des paquets.
+travail Debian pour le développement logiciel, du système d'exploitation aux
+outils de développement.
 
 ## Objectifs
 
-- Installer et configurer un poste de travail sous Debian.
-- Mettre en place l'environnement de bureau KDE/Plasma.
+- Installer Debian avec l'environnement de bureau KDE/Plasma.
 - Installer et configurer le JDK, Git et l'IDE NetBeans.
-- Optimiser le système pour un usage quotidien en développement.
+- Préparer le système à un usage quotidien en développement.
 
 ## Réalisation
 
-### Préparation
-
-Téléchargement de l'image ISO de Debian et vérification de son intégrité avec
-`sha512sum`, puis création de l'image disque de la machine virtuelle et
-lancement de l'installation.
-
 ### Installation du système
 
-Configuration initiale (langue, localisation, clavier, mot de passe root,
-comptes utilisateurs), partitionnement du disque et installation des paquets
-essentiels, dont l'environnement de bureau KDE/Plasma.
+Image de Debian vérifiée avec `sha512sum`, machine virtuelle créée, puis
+installation : comptes, partitionnement, paquets essentiels et bureau
+KDE/Plasma.
 
 ### Amélioration du système
 
-- Configuration du gestionnaire de paquets `apt` pour les mises à jour.
-- Installation et configuration de `sudo` pour les commandes administratives.
-- Ajout de `snapd` et `flatpak` pour élargir les sources de logiciels, puis
-  nettoyage des paquets inutiles.
+`apt` configuré pour les mises à jour et `sudo` pour l'administration ;
+`snapd` et `flatpak` élargissent les sources de logiciels, puis les paquets
+inutiles sont retirés.
 
 ### Outils de développement
 
-Installation du JDK et de Git via `apt` avec vérification de chaque
-installation, puis installation de NetBeans testée selon trois méthodes
-(archive, snap, flatpak) et création de liens symboliques pour simplifier
-l'usage des outils.
+JDK et Git installés par `apt`, chacun vérifié ; NetBeans installé selon trois
+méthodes, archive, snap et flatpak, pour les comparer, avec des liens
+symboliques pour simplifier l'usage des outils.
 
 ## Résultats
 
-Le poste est opérationnel : environnement KDE/Plasma configuré, JDK, Git et
-NetBeans installés et fonctionnels. Le projet m'a apporté des compétences
-concrètes en installation de systèmes Linux, en gestion de paquets et en
+Le poste est opérationnel, avec KDE/Plasma, le JDK, Git et NetBeans. Le projet
+m'a appris l'installation d'un système Linux, la gestion des paquets et la
 configuration d'outils de développement. L'étape suivante serait d'automatiser
-l'ensemble de ces installations par un script.
+ces installations par un script.

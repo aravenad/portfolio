@@ -24,68 +24,50 @@ learned:
 
 ## Contexte
 
-Projet de première année de BUT, mené en binôme pour la SAÉ 1.04, « Création
-d'une base de données », et rendu en trois étapes entre le 12 décembre 2023 et
-le 11 janvier 2024. Le sujet portait sur le naufrage du Titanic : modéliser,
-créer puis interroger une base de données pour analyser les facteurs qui ont
-influencé la survie des passagers.
-
-L'IUT fournissait les données : 1 309 passagers, les domestiques et leurs
-employeurs, les embarcations de sauvetage avec leur emplacement et leur heure
-de mise à l'eau, et l'heure de leur récupération par le Carpathia.
+SAÉ 1.04 de première année de BUT, « Création d'une base de données », menée
+en binôme et rendue en trois étapes entre décembre 2023 et janvier 2024. Le
+sujet : modéliser, créer puis interroger une base de données pour analyser ce
+qui a décidé de la survie des passagers du Titanic. L'IUT fournissait les
+données : 1 309 passagers, les domestiques et leurs employeurs, les canots de
+sauvetage et leurs horaires.
 
 ## Objectifs
 
-- Analyser et synthétiser le contexte historique du naufrage.
-- Modéliser la base à l'aide d'un schéma entités-associations (SEA).
-- Implémenter la base sous PostgreSQL et la peupler.
-- Répondre par des requêtes aux questions portant sur la survie des passagers.
+- Analyser le contexte historique du naufrage.
+- Modéliser la base avec un schéma entités-associations.
+- La créer sous PostgreSQL et la peupler.
+- Répondre par des requêtes aux questions sur la survie des passagers.
 
 ## Réalisation
 
 ### Étape 1 : analyse et modélisation
 
-Exploration de plusieurs sources pour comprendre l'organisation du sauvetage,
-les causes du nombre de décès et les erreurs commises. Nous en avons tiré des
-règles de gestion structurant les données : passagers, ports d'embarquement,
-cabines, canots de sauvetage. Le SEA a ensuite modélisé ces entités et leurs
-relations, chaque choix de modélisation étant justifié.
+Plusieurs sources sur l'organisation du sauvetage nous ont donné des règles de
+gestion : passagers, ports d'embarquement, cabines, canots. Le schéma
+entités-associations en a tiré les entités et leurs relations, chaque choix
+étant justifié.
 
 ### Étape 2 : implémentation et peuplement
 
-Vérification de la cohérence entre le SEA et le schéma relationnel dérivé, puis
-rédaction d'un document justifiant l'origine des attributs, les clés primaires
-et étrangères et les cardinalités. Sont venus ensuite les scripts SQL de
-création et de suppression des relations, les contraintes de conformité, le
-peuplement et la vérification de l'intégrité des données insérées.
+Après avoir vérifié le schéma relationnel dérivé, nous avons écrit les scripts
+SQL de création, les contraintes et le peuplement, puis contrôlé l'intégrité
+des données insérées.
 
 ### Étape 3 : interrogation et analyse
 
-Les requêtes imposées dénombrent les survivants et les victimes par classe,
-puis par catégorie : enfant de moins de 12 ans, femme ou homme. Chaque résultat
-est recoupé par une seconde requête, classe par classe. En additionnant les
-trois catégories, il manquait 263 passagers sur 1 309 : leur âge n'était pas
-renseigné. Une fois la table des passagers corrigée, les catégories retombent
-bien sur les 500 survivants et les 809 victimes.
-
-Viennent ensuite les taux de survie par classe et par catégorie, puis ceux des
-rescapés, les passagers qui ont pu monter dans une embarcation : par canot, par
-catégorie et par classe. Les requêtes complémentaires interrogent le sort des
-domestiques et de leurs employeurs, l'influence de l'emplacement des canots et
-de leur heure de mise à l'eau ou de récupération, et la survie par tranche
-d'âge.
+Les requêtes dénombrent survivants et victimes par classe, puis par catégorie
+: enfant, femme ou homme. Chaque résultat est recoupé par une seconde requête.
+En additionnant les catégories, il manquait 263 passagers sur 1 309, dont
+l'âge n'était pas renseigné ; une fois la table corrigée, les totaux retombent
+sur les 500 survivants et les 809 victimes. D'autres requêtes étudient les
+canots, leur heure de mise à l'eau et le sort des domestiques.
 
 ## Résultats
 
 La classe a beaucoup pesé : 62 % des passagers de première classe ont survécu,
-43 % en deuxième et 26 % en troisième. Le genre plus encore : 75 % des femmes
-ont survécu, contre 17 % des hommes, et la moitié des enfants. Les deux se
-cumulent : 97 % des femmes de première classe ont survécu, mais seulement 36 %
-des enfants de troisième, quand tous ceux de deuxième ont été sauvés. Monter
-dans un canot décidait presque de tout : 37 % des passagers y ont pris place,
-et 97 % d'entre eux ont survécu.
-
-Le projet m'a appris l'importance d'une modélisation rigoureuse en amont : c'est
-elle qui rend les analyses possibles ensuite. Il m'a aussi appris à vérifier un
-résultat avant de l'interpréter : ce sont des totaux qui ne tombaient pas juste
-qui ont révélé les âges manquants.
+contre 26 % en troisième. Le genre plus encore : 75 % des femmes, contre 17 %
+des hommes. Monter dans un canot décidait presque de tout : 97 % de ceux qui y
+ont pris place ont survécu. Le projet m'a appris qu'une modélisation
+rigoureuse rend les analyses possibles, et qu'il faut vérifier un résultat
+avant de l'interpréter : ce sont des totaux faux qui ont révélé les âges
+manquants.

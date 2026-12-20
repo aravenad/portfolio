@@ -31,22 +31,18 @@ learned:
 
 ## Contexte
 
-Projet de première année de BUT, mené en binôme du 15 au 19 janvier 2024 pour
-la SAÉ 1.02, « Comparaison d'approches algorithmiques ». Le client, fictif,
-était un site de presse qui voulait trier automatiquement ses articles par
-catégorie pour faciliter leur archivage, en se fondant uniquement sur les
-dépêches associées.
-
-L'IUT fournissait le squelette du programme en Java et deux corpus de dépêches
-datées de 2008 : 500 pour l'apprentissage et 500 pour le test, cent par
-catégorie.
+SAÉ 1.02 de première année de BUT, « Comparaison d'approches algorithmiques »,
+menée en binôme du 15 au 19 janvier 2024. Un site de presse fictif voulait
+trier ses articles par catégorie à partir des dépêches associées. L'IUT
+fournissait le squelette du programme en Java et deux corpus de 500 dépêches
+de 2008, l'un pour l'apprentissage, l'autre pour le test.
 
 ## Objectifs
 
-- Classer chaque dépêche dans l'une des cinq catégories : environnement-sciences,
-  culture, économie, politique et sports.
-- Écrire à la main un lexique de mots pondérés par catégorie, puis générer ces
-  lexiques automatiquement à partir des dépêches déjà classées.
+- Classer chaque dépêche dans l'une des cinq catégories :
+  environnement-sciences, culture, économie, politique et sports.
+- Écrire à la main un lexique de mots pondérés par catégorie, puis les générer
+  automatiquement.
 - Analyser la complexité des algorithmes et réduire le temps d'exécution.
 
 ## Réalisation
@@ -54,59 +50,46 @@ catégorie.
 ### Phase 1 : lexiques manuels
 
 Chaque lexique liste les mots caractéristiques d'une catégorie, avec un poids
-de 1 à 3 : « match » ou « joueur » pour les sports. Le score d'une dépêche pour
-une catégorie est la somme des poids de ses mots présents dans le lexique, et la
-dépêche va à la catégorie au plus grand score. Nous avons écrit chacun une
-partie des lexiques, puis les fonctions de chargement, de calcul des scores et
-de classement.
+de 1 à 3 : « match » ou « joueur » pour les sports. Une dépêche va à la
+catégorie dont les mots pèsent le plus dans son texte.
 
 ### Phase 2 : génération automatique
 
-Le programme construit ensuite les lexiques seul. Pour une catégorie, il relève
-les mots de ses dépêches en écartant les mots vides (le, de, avec…). Chaque mot
-gagne un point à chaque apparition dans une dépêche de la catégorie et en perd
-un ailleurs, puis ce score est converti en poids 1, 2 ou 3.
+Le programme construit ensuite les lexiques seul : chaque mot gagne un point à
+chaque apparition dans une dépêche de la catégorie et en perd un ailleurs,
+puis ce score devient un poids de 1 à 3. Les mots vides (le, de, avec…) sont
+écartés.
 
 ### Phase 3 : efficacité
 
-Le sujet demandait de mesurer le temps d'exécution et de l'améliorer. Nous
-avons gardé les listes triées pour y chercher par dichotomie, rangé les mots
-vides dans un HashSet et calculé les scores avec une HashMap plutôt qu'avec une
-double boucle. La génération des lexiques tourne dans un thread par catégorie.
+Pour réduire le temps d'exécution, nous avons cherché par dichotomie dans des
+listes triées, rangé les mots vides dans un HashSet, calculé les scores avec
+une HashMap et généré chaque lexique dans son propre thread.
 
 ## Reprise en 2026
 
 En octobre 2026, j'ai repris le projet seul. La version rendue affichait 98 %
-de dépêches bien classées, mais elle s'évaluait sur les dépêches qui avaient
-servi à construire ses lexiques : sur des dépêches jamais vues, elle tombait à
-74 %. Son classement utilisait aussi les lexiques de l'exécution précédente, car
-les threads n'étaient lancés qu'après leur lecture.
+de réussite, mais en s'évaluant sur les dépêches qui avaient servi à
+construire ses lexiques : sur des dépêches jamais vues, elle tombait à 74 %.
 
-- **La fiabilité** : apprentissage et test sur des dépêches distinctes, threads
-  attendus avant le classement, accents lus correctement sous Windows, erreurs
-  signalées au lieu d'être ignorées. Le code est rangé dans un projet Maven,
-  couvert par une trentaine de tests JUnit 5 et vérifié par GitHub Actions.
-- **L'efficacité** : un index des lexiques et une liste de mots triée une seule
-  fois ramènent la génération des cinq lexiques de 210 à 15 ms, et le calcul des
-  2 500 scores de 560 à 5 ms, pour des résultats identiques.
-- **Le réglage** : la longueur minimale des mots et les seuils des poids sont
-  choisis par validation croisée sur les seules dépêches d'apprentissage, parmi
-  10 140 combinaisons. Garder les mots de trois lettres ramène les sigles (PIB,
-  PSG, OGM). Les lexiques générés passent de 74 à 76 % de réussite.
-- **La comparaison** : j'ai programmé sans bibliothèque d'autres méthodes
-  d'apprentissage, évaluées avec le même protocole. La meilleure est le bayésien
-  naïf appliqué aux morceaux de 3 à 6 lettres des mots, pour que
-  « footballeurs » ressemble à « football » : 78 %.
+- **La fiabilité** : apprentissage et test sur des dépêches distinctes,
+  threads attendus avant le classement, erreurs signalées au lieu d'être
+  ignorées. Le projet passe sous Maven, avec une trentaine de tests JUnit 5
+  lancés par GitHub Actions.
+- **L'efficacité** : la génération des cinq lexiques passe de 210 à 15 ms, et
+  le calcul des 2 500 scores de 560 à 5 ms, pour des résultats identiques.
+- **Le réglage** : longueur minimale des mots et seuils des poids choisis par
+  validation croisée sur les seules dépêches d'apprentissage. Les lexiques
+  générés passent de 74 à 76 %.
+- **La comparaison** : d'autres méthodes d'apprentissage, programmées sans
+  bibliothèque et évaluées avec le même protocole. La meilleure, un bayésien
+  naïf sur des morceaux de mots, atteint 78 %.
 
 ## Résultats
 
 Sur les 500 dépêches de test, les lexiques écrits à la main en classent 58 %
 correctement, les lexiques générés 76 % et le bayésien naïf 78 %. Toutes les
-méthodes essayées finissent entre 75 et 79 % : les dépêches sont courtes,
-40 mots en moyenne, l'apprentissage ne compte que 500 exemples, et les
-catégories se recouvrent. Une dépêche sur les OGM votés à l'Assemblée, étiquetée
-environnement-sciences, parle autant de politique.
-
-En 2024, le projet m'a appris à rendre un algorithme plus rapide. La reprise
-m'a appris à vérifier un bon résultat avant d'y croire : nos 98 % venaient d'une
-erreur de protocole, et non de la qualité des lexiques.
+méthodes plafonnent autour de 75 à 79 % : les dépêches sont courtes et les
+catégories se recouvrent. En 2024, le projet m'a appris à rendre un algorithme
+plus rapide ; la reprise, à vérifier un bon résultat avant d'y croire, car nos
+98 % venaient d'une erreur de protocole.

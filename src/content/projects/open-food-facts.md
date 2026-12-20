@@ -23,72 +23,54 @@ learned:
 
 ## Contexte
 
-Projet de première année de BUT, mené en binôme du 2 au 9 avril 2024 pour la
-SAÉ 2.04, « Exploitation d'une base de données ». Il reproduisait une petite
-mission de science des données, à la croisée de trois matières : bases de
-données, statistiques et anglais. La mise en situation : deux membres d'une
-association attachée à l'accès libre aux données veulent informer les
-consommateurs sur le Nutri-Score.
-
-Les données venaient d'Open Food Facts, une base ouverte alimentée par ses
-contributeurs, donc mal remplie et bien plus riche que nécessaire : plus de
-3 millions de lignes, environ 7 Gio. Chaque binôme y accédait sous PostgreSQL
-par une vue personnelle en lecture seule, avec une question précise à traiter
-sur le Nutri-Score d'une famille de produits.
+SAÉ 2.04 de première année de BUT, « Exploitation d'une base de données »,
+menée en binôme du 2 au 9 avril 2024, à la croisée des bases de données, des
+statistiques et de l'anglais. La mise en situation : une association attachée
+aux données ouvertes veut informer les consommateurs sur le Nutri-Score. Les
+données venaient d'Open Food Facts, une base contributive, donc mal remplie :
+plus de 3 millions de lignes, environ 7 Gio, interrogées sous PostgreSQL avec
+une question précise par binôme.
 
 ## Objectifs
 
 - Extraire de la base, par un script psql, un fichier CSV ne gardant que les
   données utiles, nettoyées.
-- Présenter les variables retenues, repérer les valeurs aberrantes, puis
-  produire sous R au moins cinq graphiques ou tableaux commentés.
-- Rédiger en anglais une étude qui analyse ces graphiques et répond à la
-  question posée.
+- Produire sous R au moins cinq graphiques ou tableaux commentés.
+- Rédiger en anglais une étude qui répond à la question posée.
 - Cadrer le projet : contraintes, risques et moyens de les maîtriser.
 
 ## Réalisation
 
 ### Phase 1 : exploration et nettoyage
 
-Les stations Linux de l'IUT étant très demandées, nous avons travaillé sous
-Windows, en passant par TigerVNC sur une station Linux pour atteindre le
-serveur PostgreSQL. Des requêtes SQL ont d'abord exploré les valeurs des champs
-utiles, avec `LIMIT` et `OFFSET` pour ne parcourir que quelques lignes à la
-fois. Le nettoyage a supprimé les doublons et les lignes aux valeurs
-impossibles, et vérifié les codes-barres et les valeurs nutritionnelles. Des
-champs ajoutés simplifiaient l'analyse : produit bio, vegan, etc.
-
-Les données retenues passaient par des tables temporaires avant d'être
-exportées en CSV. Le script psql était à rendre le 4 avril à midi ; une fois
-tous les scripts reçus, l'IUT a partagé un fichier CSV par sujet pour la suite.
+Des requêtes SQL ont d'abord exploré les champs utiles, quelques lignes à la
+fois. Le nettoyage a supprimé les doublons et les valeurs impossibles, et
+vérifié codes-barres et valeurs nutritionnelles ; des champs ajoutés, comme
+produit bio ou vegan, simplifiaient l'analyse. Les données retenues passaient
+par des tables temporaires avant l'export en CSV.
 
 ### Phase 2 : statistiques
 
-Quelques statistiques simples présentaient d'abord les variables retenues et
-faisaient ressortir les valeurs aberrantes. Les graphiques et les tableaux
-répondaient ensuite à la question posée, aux couleurs du Nutri-Score. Le tout
-était assemblé en PDF avec R Markdown.
+Des statistiques simples présentaient les variables et faisaient ressortir les
+valeurs aberrantes, puis graphiques et tableaux répondaient à la question, aux
+couleurs du Nutri-Score. Le tout était assemblé en PDF avec R Markdown.
 
 ### Phase 3 : rapport en anglais
 
-Le rapport suivait des consignes précises : une introduction présentant le
-Nutri-Score, les produits étudiés, le nombre d'observations et le plan, puis
-chaque graphique annoncé avant d'être interprété, et une courte conclusion. Le
-vocabulaire devait suivre le type de graphique : comparatifs pour les
-diagrammes en barres, évolutions pour les courbes, quartiles et valeurs
-aberrantes pour les boîtes à moustaches.
+Le rapport présentait le Nutri-Score, les produits étudiés et le plan, puis
+annonçait chaque graphique avant de l'interpréter, avec le vocabulaire propre
+à chaque type de graphique.
 
 ### Gestion de projet
 
-En parallèle, l'analyse du sujet a relevé les contraintes imposées, classées
-par type (temps, moyens humains et matériels, technologies), puis les risques
-qu'elles induisaient. Chaque risque a été évalué par sa criticité, impact
-multiplié par probabilité, placé dans une matrice et assorti d'une mesure
+L'analyse du sujet a relevé les contraintes, de temps, de moyens et de
+technologies, puis les risques qu'elles induisaient. Chaque risque était coté
+par sa criticité, impact multiplié par probabilité, et assorti d'une mesure
 préventive ou curative.
 
 ## Résultats
 
-En une semaine, le projet a parcouru toute la chaîne d'une étude de données :
+En une semaine, le projet a parcouru toute la chaîne d'une étude de données,
 d'une base brute de plusieurs millions de lignes à un rapport en anglais. Il
-m'a montré à quel point la phase de nettoyage conditionne tout le reste : sans
-elle, les graphiques racontent des tendances qui n'existent pas.
+m'a montré combien le nettoyage conditionne tout le reste : sans lui, les
+graphiques racontent des tendances qui n'existent pas.

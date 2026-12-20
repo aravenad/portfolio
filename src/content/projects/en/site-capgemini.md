@@ -32,76 +32,59 @@ learned:
 
 ## Context
 
-A first-year project, run from September 2023 to January 2024 and shared by
-two course units: "Requirements gathering" and "Discovering the economic and
-ecological environment". Each group picked a digital services company from a
-list of eleven; ours took Capgemini.
-
-The brief started from an observation: corporate websites are often
-promotional, written for professionals and quick to push the trendy topics of
-the day. We had to build one that presents the company to middle school
-students (aged 14 to 15) looking for a work placement, who know little about
-the working world.
+A first-year BUT project, from September 2023 to January 2024, shared by two
+course projects: SAÉ 1.05, "Requirements gathering", and SAÉ 1.06,
+"Discovering the economic and ecological environment". Each group chose a
+digital company; ours took Capgemini. The site had to present it to
+middle school students (aged 14 to 15) looking for a work placement, who know little about the
+working world.
 
 ## Goals
 
-- Research and summarize information about the company: business, services,
-  organization, competitors, clients, funding, strategy and values.
-- Analyze its digital and ecological transition: current situation,
-  constraints, expected benefits.
+- Summarize information about the company: business, organization,
+  competitors, strategy and values.
+- Analyze its digital and ecological transition.
 - Explain economics and management vocabulary to middle school students.
-- Design a mockup, then build a site that is simple both visually and
-  ecologically.
+- Build a site that is sober, both visually and ecologically.
 
 ## Implementation
 
 ### Phase 1: requirements gathering
 
-Each of us first researched the company as a whole, on its corporate website
-and on other sources to keep an objective view, then its ecological
-transition. We pooled our notes in a Google Doc. The deliverable was a company
-fact sheet written in Word, following the standards of a professional
-document: title page, automatic table of contents, numbered pages, captioned
-figures and a dated list of sources.
+Each of us researched the company and its ecological transition, on its own
+site and elsewhere to stay objective. The deliverable was a summary written to
+the standards of a professional document.
 
 ### Phase 2: design
 
-After analyzing the need, each of us made mockups of one or more of the six
-pages in Whimsical, and we used Notion to organize the project. The mockup was
-handed in mid-December, then reviewed in class: that feedback shaped the design
-before development.
+Each of us mocked up part of the six pages in Whimsical. The mockup, reviewed
+in class in mid-December, evolved before development.
 
 ### Phase 3: development
 
-The site was built in HTML5 and CSS3 in Visual Studio Code, with the Live Server
-extension to see changes live. The start was hard, as we had no method for
-working on the same code together. A GitHub repository and the Live Share
-extension solved it, including for working from home. The project ended with a
-group presentation of the site and an individual talk on our self-assessments.
+The site is written in HTML5 and CSS3. The start was hard, as we had no method
+for working on the same code together; a GitHub repository and the Live Share
+extension solved that. The project ended with a group presentation and an
+individual self-assessment interview.
 
 ## 2026 rework
 
-In October 2026, I reworked the site on my own to bring it closer to the brief:
-the version handed in in January 2024 loaded 25 MB of images and was not built
-for phones.
+In October 2026, I took the site over on my own to bring it closer to the
+brief: the January 2024 version loaded 25 MB of images and wasn't designed for
+phones.
 
-- **Content**: new pages on the company (figures, history, organization,
-  competitors), its climate commitments, its jobs, finding a work placement and
-  a glossary of business terms. The values and services pages are rewritten
-  with concrete examples, the sectors rebuilt from Capgemini's own, and dead
-  sources replaced.
-- **Lightness**: images are converted to WebP and resized, from 25 MB down to
-  under 1 MB. Font Awesome is gone, the font is self-hosted, and the site no
-  longer calls any external service. Every page weighs under 250 KB.
-- **Display**: the site now adapts to phones, where students will mostly read
-  it, with a dedicated menu. The header and footer are redone, and the code
-  passes the W3C validator.
+- **Content**: new pages on the company, its climate commitments, its jobs,
+  finding a work placement and a glossary. The values and services
+  are rewritten with concrete examples, and dead sources replaced.
+- **Sobriety**: images in WebP, from 25 MB to under 1 MB, a locally served
+  font and no external service at all. Each page weighs under 250 KB.
+- **Display**: the site adapts to phones, where students will use it most, and
+  its code passes the W3C validator.
 
 ## Results
 
-The site presents Capgemini in an educational way to middle school students,
-while highlighting its environmental commitments. In my 2024 self-assessment, I
-rated the project management skill as acquired, and teamwork as still in
-progress: collaborating on the code had been a problem at first. That is what
-this project taught me most, along with turning a client's need into a site
-architecture and explaining things to a non-technical audience.
+The site presents Capgemini to middle school students in a teaching-friendly
+way, highlighting its environmental commitments. In 2024, I rated my teamwork
+skill as still developing, because working on shared code had been a problem
+at first. That is what this project taught me most, along with turning a
+client's need into a site and explaining things to a non-technical audience.

@@ -24,65 +24,47 @@ learned:
 
 ## Context
 
-First-year BUT project, carried out in pairs for SAÉ 1.04, "Creating a
-database", and handed in over three stages between December 12, 2023 and
-January 11, 2024. The topic was the sinking of the Titanic: model, create and
-then query a database to analyze the factors that influenced passenger
-survival.
-
-The IUT provided the data: 1,309 passengers, the servants and their employers,
-the lifeboats with their location on deck and launch time, and the time each was
-picked up by the Carpathia.
+SAÉ 1.04 in the first year of my BUT, "Creating a database", done in pairs and
+delivered in three stages between December 2023 and January 2024. The brief:
+model, create and then query a database to analyze what decided the survival
+of the Titanic's passengers. The IUT provided the data: 1,309 passengers, the
+servants and their employers, the lifeboats and their timings.
 
 ## Goals
 
-- Analyze and summarize the historical context of the sinking.
-- Model the database with an entity-relationship diagram (ERD).
-- Implement the database in PostgreSQL and populate it.
-- Answer questions about passenger survival with queries.
+- Analyze the historical context of the sinking.
+- Model the database with an entity-relationship diagram.
+- Build it in PostgreSQL and populate it.
+- Answer the questions about passenger survival with queries.
 
 ## Implementation
 
 ### Stage 1: analysis and modeling
 
-We explored several sources to understand how the rescue was organized, why so
-many people died and which mistakes were made. From this we derived business
-rules structuring the data: passengers, ports of embarkation, cabins,
-lifeboats. The ERD then modeled these entities and their relationships, with
-every modeling choice justified.
+Several sources on how the rescue was organized gave us business rules:
+passengers, ports of embarkation, cabins, lifeboats. The entity-relationship
+diagram turned them into entities and relationships, each choice justified.
 
 ### Stage 2: implementation and population
 
-We checked the consistency between the ERD and the derived relational schema,
-then wrote a document justifying the origin of the attributes, the primary and
-foreign keys, and the cardinalities. Next came the SQL scripts to create and
-drop the tables, the integrity constraints, the data population and the
-verification of the inserted data.
+After checking the derived relational schema, we wrote the SQL scripts for
+creation, constraints and population, then checked the integrity of the
+inserted data.
 
 ### Stage 3: querying and analysis
 
-The required queries count survivors and victims by class, then by category:
-child under 12, woman or man. Each result is cross-checked by a second query,
-class by class. Adding up the three categories left 263 of the 1,309 passengers
-unaccounted for: their age was missing. Once the passenger table was corrected,
-the categories added up to the 500 survivors and 809 victims.
-
-Next came survival rates by class and by category, then those of the rescued,
-the passengers who made it into a lifeboat: by boat, by category and by class.
-The additional queries looked at what happened to the servants and their
-employers, how the boats' location and their launch or pick-up time affected
-survival, and survival by age range.
+The queries count survivors and victims by class, then by category: child,
+woman or man. Each result is cross-checked by a second query. Adding up the
+categories, 263 of the 1,309 passengers were missing, as their age was
+unknown; once the table was fixed, the totals matched the 500 survivors and
+809 victims. Other queries study the lifeboats, their launch times and the
+fate of the servants.
 
 ## Results
 
-Class weighed heavily: 62% of first-class passengers survived, 43% in second
-and 26% in third. Gender even more so: 75% of women survived, against 17% of
-men, and half of the children. The two add up: 97% of first-class women
-survived, but only 36% of third-class children, while every child in second
-class was saved. Getting into a lifeboat decided almost everything: 37% of
-passengers did, and 97% of them survived.
-
-The project taught me the importance of rigorous modeling upfront: it is what
-makes the analyses possible later on. It also taught me to check a result
-before interpreting it: totals that did not add up are what revealed the
-missing ages.
+Class mattered a lot: 62% of first-class passengers survived, against 26% in
+third class. Gender even more: 75% of women, against 17% of men. Getting into
+a lifeboat decided almost everything: 97% of those who did survived. The
+project taught me that rigorous modeling is what makes analysis possible, and
+to check a result before interpreting it: totals that didn't add up revealed
+the missing ages.

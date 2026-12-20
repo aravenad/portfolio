@@ -23,66 +23,51 @@ learned:
 
 ## Context
 
-First-year BUT project, carried out in pairs from April 2 to 9, 2024 for
-SAÉ 2.04, "Working with a database". It reproduced a small data science
-assignment at the crossroads of three subjects: databases, statistics and
-English. The scenario: two members of an association committed to open data
-want to inform consumers about the Nutri-Score.
-
-The data came from Open Food Facts, an open database filled in by its
-contributors, so often incomplete and far richer than needed: more than
-3 million rows, about 7 GiB. Each pair accessed it in PostgreSQL through a
-personal read-only view, with a specific question to address about the
-Nutri-Score of a product family.
+SAÉ 2.04 in the first year of my BUT, "Using a database", done in pairs from
+April 2 to 9, 2024, at the crossroads of databases, statistics and English.
+The scenario: an open-data association wants to inform consumers about the
+Nutri-Score. The data came from Open Food Facts, a crowd-sourced database, and
+so a messy one: over 3 million rows, about 7 GiB, queried in PostgreSQL with a
+specific question for each pair.
 
 ## Goals
 
 - Extract from the database, with a psql script, a CSV file keeping only the
   useful, cleaned data.
-- Present the selected variables, spot outliers, then produce at least five
-  commented charts or tables in R.
-- Write a study in English that analyzes these charts and answers the question.
-- Frame the project: constraints, risks and how to keep them under control.
+- Produce at least five commented charts or tables in R.
+- Write a study in English that answers the question.
+- Frame the project: constraints, risks and how to control them.
 
 ## Implementation
 
 ### Phase 1: exploration and cleaning
 
-Since the IUT's Linux workstations were in high demand, we worked on Windows,
-going through TigerVNC on a Linux workstation to reach the PostgreSQL server.
-SQL queries first explored the values of the useful fields, with `LIMIT` and
-`OFFSET` to go through only a few rows at a time. Cleaning removed duplicates
-and rows with impossible values, and checked barcodes and nutritional values.
-Added fields made the analysis simpler: organic, vegan, and so on.
-
-The selected data went through temporary tables before being exported to CSV.
-The psql script was due on April 4 at noon; once every script was in, the IUT
-shared one CSV file per topic for the rest of the project.
+SQL queries first explored the useful fields, a few rows at a time. Cleaning
+removed duplicates and impossible values, and checked barcodes and nutritional
+values; added fields, such as organic or vegan, made the analysis simpler. The
+selected data went through temporary tables before the CSV export.
 
 ### Phase 2: statistics
 
-A few simple statistics first presented the selected variables and brought out
-the outliers. The charts and tables then answered the question, in the
-Nutri-Score colors. Everything was put together as a PDF with R Markdown.
+Simple statistics described the variables and brought out the outliers, then
+charts and tables answered the question, in the Nutri-Score colors. Everything
+was put together as a PDF with R Markdown.
 
 ### Phase 3: report in English
 
-The report followed precise guidelines: an introduction presenting the
-Nutri-Score, the products studied, the number of observations and the outline,
-then each chart introduced before being interpreted, and a short conclusion.
-The vocabulary had to match the type of chart: comparatives for bar charts,
-changes for line graphs, quartiles and outliers for boxplots.
+The report introduced the Nutri-Score, the products studied and the outline,
+then announced each chart before interpreting it, with the vocabulary suited
+to each kind of chart.
 
 ### Project management
 
-Alongside that, the analysis of the brief listed the imposed constraints, sorted by
-type (time, human and material resources, technologies), then the risks they
-created. Each risk was rated by its criticality, impact times probability,
-placed in a matrix and given a preventive or corrective measure.
+Analyzing the brief brought out the constraints, of time, resources and
+technology, then the risks they created. Each risk was scored by criticality,
+impact times likelihood, and given a preventive or corrective measure.
 
 ## Results
 
-In one week, the project went through the whole chain of a data study: from a
-raw database of several million rows to a report in English. It showed me how
-much the cleaning phase conditions everything else: without it, the charts tell
-of trends that do not exist.
+In one week, the project covered the whole chain of a data study, from a raw
+database of several million rows to a report in English. It showed me how much
+cleaning shapes everything else: without it, the charts tell of trends that
+don't exist.
