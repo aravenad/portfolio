@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * `astro:content` est un module virtuel construit au build : hors d'un rendu
  * Astro, il n'a pas de collection à lire. On le remplace par un jeu de projets
  * maîtrisé — ce qui est de toute façon préférable, puisque les tests portent ici
- * sur le tri et le découpage, pas sur le contenu réel du dossier.
+ * sur le tri et la sélection, pas sur le contenu réel du dossier.
  */
 const entries = vi.hoisted(() => ({ value: [] as unknown[], collection: "" }));
 
@@ -15,17 +15,7 @@ vi.mock("astro:content", () => ({
   },
 }));
 
-const {
-  PROJECTS_PER_PAGE,
-  getFeaturedProjects,
-  getListedProjects,
-  getProjects,
-  getProjectsPage,
-  getProjectHref,
-  getProjectPaths,
-  getProjectsPageHref,
-  getProjectsPagePaths,
-} = await import("../../src/lib/projects");
+const { getFeaturedProjects, getListedProjects, getProjects, getProjectHref, getProjectPaths } = await import("../../src/lib/projects");
 
 /** Projet minimal : seuls `order` et `featured` comptent pour ces fonctions. */
 function project(id: string, order: number, featured = false) {
@@ -66,7 +56,6 @@ describe("fiches à venir", () => {
     entries.value = [upcoming("stage", 1), project("a", 2), project("b", 3)];
 
     expect((await getListedProjects()).map((p) => p.id)).toEqual(["a", "b"]);
-    expect((await getProjectsPage(1)).all.map((p) => p.id)).toEqual(["a", "b"]);
     // Toujours connue de getProjects : le plan du site et les cartes OG la lisent.
     expect((await getProjects()).map((p) => p.id)).toEqual(["stage", "a", "b"]);
   });
@@ -85,58 +74,6 @@ describe("fiches à venir", () => {
     expect(stage?.props.next).toBeUndefined();
     expect(paths.find((path) => path.params.slug === "a")?.props.next?.id).toBe("b");
     expect(paths.find((path) => path.params.slug === "b")?.props.previous?.id).toBe("a");
-  });
-});
-
-describe("getProjectsPage", () => {
-  it("remplit la première page et garde le reste pour la suivante", async () => {
-    entries.value = projects(PROJECTS_PER_PAGE + 2);
-
-    const first = await getProjectsPage(1);
-    expect(first.projects).toHaveLength(PROJECTS_PER_PAGE);
-    expect(first.totalPages).toBe(2);
-    expect(first.currentPage).toBe(1);
-    // Les filtres de la liste cherchent dans tous les projets, page ou non.
-    expect(first.all).toHaveLength(PROJECTS_PER_PAGE + 2);
-
-    const second = await getProjectsPage(2);
-    expect(second.projects.map((p) => p.id)).toEqual([
-      `p${PROJECTS_PER_PAGE + 1}`,
-      `p${PROJECTS_PER_PAGE + 2}`,
-    ]);
-  });
-
-  it("ne compte qu'une page quand tout tient dessus", async () => {
-    entries.value = projects(PROJECTS_PER_PAGE);
-    expect((await getProjectsPage(1)).totalPages).toBe(1);
-  });
-
-  it("annonce une page même sans aucun projet", async () => {
-    // Zéro page ferait échouer `getStaticPaths` et laisserait /projects en 404.
-    const page = await getProjectsPage(1);
-    expect(page.totalPages).toBe(1);
-    expect(page.projects).toEqual([]);
-  });
-
-  it("renvoie une tranche vide au-delà de la dernière page", async () => {
-    entries.value = projects(3);
-    expect((await getProjectsPage(9)).projects).toEqual([]);
-  });
-});
-
-describe("getProjectsPageHref", () => {
-  it("garde la première page sur /projects", () => {
-    expect(getProjectsPageHref(1)).toBe("/portfolio/projects/");
-  });
-
-  it("numérote les suivantes", () => {
-    expect(getProjectsPageHref(2)).toBe("/portfolio/projects/page/2/");
-  });
-
-  it("traite 0 et les négatifs comme la première page", () => {
-    // Pagination passe `currentPage - 1` sans le borner.
-    expect(getProjectsPageHref(0)).toBe("/portfolio/projects/");
-    expect(getProjectsPageHref(-1)).toBe("/portfolio/projects/");
   });
 });
 
@@ -170,8 +107,6 @@ describe("langue", () => {
   it("préfixe les URL anglaises", () => {
     entries.value = projects(1);
 
-    expect(getProjectsPageHref(1, "en")).toBe("/portfolio/en/projects/");
-    expect(getProjectsPageHref(2, "en")).toBe("/portfolio/en/projects/page/2/");
     expect(getProjectHref(project("p1", 1) as never, "en")).toBe("/portfolio/en/projects/p1/");
     expect(getProjectHref(project("p1", 1) as never)).toBe("/portfolio/projects/p1/");
   });
@@ -187,20 +122,5 @@ describe("getProjectPaths", () => {
     expect(paths[1].props.next?.id).toBe("c");
     expect(paths[0].props.previous).toBeUndefined();
     expect(paths[2].props.next).toBeUndefined();
-  });
-});
-
-describe("getProjectsPagePaths", () => {
-  it("ne génère que les pages à partir de la deuxième", async () => {
-    entries.value = projects(PROJECTS_PER_PAGE * 2 + 1);
-    const paths = await getProjectsPagePaths("en");
-
-    expect(paths.map((path) => path.params.page)).toEqual(["2", "3"]);
-    expect(entries.collection).toBe("projectsEn");
-  });
-
-  it("n'en génère aucune quand tout tient sur une page", async () => {
-    entries.value = projects(PROJECTS_PER_PAGE);
-    expect(await getProjectsPagePaths()).toEqual([]);
   });
 });

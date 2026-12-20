@@ -33,11 +33,8 @@ test("le texte de présentation se déplie et se replie", async ({ page }) => {
   await expect(paragraphs).toHaveCount(1);
 });
 
-test("les filtres repliés permettent de trouver une fiche et son sommaire", async ({ page }) => {
+test("la liste mène à une fiche et à son sommaire", async ({ page }) => {
   await page.goto("projects/");
-  await expect(page.getByLabel("Statut")).toBeHidden();
-  await page.getByRole("button", { name: "Filtrer", exact: true }).tap();
-  await page.getByLabel("Technologie").selectOption("Java");
   const card = page.locator('[data-project-list] a[href$="/musigma/"]');
   await expect(card.locator("[data-card-teaser]")).toBeVisible();
   await card.tap();

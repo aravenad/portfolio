@@ -29,11 +29,11 @@ justifie : ce document n'en donne que la carte.
 | `src/components/pages/` | Le contenu de chaque page, commun aux deux langues | Lit la langue dans l'URL |
 | `src/layouts/BaseLayout.astro` | Le document HTML commun : `<head>`, header, footer, scripts globaux | Toute page passe par lui |
 | `src/components/sections/` | Blocs de page (hero, compétences, parcours…) | Lisent les données, composent des `ui/` |
-| `src/components/ui/` | Primitives réutilisables ; `button-styles.ts` : les surfaces cliquables partagées (boutons, pagination) | Ne lisent aucune donnée : tout arrive par les props |
+| `src/components/ui/` | Primitives réutilisables ; `button-styles.ts` : les surfaces cliquables partagées par les boutons | Ne lisent aucune donnée : tout arrive par les props |
 | `src/components/layout/` | Header et footer ; le footer ouvre le plan du site par-dessus la page (`popover`) | Persistés entre les pages (`transition:persist`) |
 | `src/data/` | Contenu éditable en TypeScript ; `ui.ts` : tous les textes de l'interface | Chaque contenu a sa version anglaise à côté (`…En`), vérifiée par `tests/data/` |
 | `src/content/projects/` | Une fiche Markdown par projet ; `en/` : les mêmes en anglais | Schéma dans `src/content.config.ts`, vérifié au build |
-| `src/lib/` | Logique pure : URL, langues, thème, projets, navigation, sommaire, pagination, CV public, données structurées, mesure d'audience | Règles testées avec Vitest |
+| `src/lib/` | Logique pure : URL, langues, thème, projets, navigation, sommaire, CV public, données structurées, mesure d'audience | Règles testées avec Vitest |
 | `src/styles/global.css` | Thème Tailwind, calques du fond, utilitaires, rendu Markdown | Seule feuille de style globale |
 | `src/assets/` | Images traitées par Vite (URL empreintée) | Celles que le CSS, le code ou les fiches importent |
 | `public/` | Fichiers servis tels quels (CV, favicon, images d'aperçu) ; `demos/` : les démos jouables, construites dans le dépôt de chaque projet | Nom stable : c'est lui qui fait l'URL. Ne jamais retoucher `demos/` à la main |
@@ -46,14 +46,13 @@ justifie : ce document n'en donne que la carte.
 ```text
 src/data/*.ts ─────────────┐
 src/content/projects/*.md ─┴─> src/lib/projects.ts ─> sections/ ─> components/pages/ ─> pages/ ─> dist/*.html
-     (schéma : content.config.ts)    (tri, pagination)      (ui/)          (BaseLayout)
+     (schéma : content.config.ts)    (tri, sélection)      (ui/)          (BaseLayout)
 ```
 
 | URL (français) | Composant | Contenu |
 | :--- | :--- | :--- |
 | `/` | `Home.astro` | Hero, compétences ×2, parcours, projets mis en avant, contact |
 | `/projects` | `ProjectsListPage.astro` | Première page de la liste (6 projets) |
-| `/projects/page/N` | `ProjectsListPage.astro` | Pages suivantes, générées selon le nombre de projets |
 | `/projects/<fichier>` | `ProjectDetail.astro` | Une fiche, son sommaire, les projets voisins |
 | `/colophon` | `ColophonPage.astro` | « Comment ce site est fait » : trame, thème, performance, chiffres avant et après (`src/data/colophon.ts`) |
 
@@ -155,8 +154,6 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 | Menu mobile, barre qui se détend, lien actif au défilement | `layout/Header.astro` | `lib/nav.ts` |
 | Bouton de retour en haut | `ui/BackToTop.astro` | `lib/back-to-top.ts` |
 | Copie de l'adresse e-mail à côté du lien `mailto:`, adresse affichée si la copie est refusée | `ui/CopyButton.astro` | `lib/copy.ts`, `e2e/contact.spec.ts` |
-| Glissement de la page active | `ui/Pagination.astro` | `lib/pagination.ts` |
-| Filtres de la liste des projets (statut, compétence, technologie), gardés dans l'adresse | `sections/ProjectsList.astro` | `lib/project-filters.ts`, `e2e/pages.spec.ts` |
 | Sommaire des fiches et curseur de lecture | `ui/TableOfContents.astro` | `lib/toc.ts` |
 | Bouton de thème, front de glyphes qui descend puis remonte | `layout/Header.astro` | `lib/theme.ts`, `lib/theme-front.ts` |
 | Lien de langue recalé après chaque navigation | `layout/Header.astro` | `lib/i18n.ts` |
@@ -194,15 +191,10 @@ gardent `'unsafe-inline'`, que des centaines d'attributs `style` réclament.
 `e2e/build.spec.ts` contrôle la directive des scripts dans le HTML produit.
 Une empreinte manquante provoque aussi une erreur de console dans Chromium.
 
-**Filtres des projets.** Chaque page de la liste porte toutes les fiches,
-celles des autres pages masquées (`data-off-page`) : sans script, rien ne
-change. Le script montre quatre listes déroulantes (statut, type, compétence,
-technologie), cherche dans tous les
-projets dès qu'un critère est choisi et masque alors la pagination. Les
-critères vont dans l'adresse (`?competence=optimiser`) par `replaceState`, pour
-qu'un lien filtré se partage. Les choix proposés sont ceux que les fiches
-contiennent. Le type (`kind`, une valeur de `KINDS`) dit ce qu'est le projet ;
-`tags` ne liste que des technologies.
+**Liste des projets.** Une seule page, sans filtre ni pagination : une
+douzaine de fiches se parcourt d'un coup d'œil. L'ancienne `/projects/page/2`
+redirige vers la liste (`astro.config.mjs`). Le type (`kind`, une valeur de
+`KINDS`) dit ce qu'est le projet ; `tags` ne liste que des technologies.
 
 **Démo jouable.** Le champ `demo` d'une fiche (`src`, dossier sous
 `/demos/`, et `caption`, but du jeu et commandes) affiche sous l'en-tête une

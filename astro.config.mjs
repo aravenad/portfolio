@@ -34,16 +34,21 @@ export default defineConfig({
   // la SAÉ : un lien déjà partagé (CV, LinkedIn, moteur de recherche) mène
   // toujours à la fiche. GitHub Pages ne sait pas rediriger : Astro publie à
   // chaque ancienne adresse une page qui renvoie aussitôt à la nouvelle.
-  redirects: projectRedirects({
-    'sae-3-01-2026': 'passe',
-    'developpement-application': 'musigma',
-    'creation-base-de-donnees': 'titanic',
-    'exploitation-base-de-donnees': 'open-food-facts',
-    'comparaison-algorithmique': 'classement-depeches',
-    'mise-en-oeuvre-site-web': 'site-capgemini',
-    'installation-poste-de-travail': 'poste-debian',
-    'installation-services-reseau': 'serveur-web-debian',
-  }),
+  redirects: {
+    // La liste tenait sur deux pages : un lien vers la seconde mène à la liste.
+    '/projects/page/2': '/projects',
+    '/en/projects/page/2': '/en/projects',
+    ...projectRedirects({
+      'sae-3-01-2026': 'passe',
+      'developpement-application': 'musigma',
+      'creation-base-de-donnees': 'titanic',
+      'exploitation-base-de-donnees': 'open-food-facts',
+      'comparaison-algorithmique': 'classement-depeches',
+      'mise-en-oeuvre-site-web': 'site-capgemini',
+      'installation-poste-de-travail': 'poste-debian',
+      'installation-services-reseau': 'serveur-web-debian',
+    }),
+  },
 
   integrations: [
     icon(),

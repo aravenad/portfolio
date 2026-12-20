@@ -1,6 +1,6 @@
 /**
- * Les surfaces cliquables du site, partagées par Button et Pagination pour que
- * les deux ne divergent plus.
+ * Les surfaces cliquables du site, partagées par Button et les autres boutons
+ * pour que tous gardent le même relief.
  *
  * Chaque bouton est un objet en relief (`surface-raised`, dans global.css) : un
  * dégradé qui s'assombrit vers le bas, entre deux arêtes, avec une ombre
