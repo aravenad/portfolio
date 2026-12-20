@@ -14,11 +14,11 @@ une fiche, changer de langue puis rejoindre le contact. Refaire le trajet à
 | Action | Résultat attendu |
 | --- | --- |
 | Ouvrir l'accueil et suivre « Parcours » | Le nom, les compétences, les expériences et les projets sont lisibles. Le titre visé reste visible sous la barre de navigation. |
-| Sur téléphone, ouvrir le menu puis « Lire la suite » dans « À propos » | Le menu se ferme après le choix d'une section. Le texte se déplie et se replie sans défilement horizontal. |
+| Sur téléphone, ouvrir le menu puis choisir « À propos » | Le menu se ferme après le choix d'une section. Le texte tient dans l'écran, sans défilement horizontal. |
 | Ouvrir « Projets » | Toutes les fiches tiennent sur une page, dans l'ordre. L'ancienne adresse `/projects/page/2/` ramène à la liste. |
 | Ouvrir une fiche et suivre un lien du sommaire | Le titre correspond à la carte. La bonne section apparaît. Sur téléphone, le sommaire se referme. |
 | Passer du français à l'anglais sur une fiche puis revenir | La même fiche s'ouvre dans l'autre langue. Sur l'accueil, changer de langue en cours de lecture conserve la section visible. |
-| Rejoindre « Contact » depuis les projets | La page atteint le contact. L'adresse copiée correspond au lien e-mail. Si le navigateur refuse la copie, l'adresse reste lisible et sélectionnable. |
+| Rejoindre « Contact » depuis les projets | La page atteint le contact. Le lien e-mail affiche l'adresse qu'il ouvre. |
 | Télécharger le CV depuis chaque langue | Chaque lien ouvre le PDF public dans la bonne langue. Vérifier également que GitHub et LinkedIn mènent aux bons profils. |
 
 ## Vérifications selon la modification
@@ -28,7 +28,7 @@ une fiche, changer de langue puis rejoindre le contact. Refaire le trajet à
 | Une fiche ou sa traduction | Les deux versions décrivent le même projet. Les technologies, le statut, l'ordre et les compétences concordent. Vérifier les liens externes et les légendes. |
 | La navigation ou le style | Avec Tab, atteindre le lien d'évitement puis les commandes dans un ordre logique. Le focus reste visible. Échap ferme les panneaux et rend le focus au bouton. Vérifier le contraste des deux thèmes et la lisibilité avec les animations réduites. |
 | Les réglages | Dans un profil vierge, le thème est sombre. Choisir le thème clair, changer de page et de langue, puis recharger. Le choix reste actif. |
-| Les captures ou la démo | Sur Dauphinéo, agrandir une capture, zoomer et fermer avec Échap. Le focus revient à la miniature. Sur Arrow Block, le jeu attend le clic, reçoit le clavier et s'arrête à la demande. |
+| Les captures ou la démo | Sur Dauphinéo, agrandir une capture et fermer avec Échap. Le focus revient à la miniature. Sur Arrow Block, le jeu attend le clic, reçoit le clavier et s'arrête à la demande. |
 | Les URL ou le référencement | Ouvrir `/projects/sae-3-01-2026/` et vérifier la redirection vers PASSE. Une adresse inconnue sous `/en/` affiche une page 404 en anglais avec un retour vers l'accueil anglais. Contrôler les ancres, le titre, la description et l'image d'aperçu. |
 | La mesure d'audience | Dans les mentions légales, désactiver le comptage puis recharger. Le refus persiste. Aucune requête vers GoatCounter ne doit partir en prévisualisation, après un refus ou si le navigateur signale Do Not Track ou Global Privacy Control. |
 

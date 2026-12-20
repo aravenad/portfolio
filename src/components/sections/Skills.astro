@@ -1,5 +1,4 @@
 ---
-import ReadMore from "../ui/ReadMore.astro";
 import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import SkillChip from "../ui/SkillChip.astro";
@@ -36,12 +35,12 @@ const skillsColumn = reverse ? "lg:col-start-1" : "lg:col-start-2";
     </div>
 
     <div class:list={["lg:row-start-2", textColumn]}>
-      <ReadMore class="mt-6 text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
+      <div class="mt-6 flex flex-col gap-4 text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
         <slot />
-      </ReadMore>
+      </div>
     </div>
 
-    {/* `lg:mt-6` : la même marge que le texte, posée dans ReadMore. */}
+    {/* `lg:mt-6` : la même marge que le texte. */}
     <div class:list={["mt-12 lg:row-start-2 lg:mt-6", skillsColumn]}>
       {
         variant === "grid" ? (

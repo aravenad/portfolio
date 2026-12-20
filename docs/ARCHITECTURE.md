@@ -14,8 +14,8 @@ justifie : ce document n'en donne que la carte.
   vivent dans `src/data/` et `src/content/`. Les modifier ne demande pas de
   toucher aux composants.
 - **Le moins de JavaScript possible.** Un routeur de transitions, la trame de
-  glyphes du fond et quelques comportements : environ 53 Ko pour tout le site,
-  23 Ko compressé (`npm run budget` donne le chiffre à jour). Sans JavaScript,
+  glyphes du fond et quelques comportements : environ 45 Ko pour tout le site,
+  19 Ko compressé (`npm run budget` donne le chiffre à jour). Sans JavaScript,
   tout le contenu reste lisible et tous les liens fonctionnent.
 - **Toute décision est testable hors navigateur.** Les scripts des composants
   mesurent le DOM et appliquent un résultat ; la règle qui décide est dans
@@ -147,8 +147,6 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 | Comportement | Script | Règle testée |
 | :--- | :--- | :--- |
 | Menu mobile, barre qui se détend, lien actif au défilement | `layout/Header.astro` | `lib/nav.ts` |
-| Bouton de retour en haut | `ui/BackToTop.astro` | `lib/back-to-top.ts` |
-| Copie de l'adresse e-mail à côté du lien `mailto:`, adresse affichée si la copie est refusée | `ui/CopyButton.astro` | `lib/copy.ts`, `e2e/contact.spec.ts` |
 | Sommaire des fiches et curseur de lecture | `ui/TableOfContents.astro` | `lib/toc.ts` |
 | Bouton de thème, changement en fondu | `layout/Header.astro` | `lib/theme.ts` |
 | Lien de langue recalé après chaque navigation | `layout/Header.astro` | `lib/i18n.ts` |
@@ -157,9 +155,8 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 | Page vue comptée par GoatCounter, sur le vrai domaine seulement | `layouts/BaseLayout.astro` | `lib/analytics.ts`, `e2e/analytics.spec.ts` |
 | Refus d'être compté, depuis les mentions légales | `pages/LegalPage.astro` | `lib/analytics.ts`, `e2e/analytics.spec.ts` |
 | Liens du plan du site | `layout/Footer.astro` | `e2e/build.spec.ts` |
-| Texte replié sous lg (« Lire la suite » / « Réduire »), ouverture et fermeture animées | `ui/ReadMore.astro` | `e2e/mobile.spec.ts` |
 | Démo jouable chargée au clic, arrêtable, hauteur et niveaux réussis suivis par messages | `ProjectDemo.astro` | `lib/demo.ts`, `e2e/demo.spec.ts` |
-| Captures agrandies au clic, zoom (molette, pincement, clic, clavier) et retour animé vers la miniature | `ImageViewer.astro` | `lib/viewer.ts`, `e2e/viewer.spec.ts` |
+| Captures agrandies au clic, dans un `<dialog>` modal | `ImageViewer.astro` | `lib/viewer.ts`, `e2e/viewer.spec.ts` |
 | Trame de glyphes du fond, de ses échos, des couvertures, des logos et du survol des boutons | `ui/GlyphField.astro`, `ui/GlyphEchoes.astro`, `ui/GlyphLogo.astro`, `ui/Button.astro` | `lib/glyph.ts` |
 
 **Mesure d'audience.** GoatCounter, sans cookie ni script tiers : à chaque
