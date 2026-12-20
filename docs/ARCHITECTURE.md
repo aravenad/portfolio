@@ -13,9 +13,10 @@ justifie : ce document n'en donne que la carte.
 - **Le contenu est séparé du code.** Textes, compétences, parcours et projets
   vivent dans `src/data/` et `src/content/`. Les modifier ne demande pas de
   toucher aux composants.
-- **Le moins de JavaScript possible.** Un routeur de transitions et quelques
-  comportements (~28 Ko, 9 Ko compressé). Sans JavaScript, tout le contenu
-  reste lisible et tous les liens fonctionnent.
+- **Le moins de JavaScript possible.** Un routeur de transitions, la trame de
+  glyphes du fond et quelques comportements : environ 60 Ko pour tout le site,
+  27 Ko compressé (`npm run budget` donne le chiffre à jour). Sans JavaScript,
+  tout le contenu reste lisible et tous les liens fonctionnent.
 - **Toute décision est testable hors navigateur.** Les scripts des composants
   mesurent le DOM et appliquent un résultat ; la règle qui décide est dans
   `src/lib/`, en TypeScript pur, et testée.
