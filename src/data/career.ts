@@ -1,9 +1,5 @@
 import type { CareerEntry } from "../types";
 import { withFrenchSpacing } from "../lib/typography";
-import { internshipDates } from "./internship";
-
-const datesFr = internshipDates("fr");
-const datesEn = internshipDates("en");
 
 /**
  * Logos : `icon` pour une marque de simple-icons, sinon `initials`, ou un
@@ -22,7 +18,7 @@ export const experiences: CareerEntry[] = withFrenchSpacing([
     location: "Grenoble et alentours",
     period: "Avril – juin 2027",
     description:
-      `Stage de fin de deuxième année de BUT, de 10 à 12 semaines : du ${datesFr.start} au ${datesFr.end}, prolongeable jusqu'au ${datesFr.extendedTo}. Je cherche une entreprise, de préférence en développement web.`,
+      "Stage de fin de deuxième année de BUT, de 10 à 12 semaines. Je cherche une entreprise, de préférence en développement web.",
     icon: "calendar",
     upcoming: true,
     project: "stage-2027",
@@ -64,7 +60,7 @@ export const experiences: CareerEntry[] = withFrenchSpacing([
     location: "Meylan",
     period: "Juin 2018",
     description:
-      "Découverte des métiers de l'informatique en entreprise : échanges avec les salariés et accompagnement de l'un d'eux sur des tâches simples, sous sa supervision.",
+      "Découverte des métiers de l'informatique en entreprise, aux côtés d'un salarié.",
     icon: "simple-icons:siemens",
   },
   {
@@ -74,7 +70,7 @@ export const experiences: CareerEntry[] = withFrenchSpacing([
     location: "Grenoble",
     period: "Janvier 2017",
     description:
-      "Découverte du fonctionnement d'un laboratoire de recherche, échanges avec les chercheurs et assistance dans leur travail quotidien.",
+      "Découverte d'un laboratoire de recherche, aux côtés des chercheurs.",
     initials: "UGA",
   },
 ]);
@@ -121,7 +117,7 @@ export const experiencesEn: CareerEntry[] = [
     location: "Grenoble area",
     period: "April – June 2027",
     description:
-      `End-of-second-year internship for my BUT, 10 to 12 weeks long: from ${datesEn.start} to ${datesEn.end}, extendable to ${datesEn.extendedTo}. I am looking for a company, ideally in web development.`,
+      "End-of-second-year internship for my BUT, 10 to 12 weeks long. I am looking for a company, ideally in web development.",
     icon: "calendar",
     upcoming: true,
     project: "stage-2027",
@@ -163,7 +159,7 @@ export const experiencesEn: CareerEntry[] = [
     location: "Meylan",
     period: "June 2018",
     description:
-      "Discovering IT jobs in a company: talks with employees, and shadowing one of them on simple tasks under their supervision.",
+      "Discovering IT jobs in a company, alongside an employee.",
     icon: "simple-icons:siemens",
   },
   {
@@ -173,7 +169,7 @@ export const experiencesEn: CareerEntry[] = [
     location: "Grenoble",
     period: "January 2017",
     description:
-      "Discovering how a research laboratory works, talking with researchers and assisting them in their daily work.",
+      "Discovering a research laboratory, alongside its researchers.",
     initials: "UGA",
   },
 ];

@@ -66,9 +66,11 @@ La version anglaise a les mêmes routes, préfixées par `/en` :
   de la matière du haut de page, sous un motif au trait choisi par `cover`.
   Pas de capture d'écran : les projets sont trop anciens pour en avoir, et une
   capture jurerait avec la direction artistique.
-- **Une fiche suit la grille du PPP** : le corps Markdown (contexte, objectifs,
-  réalisation, résultats), puis `role`, les compétences du PN et `learned`,
-  rendus par `ProjectDetail.astro` seulement s'ils sont renseignés. La fiche
+- **Une fiche suit la grille du PPP** : `role` en tête, pour qu'un recruteur le
+  lise d'abord, puis le corps Markdown (contexte, objectifs, réalisation,
+  résultats), les compétences du PN et `learned`, rendus par
+  `ProjectDetail.astro` seulement s'ils sont renseignés. Le corps reste court :
+  décisions et résultats, sans le détail des comptes. La fiche
   n'écrit que ses codes de SAÉ et d'AC ; `src/data/pn.ts` en donne les
   intitulés, `src/lib/competences.ts` range les AC par compétence et niveau, et
   `ProjectCompetences.astro` les affiche.
@@ -315,7 +317,7 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 
 | Je veux… | Je fais… |
 | :--- | :--- |
-| **Ajouter un projet** | Prendre modèle sur les fiches de Musigma en [français](../src/content/projects/musigma.md) et en [anglais](../src/content/projects/en/musigma.md). Garder le même nom de fichier dans les deux langues, car il détermine l'URL. Choisir un `order` libre et un `teaser` de 70 caractères maximum pour chaque langue. |
+| **Ajouter un projet** | Prendre modèle sur les fiches de Musigma en [français](../src/content/projects/musigma.md) et en [anglais](../src/content/projects/en/musigma.md). Garder le même nom de fichier dans les deux langues, car il détermine l'URL. Choisir un `order` libre et un `teaser` de 70 caractères maximum pour chaque langue : c'est lui que montrent les cartes, le `summary` ouvrant la fiche. |
 | **Ajouter une compétence** | Une entrée dans `src/data/skills.ts` (technique : une seule liste ; transversale : `softSkills` et `softSkillsEn`, au même rang). Les tuiles techniques vont par rangées de quatre, chacune sous un intitulé (`GROUPS` dans `skills.ts`, `skills.technical.groups` dans `ui.ts`) : les tests refusent une rangée incomplète. Une couleur de marque trop sombre fait échouer les tests : l'éclaircir, comme indiqué en tête du fichier. Une couleur quasi blanche, ou trop pâle pour la tuile claire comme le jaune de JavaScript, demande en plus `colorLight` pour le thème clair. |
 | **Ajouter une expérience** | Une entrée dans `experiences` (ou `education`) et sa traduction au même rang dans `experiencesEn` (ou `educationEn`), dans `src/data/career.ts`. Les formats de période sont décrits en tête du fichier. Les tests comparent les années. |
 | **Modifier un texte de l'interface** | `src/data/ui.ts`, dans les deux langues. |

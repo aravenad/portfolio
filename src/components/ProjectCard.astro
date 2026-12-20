@@ -65,21 +65,15 @@ const statusClass = status === "en-cours" ? "text-accent/80 light:text-accent" :
       {title}
     </Heading>
 
-    {/* Sur téléphone, le résumé court quand la fiche en a un ; sinon le résumé, coupé. */}
-    {
-      teaser && (
-        <p class="mt-1.5 text-sm leading-6 text-zinc-400 sm:hidden" data-card-teaser>
-          {teaser}
-        </p>
-      )
-    }
+    {/*
+      Le résumé court quand la fiche en a un, à toutes les tailles : le long
+      résumé, coupé à trois lignes sur la carte, s'affiche en tête de la fiche.
+    */}
     <p
-      class:list={[
-        "mt-1.5 text-sm leading-6 text-zinc-400 sm:mt-3 sm:block sm:line-clamp-none",
-        teaser ? "hidden" : "line-clamp-3",
-      ]}
+      class:list={["mt-1.5 text-sm leading-6 text-zinc-400 sm:mt-3", !teaser && "line-clamp-3"]}
+      data-card-teaser={teaser ? "" : undefined}
     >
-      {summary}
+      {teaser ?? summary}
     </p>
 
     {
