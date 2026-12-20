@@ -25,7 +25,7 @@ une fiche, changer de langue puis rejoindre le contact. Refaire le trajet à
 
 | Si la modification touche… | À vérifier |
 | --- | --- |
-| Une fiche ou sa traduction | Les deux versions décrivent le même projet. Les technologies, le statut, l'ordre et les compétences concordent. Vérifier les liens externes, les légendes et la carte de partage. |
+| Une fiche ou sa traduction | Les deux versions décrivent le même projet. Les technologies, le statut, l'ordre et les compétences concordent. Vérifier les liens externes et les légendes. |
 | La navigation ou le style | Avec Tab, atteindre le lien d'évitement puis les commandes dans un ordre logique. Le focus reste visible. Échap ferme les panneaux et rend le focus au bouton. Vérifier le contraste des deux thèmes et la lisibilité avec les animations réduites. |
 | Les réglages | Dans un profil vierge, le thème est sombre. Choisir le thème clair, changer de page et de langue, puis recharger. Le choix reste actif. |
 | Les captures ou la démo | Sur Dauphinéo, agrandir une capture, zoomer et fermer avec Échap. Le focus revient à la miniature. Sur Arrow Block, le jeu attend le clic, reçoit le clavier et s'arrête à la demande. |

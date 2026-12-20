@@ -116,15 +116,11 @@ La version anglaise a les mêmes routes, préfixées par `/en` :
   page intérieure, son fil d'Ariane (`BreadcrumbList`, émis par
   `Breadcrumb.astro`, donc identique au fil affiché) ; chaque fiche listée, son
   projet (`SoftwareSourceCode` s'il a un dépôt, `CreativeWork` sinon : titre,
-  résumé, année, technologies, dépôt, carte d'aperçu, et l'auteur relié à la
+  résumé, année, technologies, dépôt, et l'auteur relié à la
   `Person` par son `@id`). La politique de sécurité ne compte pas ces blocs :
   ils ne s'exécutent pas.
-- **L'aperçu d'un lien** (LinkedIn, messageries) montre `public/og-v6.jpg`,
-  sauf sur une fiche, qui a sa propre carte : sa couverture tramée, son titre
-  chromé, l'auteur, l'équipe et l'année (`src/assets/og/<langue>/<fiche>.jpg`,
-  trouvée par `src/lib/og.ts` et passée au gabarit par la prop `image`). Vite
-  lui donne une empreinte dans son nom : refaite, elle change d'URL, et
-  LinkedIn la retélécharge sans renommage manuel.
+- **L'aperçu d'un lien** (LinkedIn, messageries) montre `public/og-v6.jpg`
+  sur toutes les pages, fiches comprises.
 - **La page 404** (`NotFoundPage.astro`) existe dans les deux langues, mais
   GitHub Pages ne sert que `404.html`, à la racine. Celle-ci rejoint donc la
   version anglaise (`/en/404/`), avant d'être peinte, pour une adresse sous
@@ -333,7 +329,7 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 
 | Je veux… | Je fais… |
 | :--- | :--- |
-| **Ajouter un projet** | Prendre modèle sur les fiches de Musigma en [français](../src/content/projects/musigma.md) et en [anglais](../src/content/projects/en/musigma.md). Garder le même nom de fichier dans les deux langues, car il détermine l'URL. Choisir un `order` libre et un `teaser` de 70 caractères maximum pour chaque langue. Lancer `npm run og` pour les cartes d'aperçu. |
+| **Ajouter un projet** | Prendre modèle sur les fiches de Musigma en [français](../src/content/projects/musigma.md) et en [anglais](../src/content/projects/en/musigma.md). Garder le même nom de fichier dans les deux langues, car il détermine l'URL. Choisir un `order` libre et un `teaser` de 70 caractères maximum pour chaque langue. |
 | **Ajouter une compétence** | Une entrée dans `src/data/skills.ts` (technique : une seule liste ; transversale : `softSkills` et `softSkillsEn`, au même rang). Les tuiles techniques vont par quatre, une rangée de la grille : les tests refusent une rangée incomplète. Une couleur de marque trop sombre fait échouer les tests : l'éclaircir, comme indiqué en tête du fichier. Une couleur quasi blanche, ou trop pâle pour la tuile claire comme le jaune de JavaScript, demande en plus `colorLight` pour le thème clair. |
 | **Ajouter une expérience** | Une entrée dans `experiences` (ou `education`) et sa traduction au même rang dans `experiencesEn` (ou `educationEn`), dans `src/data/career.ts`. Les formats de période sont décrits en tête du fichier. Les tests comparent les années. |
 | **Modifier un texte de l'interface** | `src/data/ui.ts`, dans les deux langues. |
@@ -342,7 +338,7 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 | **Ajouter une langue** | L'ajouter à `languages` (`src/lib/i18n.ts`), lui donner un dictionnaire dans `ui.ts`, ses contenus (`…De`…), une collection dans `content.config.ts`, et ses fichiers dans `src/pages/<code>/`. Le sélecteur du header, prévu pour deux langues, devient alors une liste. |
 | **Ajouter un comportement JS** | Placer la règle dans `src/lib/` et la tester avec Vitest. La relier au composant via `onEachPage((signal) => …)`. Pour une interaction critique, compléter le parcours correspondant dans `e2e/`. |
 | **Changer une couleur** | `--color-accent` dans `@theme` (`global.css`) pour le sombre, et dans le bloc `:root[data-theme="light"]` pour le clair, qui redéfinit aussi l'échelle `zinc`. Les autres teintes du sombre sont les gris `zinc` de Tailwind, sauf `zinc-500`, redéfini dans `@theme` ; un gris de texte sous 4,5:1 fait échouer les tests. |
-| **Refaire l'image d'aperçu** | Modifier `tools/og.html`, la rendre (commande ci-dessous) sous un **nouveau nom** (`og-v7.jpg`), puis pointer `ogImage` dessus dans `BaseLayout`. LinkedIn garde en cache l'ancienne URL ; ne pas supprimer l'ancien fichier, les partages existants y pointent. Les cartes des fiches, elles, se refont par `npm run og` (titre, équipe, année ou couverture changés, ou retouche de `tools/og-projects/Card.astro`). |
+| **Refaire l'image d'aperçu** | Modifier `tools/og.html`, la rendre (commande ci-dessous) sous un **nouveau nom** (`og-v7.jpg`), puis pointer `ogImage` dessus dans `BaseLayout` et supprimer l'ancien fichier. LinkedIn garde en cache l'aperçu d'une URL : seul un nouveau nom le fait changer. |
 | **Retoucher le fondu du fond** | Modifier `tools/chrome-fade/chrome-fade.svg`, puis `node tools/chrome-fade/render.mjs` (détails dans son README). |
 | **Charger une ressource d'un autre site** | Ajouter son origine à la directive qui la concerne dans `sitePolicy()` (`src/lib/csp.ts`), avec son test. Un script en ligne n'a besoin de rien : le build calcule son empreinte. |
 | **Changer de domaine** | Mettre à jour `site` dans `astro.config.mjs`, `SITE_ORIGIN` dans `tests/helpers/render.ts` et l’origine de `e2e/build.spec.ts`, le domaine personnalisé dans les réglages Pages du dépôt, puis les DNS chez le registraire (Infomaniak). Pour revenir sur `aravenad.github.io/portfolio`, remettre aussi `base: '/portfolio'` et le préfixe `/portfolio/` dans `e2e/` et `playwright.config.ts`. |
@@ -383,14 +379,6 @@ messageries ignorent un aperçu de plus de 300 Ko, et le budget de performance
 La police est Noto Sans, celle du site : elle doit être installée sur la
 machine qui fait la capture (fonts.google.com), sinon Chrome en substitue une
 autre. Vérifier le rendu avant de le publier.
-
-Les cartes des fiches ne sont pas rendues par `astro build` : la trame de la
-couverture se peint dans un `<canvas>` du navigateur.
-`npm run og` (`tools/og-projects/render.mjs`) lance son
-propre `astro dev`, le seul à servir la page des cartes (`/__og/<langue>/<fiche>/`,
-intégration `ogCards` d'`astro.config.mjs`), et la capture à 2× dans le Chromium de Playwright, réduite ensuite en JPEG de
-1200 × 630. Le nom d'une carte porte une empreinte (src/lib/og.ts) : pas de
-version à la main comme pour `og-v6.jpg`.
 
 ## 7. Workflow de publication
 
@@ -434,15 +422,13 @@ request vers `main`, ou à la main (onglet Actions, « Run workflow »).
 | Fichier | Sert à |
 | :--- | :--- |
 | `og.html` | Source de l'image d'aperçu `public/og-v6.jpg` (§6) |
-| `og-projects/` | La page des cartes d'aperçu des fiches et leur rendu, `npm run og` (§6) |
 | `chrome-fade/` | Source et script de rendu du masque de fondu du fond |
 | `budget/` | Le budget de performance, `npm run budget` après un build, et en CI |
 | `cv-pdf/` | Allège un export du CV public avant de le copier dans `public/` |
 
 **Budget de performance.** `budget/budget.mjs` mesure `dist/` : JavaScript
 total (brut et gzip), CSS gzip, page HTML la plus lourde, plus grosse image
-servie aux pages, plus lourde carte d'aperçu (les JPEG : celle du site et
-celles des fiches), poids total des démos (`demos/`) et plus lourd des CV
+servie aux pages, image d'aperçu du site (`og-v6.jpg`), poids total des démos (`demos/`) et plus lourd des CV
 en PDF. Chaque poste a un plafond,
 15 à 20 % au-dessus de sa taille au moment où il est fixé ; un dépassement fait
 échouer le job `build`, donc le déploiement. Relever un plafond se fait dans

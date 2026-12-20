@@ -76,8 +76,6 @@ export interface ProjectFacts {
   year?: number;
   /** Le dépôt du code, s'il est public. */
   repo?: string;
-  /** L'adresse complète de la carte d'aperçu. */
-  image?: string;
 }
 
 /**
@@ -98,7 +96,6 @@ export function projectSchema(siteURL: URL, lang: string, project: ProjectFacts)
     ...(project.year && { dateCreated: String(project.year) }),
     ...(project.tags.length > 0 && { keywords: project.tags.join(", ") }),
     ...(project.repo && { codeRepository: project.repo }),
-    ...(project.image && { image: project.image }),
     author: {
       "@type": "Person",
       "@id": personId(siteURL),
