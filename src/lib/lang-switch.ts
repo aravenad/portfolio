@@ -1,10 +1,10 @@
 /**
  * Garder sa place en changeant de langue, sans DOM.
  *
- * Changer de langue, c'est naviguer vers une autre page : sans rien faire, le
- * routeur ramène en haut, et le lecteur perd l'endroit où il en était. On note
- * donc la position au clic, et on la rétablit dans l'autre langue avant que la
- * nouvelle page ne s'affiche.
+ * Changer de langue, c'est naviguer vers une autre page : sans rien faire, la
+ * page s'ouvre en haut, et le lecteur perd l'endroit où il en était. On note
+ * donc la position au clic, et le script de fin de page de BaseLayout la
+ * rétablit dans l'autre langue avant que la nouvelle page ne s'affiche.
  *
  * Deux façons de retrouver l'endroit :
  *
@@ -53,24 +53,4 @@ export function readingPosition(
     offset: current?.top ?? 0,
     ratio: maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0,
   };
-}
-
-/**
- * Le défilement qui rétablit `position` sur la nouvelle page.
- *
- * `landmarkTop` : haut du même repère dans le document (pas dans la fenêtre),
- * ou `undefined` s'il n'existe pas dans cette langue. Le résultat est borné au
- * défilement possible : la page traduite peut être un peu plus courte.
- */
-export function restoredScrollY(
-  position: ReadingPosition,
-  landmarkTop: number | undefined,
-  maxScroll: number,
-): number {
-  const y =
-    position.id !== null && landmarkTop !== undefined
-      ? landmarkTop - position.offset
-      : position.ratio * maxScroll;
-
-  return Math.round(Math.min(Math.max(y, 0), Math.max(maxScroll, 0)));
 }

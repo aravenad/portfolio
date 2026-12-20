@@ -2,16 +2,15 @@ import { test as base, expect, type Page } from "@playwright/test";
 
 declare global {
   interface Window {
-    __pageLoads: number;
+    /** La fin de la transition qui a montré la page, s'il y en a une. */
+    __transition?: Promise<unknown>;
   }
 }
 
 /**
  * `test` de Playwright, avec deux ajouts sur chaque page :
  *
- * - un compteur d'`astro:page-load`, que `afterNavigation()` attend. Après un
- *   changement de page par le routeur, l'URL change avant que les scripts ne
- *   soient recâblés par `onEachPage()` : attendre l'URL ne suffit pas ;
+ * - la fin de la transition entre pages, que `afterNavigation()` attend ;
  * - un test qui échoue si la page a écrit une erreur dans la console ou levé
  *   une exception, même quand toutes les assertions passent. Seules sont
  *   tolérées celles qu'un fichier déclare par `test.use({ expectedErrors })`,
@@ -30,8 +29,10 @@ export const test = base.extend<{ expectedErrors: RegExp[] }>({
     page.on("pageerror", (error) => errors.push(error.message));
 
     await page.addInitScript(() => {
-      window.__pageLoads = 0;
-      document.addEventListener("astro:page-load", () => window.__pageLoads++);
+      window.addEventListener("pagereveal", (event) => {
+        const transition = (event as Event & { viewTransition?: { finished: Promise<unknown> } }).viewTransition;
+        window.__transition = transition?.finished.catch(() => {});
+      });
     });
 
     await use(page);
@@ -43,17 +44,15 @@ export const test = base.extend<{ expectedErrors: RegExp[] }>({
 export { expect };
 
 /**
- * Lance `action`, puis attend que la page suivante soit montée par le routeur
- * et que sa transition soit finie.
+ * Lance `action`, puis attend que la page suivante soit chargée, ses scripts
+ * compris, et que sa transition soit finie.
  *
  * Pendant la transition, le navigateur envoie les clics à `<html>` et non aux
  * éléments de la page : un clic à la souris y serait perdu.
  */
 export async function afterNavigation(page: Page, action: () => Promise<unknown>): Promise<void> {
-  const before = await page.evaluate(() => window.__pageLoads);
-  await action();
-  await page.waitForFunction((count) => window.__pageLoads > count, before);
-  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-astro-transition"));
+  await Promise.all([page.waitForEvent("load"), action()]);
+  await page.evaluate(() => window.__transition);
 }
 
 /**

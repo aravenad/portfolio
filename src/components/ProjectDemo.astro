@@ -120,11 +120,11 @@ const folder = url(src);
 </style>
 
 <script>
-  import { onEachPage } from "../lib/enhance";
+  import { enhance } from "../lib/enhance";
   import { wireDemo } from "../lib/demo";
 
   /** Tout le câblage est dans src/lib/demo.ts, où il est testé. */
-  onEachPage((signal) => {
+  enhance((signal) => {
     for (const root of document.querySelectorAll<HTMLElement>("[data-demo]")) {
       const play = root.querySelector<HTMLElement>("[data-demo-play]");
       const stop = root.querySelector<HTMLElement>("[data-demo-stop]");

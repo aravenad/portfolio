@@ -837,95 +837,41 @@ body::after {
 }
 
 /*
- * Après un changement de langue, la page n'est pas « ouverte » : on lit la même
- * chose dans l'autre langue. Le gabarit arrive donc sans son animation d'entrée.
- * Le drapeau est posé par le script du header et ne vit que sur cette page.
+ * D'où l'on arrive (drapeaux posés par le script en ligne de BaseLayout) :
+ *
+ * - d'une autre page du site : le header et le pied de page, déjà vus, ne
+ *   rejouent pas leur entrée. Elle appartient à l'ouverture du site ;
+ * - par le lien de langue : on lit la même chose dans l'autre langue, et la
+ *   page arrive sans aucune animation d'entrée.
  */
+:root[data-from-site] .page-enter-down,
+:root[data-from-site] footer.page-enter,
 :root[data-lang-switching] .page-enter,
 :root[data-lang-switching] .blur-word {
   animation: none;
 }
 
 /*
- * Changement de langue (View Transitions du routeur) : le texte sort en se
- * floutant et sa traduction entre en se précisant, au même endroit. Le drapeau
- * est posé par le script du header, le temps de la transition seulement.
+ * Navigation entre pages : un fondu du navigateur (View Transitions entre
+ * documents, déclarées dans BaseLayout.astro).
  *
- * Seuls le contenu et le pied de page sont nommés, donc capturés à part : le
- * fond en glyphes, identique dans les deux langues, reste dans la capture de la
- * page et ne se floute pas. Le header y reste aussi, et y suit un fondu simple
- * de même durée : nommé, il deviendrait la racine de son `backdrop-filter`, qui
- * ne verrait plus le fond à flouter.
+ * La nouvelle page attend un instant sous l'ancienne avant d'apparaître : le
+ * temps que la trame du fond se peigne (GlyphField.astro), sans quoi le fond
+ * s'éteindrait puis reviendrait à chaque page.
  */
-:root[data-lang-fading] #main {
-  view-transition-name: lang-main;
-}
-
-:root[data-lang-fading] #main ~ footer {
-  view-transition-name: lang-footer;
-}
-
-/*
- * Le fondu de la page garde ses deux moitiés synchrones : sur le fond
- * identique, elles s'additionnent sans le faire pâlir. Il bascule au milieu du
- * passage du contenu.
- */
-:root[data-lang-fading]::view-transition-old(root),
-:root[data-lang-fading]::view-transition-new(root) {
-  animation-duration: 0.24s;
-  animation-delay: 0.08s;
-  animation-fill-mode: both;
-}
-
-:root[data-lang-fading]::view-transition-group(lang-main),
-:root[data-lang-fading]::view-transition-group(lang-footer) {
-  animation-duration: 0.54s;
-  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-:root[data-lang-fading]::view-transition-old(lang-main),
-:root[data-lang-fading]::view-transition-old(lang-footer) {
-  animation: lang-out 0.2s cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-:root[data-lang-fading]::view-transition-new(lang-main),
-:root[data-lang-fading]::view-transition-new(lang-footer) {
-  animation: lang-in 0.36s cubic-bezier(0.33, 1, 0.68, 1) 0.18s both;
-}
-
-@keyframes lang-out {
-  to {
-    opacity: 0;
-    filter: blur(6px);
-  }
-}
-
-@keyframes lang-in {
-  from {
-    opacity: 0;
-    filter: blur(6px);
-  }
-}
-
-/* Animations réduites : le même passage, sans flou. */
-@media (prefers-reduced-motion: reduce) {
-  @keyframes lang-out {
-    to {
-      opacity: 0;
-    }
-  }
-
-  @keyframes lang-in {
-    from {
-      opacity: 0;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-theme-switching])::view-transition-old(root),
+  :root:not([data-theme-switching])::view-transition-new(root) {
+    animation-delay: 0.12s;
+    animation-duration: 0.24s;
+    animation-fill-mode: both;
   }
 }
 
 /*
  * Changement de thème : un fondu de toute la page (`withViewTransition`, dans
  * src/lib/theme.ts), plus long que celui du navigateur. Le drapeau limite la
- * règle au thème : les fondus de navigation du routeur gardent les leurs.
+ * règle au thème : le fondu entre les pages garde le sien.
  */
 :root[data-theme-switching]::view-transition-old(root),
 :root[data-theme-switching]::view-transition-new(root) {

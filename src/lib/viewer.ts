@@ -43,7 +43,7 @@ export interface ViewerParts {
  * légende de sa figure. Le bouton de fermeture, Échap ou un clic à côté de
  * l'image la referment.
  *
- * ⚠️ Tous les écouteurs portent le `signal` d'`onEachPage`.
+ * ⚠️ Tous les écouteurs portent le `signal` d'`enhance`.
  */
 export function wireViewer(
   { dialog, image, caption, close }: ViewerParts,

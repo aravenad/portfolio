@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from "astro:transitions";
 /*
  * Matière du fond, 1920 × 3770, encodée en WebP avec perte (qualité 80).
  *
@@ -160,16 +159,28 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
     />
 
     {/*
+      Le fondu entre les pages (View Transitions entre documents ; réglé dans
+      global.css). Sans ce support, comme dans Firefox, la page change sans
+      fondu.
+
+      - L'adhésion est déclarée ici, en ligne et en tête : depuis la feuille de
+        style, Chromium l'ignorait une navigation sur dix environ ;
+      - pas de premier rendu avant le script de fin de page qui rétablit la
+        position après un changement de langue : la page s'afficherait en
+        haut, puis sauterait. Ignoré par les navigateurs qui ne le
+        connaissent pas.
+    */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="expect" href="#position-de-lecture" blocking="render" />
+    {/*
       Le SVG pour les navigateurs, mais aussi une icône raster déclarée : la
       recherche Google veut un carré multiple de 48 px, que le SVG, sans taille
       propre, ne lui garantit pas. `sizes` explicite, sinon Chrome préfère le
       .ico au SVG. L'icône Apple sert à l'écran d'accueil iOS.
-      Gardées d'une page à l'autre : remplacées par le routeur, elles étaient
-      téléchargées de nouveau à chaque navigation.
     */}
-    <link rel="icon" href={url("/favicon.ico")} sizes="48x48" transition:persist="icone-ico" />
-    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} transition:persist="icone-svg" />
-    <link rel="apple-touch-icon" href={url("/apple-touch-icon.png")} transition:persist="icone-apple" />
+    <link rel="icon" href={url("/favicon.ico")} sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+    <link rel="apple-touch-icon" href={url("/apple-touch-icon.png")} />
 
     <title>{title}</title>
 
@@ -186,20 +197,6 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
         set:html={toJsonLd(personSchema(Astro.site!, t.meta.jobTitle))}
       />
     )}
-
-    {/*
-      Transitions de page : la navigation devient un échange de DOM avec fondu,
-      au lieu d'un rechargement complet.
-
-      ⚠️ Conséquence à ne pas perdre de vue : les scripts des composants ne
-      sont plus réexécutés d'une page à l'autre. Tout comportement doit passer
-      par `onEachPage()` (src/lib/enhance.ts), sinon il meurt à la deuxième page
-      sans rien signaler.
-
-      (Pas de balise script écrite en toutes lettres dans ce commentaire : le
-      scan des dépendances de Vite la prendrait pour une vraie et échouerait.)
-    */}
-    <ClientRouter />
 
     {/*
       Ce script est volontairement en ligne et bloquant : il doit s'exécuter
@@ -222,10 +219,6 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
       ligne ne peut rien importer. La clé et les valeurs sont celles de
       `THEME_KEY` et `Theme` dans src/lib/theme.ts.
 
-      ⚠️ L'échange de vue recopie les attributs de `<html>` depuis le document
-      entrant, qui n'a pas de thème : il faut le lui reporter à chaque
-      navigation, sur `event.newDocument`.
-
       Le reflet des titres chromés suit le même chemin (`data-shine`, voir
       src/lib/shine.ts et sa fonction `initialShine`) : le choix mémorisé, ou à
       défaut le réglage du système. Posé plus tard, le reflet démarrerait avant
@@ -234,6 +227,14 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
 
       `data-glyph` sert aussi à global.css pour écarter la photo du fond, qui
       ne sert qu'aux visiteurs sans script.
+
+      Deux drapeaux disent d'où l'on arrive, pour les animations d'entrée
+      (global.css) :
+      - `data-from-site` : depuis une autre page du site. Le header et le pied
+        de page, déjà vus, n'entrent plus ;
+      - `data-lang-switching` : par le lien de langue (voir le script de fin de
+        page). On lit la même chose dans l'autre langue : rien n'entre, et
+        aucun bloc n'attend le défilement pour apparaître.
     */}
     <script is:inline>
       (() => {
@@ -253,17 +254,21 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
         root.dataset.shine = shine;
         root.dataset.glyph = glyph;
 
-        document.addEventListener("astro:before-swap", (event) => {
-          const next = event.newDocument.documentElement;
-          next.dataset.theme = root.dataset.theme;
-          next.dataset.shine = root.dataset.shine;
-          next.dataset.glyph = root.dataset.glyph;
-        });
+        try {
+          if (new URL(document.referrer).origin === location.origin) root.setAttribute("data-from-site", "");
+        } catch {}
+        try {
+          const position = JSON.parse(sessionStorage.getItem("lang-position") ?? "null");
+          if (position?.path === location.pathname) root.setAttribute("data-lang-switching", "");
+        } catch {}
       })();
     </script>
 
     <script is:inline>
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        !document.documentElement.hasAttribute("data-lang-switching")
+      ) {
         /*
           `setAttribute` / `hasAttribute` plutôt que `dataset` : une valeur de
           dataset vide est une chaîne vide, donc FAUSSE. Un test `if (!dataset.x)`
@@ -284,19 +289,6 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
         };
 
         arm(document.documentElement);
-
-        /*
-          ⚠️ Réarmer à CHAQUE navigation, sur le document ENTRANT.
-
-          L'échange de vue recopie les attributs de `<html>` depuis le document
-          entrant : un drapeau posé à l'exécution est donc effacé, et la
-          révélation ne fonctionnait que sur la première page visitée. Le poser
-          sur `event.newDocument` l'installe avant que la page ne soit peinte —
-          `astro:page-load` serait trop tard et ferait clignoter le contenu.
-        */
-        document.addEventListener("astro:before-swap", (event) => {
-          arm(event.newDocument.documentElement);
-        });
       }
     </script>
   </head>
@@ -329,37 +321,54 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
       <Footer />
     </div>
 
+    {/*
+      Après un changement de langue, la même place dans l'autre langue (voir
+      src/lib/lang-switch.ts, et le script du lien dans Header.astro).
+
+      En ligne et en fin de page : toute la page est là, et le défilement est
+      rétabli avant d'être peint. Un module passerait après le premier rendu,
+      et la page sauterait sous les yeux du lecteur. Le repère retrouve sa
+      place dans la fenêtre ; à défaut, la part défilée est reprise. Toujours
+      borné au défilement possible : la traduction peut être plus courte.
+
+      Les polices peuvent arriver après : le texte, d'abord dans la police de
+      secours, ne se coupe pas aux mêmes endroits, et le repère se décale. La
+      position est donc reprise une fois les polices prêtes, sauf si le
+      lecteur a défilé entre-temps.
+    */}
+    <script is:inline id="position-de-lecture">
+      (() => {
+        let position = null;
+        try {
+          position = JSON.parse(sessionStorage.getItem("lang-position") ?? "null");
+          sessionStorage.removeItem("lang-position");
+        } catch {}
+        if (position?.path !== location.pathname) return;
+
+        const place = () => {
+          const max = Math.max(document.documentElement.scrollHeight - innerHeight, 0);
+          const landmark = position.id ? document.getElementById(position.id) : null;
+          const y = landmark
+            ? landmark.getBoundingClientRect().top + scrollY - position.offset
+            : position.ratio * max;
+          scrollTo({ top: Math.round(Math.min(Math.max(y, 0), max)), behavior: "instant" });
+          return scrollY;
+        };
+
+        const placed = place();
+        document.fonts?.ready.then(() => {
+          if (Math.abs(scrollY - placed) < 2) place();
+        });
+      })();
+    </script>
+
     <script>
-      import { onEachPage } from "../lib/enhance";
-
-      /**
-       * Une ancre atteinte depuis une autre page se rejoint en descendant.
-       *
-       * Sans cela, arriver sur `/#career` depuis la page projets dépose le
-       * lecteur au milieu du document sans qu'il ait vu ce qu'il traversait —
-       * mesuré, la trajectoire faisait un bond de 1 800 px avant de finir en
-       * douceur. On repart donc du haut, puis on descend.
-       *
-       * Le retour vers le haut est explicitement instantané ; la descente, elle,
-       * n'impose aucun `behavior` et suit le `scroll-behavior` de la feuille de
-       * style, qui respecte déjà `prefers-reduced-motion`. `scrollIntoView`
-       * honore aussi le `scroll-mt-16` des sections, donc le header collant ne
-       * recouvre pas le titre visé.
-       */
-      onEachPage(() => {
-        const id = window.location.hash.slice(1);
-        const target = id ? document.getElementById(id) : null;
-
-        if (!target) return;
-
-        window.scrollTo({ top: 0, behavior: "instant" });
-        requestAnimationFrame(() => target.scrollIntoView());
-      });
+      import { enhance } from "../lib/enhance";
 
       /**
        * Révèle les blocs à mesure qu'ils entrent dans la fenêtre.
        */
-      onEachPage((signal) => {
+      enhance(() => {
         const root = document.documentElement;
 
         if (!root.hasAttribute("data-reveal-armed")) return;
@@ -417,7 +426,6 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
 
         // Signale au garde-fou que la relève est assurée.
         root.setAttribute("data-reveal-ready", "");
-        signal.addEventListener("abort", () => observer.disconnect());
       });
 
       /**
@@ -437,7 +445,7 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
        * Sous `prefers-reduced-motion`, il n'y a aucune animation à mettre en
        * pause : la propriété est alors posée dans le vide, sans effet ni coût.
        */
-      onEachPage((signal) => {
+      enhance(() => {
         const shines = document.querySelectorAll<HTMLElement>(".text-chrome");
 
         if (shines.length === 0 || !("IntersectionObserver" in window)) return;
@@ -451,8 +459,6 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
 
         for (const shine of shines) observer.observe(shine);
 
-        // L'observateur vise des éléments que l'échange de DOM va détruire.
-        signal.addEventListener("abort", () => observer.disconnect());
       });
     </script>
 
@@ -467,40 +473,34 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
       } from "../lib/analytics";
 
       /**
-       * La mesure d'audience : une page vue par affichage, transitions du
-       * routeur comprises (voir src/lib/analytics.ts). Seule la première page
-       * d'une visite a une provenance : `document.referrer` ne change pas
-       * quand le routeur enchaîne les pages.
+       * La mesure d'audience : une page vue par document chargé (voir
+       * src/lib/analytics.ts). Une provenance interne au site n'est pas notée.
        */
-      let referrer = externalReferrer(document.referrer, COUNT_DOMAIN);
+      let skip: string | null = null;
+      try {
+        skip = localStorage.getItem(SKIP_KEY);
+      } catch {
+        // Stockage refusé : aucun refus n'a pu y être mémorisé.
+      }
 
-      document.addEventListener("astro:page-load", () => {
-        let skip: string | null = null;
-        try {
-          skip = localStorage.getItem(SKIP_KEY);
-        } catch {
-          // Stockage refusé : aucun refus n'a pu y être mémorisé.
-        }
+      const counted = shouldCount({
+        hostname: location.hostname,
+        domain: COUNT_DOMAIN,
+        skip,
+        doNotTrack: navigator.doNotTrack,
+        globalPrivacyControl: (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl,
+        webdriver: navigator.webdriver,
+      });
 
-        const counted = shouldCount({
-          hostname: location.hostname,
-          domain: COUNT_DOMAIN,
-          skip,
-          doNotTrack: navigator.doNotTrack,
-          globalPrivacyControl: (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl,
-          webdriver: navigator.webdriver,
-        });
-        if (!counted) return;
-
+      if (counted) {
         new Image().src = countUrl(COUNT_ENDPOINT, {
           path: location.pathname,
           title: document.title,
-          referrer,
+          referrer: externalReferrer(document.referrer, COUNT_DOMAIN),
           width: screen.width,
           random: Math.random().toString(36).slice(2),
         });
-        referrer = "";
-      });
+      }
     </script>
   </body>
 </html>

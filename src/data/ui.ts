@@ -250,7 +250,7 @@ const fr = {
       title: "Données personnelles",
       paragraphs: [
         "Ce site ne dépose aucun cookie et ne charge aucun script tiers : polices et images sont servies par le site lui-même.",
-        "Votre navigateur garde quelques réglages, qui n'en sortent jamais : vos choix du thème, de l'animation des titres et de celle du fond, votre refus d'être compté si vous l'avez exprimé, ainsi que votre progression et vos réglages dans la démo d'Arrow Block si vous y jouez (stockage local), pour les retrouver à la visite suivante.",
+        "Votre navigateur garde quelques réglages, qui n'en sortent jamais : vos choix du thème, de l'animation des titres et de celle du fond, votre refus d'être compté si vous l'avez exprimé, ainsi que votre progression et vos réglages dans la démo d'Arrow Block si vous y jouez (stockage local), pour les retrouver à la visite suivante. Quand vous changez de langue, votre position dans la page y est aussi notée le temps d'arriver sur l'autre version, puis effacée.",
         "Les e-mails envoyés à l'éditeur ne servent qu'à vous répondre et sont supprimés une fois l'échange terminé.",
         "Le responsable de ces traitements est l'éditeur. Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, de limitation et d'opposition (articles 15 à 21 du RGPD) en lui écrivant à la même adresse, et adresser une réclamation à la CNIL (cnil.fr).",
       ],
@@ -568,7 +568,7 @@ const en = {
       title: "Personal data",
       paragraphs: [
         "This site sets no cookies and loads no third-party scripts: fonts and images are served by the site itself.",
-        "Your browser keeps a few settings, which never leave it: your choices of theme, title animation and background animation, your refusal to be counted if you gave it, plus your progress and settings in the Arrow Block demo if you play it (local storage), so they are there on your next visit.",
+        "Your browser keeps a few settings, which never leave it: your choices of theme, title animation and background animation, your refusal to be counted if you gave it, plus your progress and settings in the Arrow Block demo if you play it (local storage), so they are there on your next visit. When you switch languages, your place on the page is also noted there just long enough to reach the other version, then erased.",
         "Emails sent to the publisher are only used to reply to you and are deleted once the exchange is over.",
         "The controller of this processing is the publisher. You can exercise your rights of access, rectification, erasure, restriction and objection (articles 15 to 21 of the GDPR) by writing to him at the same address, and lodge a complaint with the CNIL, the French data protection authority (cnil.fr).",
       ],

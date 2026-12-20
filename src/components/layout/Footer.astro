@@ -21,7 +21,7 @@ const pageLink = "whitespace-nowrap transition hover:text-zinc-200";
   légales et la déclaration d'accessibilité n'y sont que des liens vers leurs
   pages (src/components/pages).
 */}
-<footer transition:persist={`footer-${lang}`} class="page-enter border-t border-zinc-900 py-10" style="--index: 3">
+<footer class="page-enter border-t border-zinc-900 py-10" style="--index: 3">
   <Container
     class="flex flex-col items-start justify-between gap-4 text-sm text-zinc-500 lg:flex-row lg:items-center"
   >
@@ -59,20 +59,3 @@ const pageLink = "whitespace-nowrap transition hover:text-zinc-200";
   </Container>
 </footer>
 
-<script>
-  /*
-   * Le pied de page est conservé d'une page à l'autre (`transition:persist`).
-   * Le routeur d'Astro rend alors le focus au lien qu'on vient de suivre, par
-   * un `focus()` qui fait défiler jusqu'à lui : on arrivait en bas de la page
-   * visitée, après une descente en douceur depuis le haut. Le lien perd son
-   * focus juste avant l'échange, et la page d'arrivée reste en haut, comme
-   * après un chargement complet.
-   *
-   * Posé une fois par document, comme les écouteurs de navigation du header :
-   * le module ne se réexécute pas d'une page à l'autre.
-   */
-  document.addEventListener("astro:before-swap", () => {
-    const active = document.activeElement;
-    if (active instanceof HTMLElement && active.closest("footer")) active.blur();
-  });
-</script>

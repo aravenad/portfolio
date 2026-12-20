@@ -9,6 +9,8 @@ test("la langue suit la lecture et le thème survit à la navigation et au recha
   await openSettings(page);
   await page.locator("#settings-panel [data-theme-toggle]").click();
   await expect(html).toHaveAttribute("data-theme", "light");
+  // Pendant le fondu du thème, les clics vont à `<html>` : on le laisse finir.
+  await expect(html).not.toHaveAttribute("data-theme-switching");
   await page.keyboard.press("Escape");
   await expect(page.locator("[data-settings-toggle]")).toBeFocused();
 

@@ -77,13 +77,13 @@ const skillsColumn = reverse ? "lg:col-start-1" : "lg:col-start-2";
 </Section>
 
 <script>
-  import { onEachPage } from "../../lib/enhance";
+  import { enhance } from "../../lib/enhance";
 
   /*
    * Safari iOS n'applique `:active` qu'aux éléments qui écoutent le toucher :
    * sans cet écouteur vide, appuyer sur une pastille n'allumerait pas son logo.
    */
-  onEachPage((signal) => {
+  enhance((signal) => {
     document.querySelector("[data-skill-chips]")?.addEventListener("touchstart", () => {}, {
       passive: true,
       signal,

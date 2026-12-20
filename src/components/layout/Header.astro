@@ -45,14 +45,6 @@ const switches = [
 ---
 
 {/*
-  `transition:persist` garde le header en place d'une page à l'autre : il ne
-  clignote pas pendant l'échange, et son animation d'entrée ne rejoue pas à
-  chaque navigation — elle appartient à l'ouverture du site, pas à chaque page.
-
-  Le nom inclut la langue : passer à l'autre langue remplace le header, au lieu
-  de garder des liens et des libellés qui ne sont plus les bons.
-*/}
-{/*
   Deux états, pilotés par `data-scrolled` (script plus bas) :
 
   - en haut de page, la barre est nue — pas de fond — et le logo et les liens
@@ -62,10 +54,7 @@ const switches = [
   Le rendu serveur est l'état « en haut » : c'est celui de toute page ouverte
   depuis un lien.
 */}
-<header
-  transition:persist={`header-${lang}`}
-  class="page-enter page-enter-down sticky top-0 z-50"
->
+<header class="page-enter page-enter-down sticky top-0 z-50">
   {/*
     Le fond flouté est un calque séparé : un élément portant `backdrop-filter`
     isole ses descendants, et le panneau du menu — s'il était à l'intérieur —
@@ -703,7 +692,7 @@ const switches = [
 </style>
 
 <script>
-  import { onEachPage } from "../../lib/enhance";
+  import { enhance } from "../../lib/enhance";
   /**
    * Sur la page d'accueil, le logo remonte en haut au lieu de recharger.
    *
@@ -716,7 +705,7 @@ const switches = [
    * clavier et le clic du milieu restent intacts — seul le clic simple, sans
    * modificateur, est détourné.
    */
-  onEachPage((signal) => {
+  enhance((signal) => {
     const homeLink = document.querySelector<HTMLAnchorElement>("[data-home-link]");
 
     if (homeLink) {
@@ -748,34 +737,7 @@ const switches = [
 </script>
 
 <script>
-  import { onEachPage } from "../../lib/enhance";
-  import { ariaCurrentFor } from "../../lib/nav";
-
-  /**
-   * Resynchronise le lien de la page courante après chaque navigation.
-   *
-   * Le header porte `transition:persist` : son DOM traverse les navigations
-   * sans être remplacé. L'`aria-current` rendu par le serveur reste donc figé
-   * sur la page d'arrivée initiale — le filet chromé se retrouve sous le mauvais
-   * lien, et un lecteur d'écran annonce la mauvaise page courante.
-   *
-   * La règle est celle du rendu serveur, `ariaCurrentFor` (src/lib/nav.ts),
-   * appliquée au `href` rendu, déjà préfixé de la base. Les liens à ancre
-   * (« /#skills ») ne peuvent ainsi jamais correspondre à un chemin
-   * seul, ce qui est voulu — le surlignage au défilement s'en charge.
-   */
-  onEachPage(() => {
-    for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")) {
-      const value = ariaCurrentFor(link.getAttribute("href") ?? "", window.location.pathname);
-
-      if (value) link.setAttribute("aria-current", value);
-      else link.removeAttribute("aria-current");
-    }
-  });
-</script>
-
-<script>
-  import { onEachPage } from "../../lib/enhance";
+  import { enhance } from "../../lib/enhance";
   import { barReturnThreshold, initialBarScrolled, nextBarScrolled, trailInBar } from "../../lib/nav";
 
   /**
@@ -820,7 +782,7 @@ const switches = [
     return Infinity;
   }
 
-  onEachPage((signal) => {
+  enhance((signal) => {
     const header = document.querySelector("header");
 
     if (!header) return;
@@ -905,12 +867,12 @@ const switches = [
 </script>
 
 <script>
-  import { onEachPage } from "../../lib/enhance";
+  import { enhance } from "../../lib/enhance";
   /**
    * Menu repliable sous 48rem. Ses liens sont une seconde liste, propre au
    * panneau : voir le balisage, plus haut.
    */
-  onEachPage((signal) => {
+  enhance((signal) => {
     const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
     const menu = document.getElementById("nav-menu");
 
@@ -970,7 +932,7 @@ const switches = [
 </script>
 
 <script>
-  import { onEachPage } from "../../lib/enhance";
+  import { enhance } from "../../lib/enhance";
   import { activeSectionIndex, readingLine } from "../../lib/nav";
   /**
    * Surligne le lien de la dernière section dont le haut a franchi une ligne de
@@ -995,7 +957,7 @@ const switches = [
    * Chaque section a deux liens, un par liste (barre large et menu replié) : les
    * deux s'allument ensemble, et le menu s'ouvre déjà sur la bonne section.
    */
-  onEachPage((signal) => {
+  enhance((signal) => {
     const links = [
       ...document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
     ];
@@ -1011,20 +973,6 @@ const switches = [
     const sections = [...linksBySection.keys()]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
-
-    /*
-     * Repartir d'une ardoise nette à chaque navigation, AVANT de savoir s'il y a
-     * quelque chose à observer.
-     *
-     * Le header porte `transition:persist` : ses nœuds traversent l'échange de
-     * page. Un `data-active` posé au défilement de l'accueil survivait donc à
-     * l'arrivée sur /projects/, où l'absence de section empêchait toute mise à
-     * jour de l'effacer — deux liens se retrouvaient soulignés, celui de la
-     * section qu'on venait de quitter et celui de la page où l'on était.
-     */
-    for (const link of links) {
-      delete link.dataset.active;
-    }
 
     if (sections.length > 0) {
       sections.sort((a, b) =>
@@ -1061,9 +1009,8 @@ const switches = [
 </script>
 
 <script>
-  import { onEachPage } from "../../lib/enhance";
-  import { switchLangPath, type Lang } from "../../lib/i18n";
-  import { readingPosition, restoredScrollY, type ReadingPosition } from "../../lib/lang-switch";
+  import { enhance } from "../../lib/enhance";
+  import { readingPosition } from "../../lib/lang-switch";
   import { wireGlyphToggle } from "../../lib/glyph";
   import { wireShineToggle } from "../../lib/shine";
   import { wireThemeToggle, withViewTransition } from "../../lib/theme";
@@ -1076,7 +1023,7 @@ const switches = [
    * src/lib/shine.ts et src/lib/glyph.ts, où ils sont testés. Les réglages sont
    * posés avant le premier rendu par le script en ligne de BaseLayout.
    */
-  onEachPage((signal) => {
+  enhance((signal) => {
     const theme = [...document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")];
     const shine = [...document.querySelectorAll<HTMLButtonElement>("[data-shine-toggle]")];
     const glyph = [...document.querySelectorAll<HTMLButtonElement>("[data-glyph-toggle]")];
@@ -1094,7 +1041,7 @@ const switches = [
    * changer de taille. Le panneau le suit donc image par image, tant qu'il est
    * ouvert, et seulement alors.
    */
-  onEachPage((signal) => {
+  enhance((signal) => {
     const gear = document.querySelector<HTMLElement>("[data-settings-toggle]");
     const panel = document.getElementById("settings-panel");
 
@@ -1158,28 +1105,15 @@ const switches = [
   /*
    * Changer de langue sans perdre sa place : voir src/lib/lang-switch.ts.
    *
-   * Le module vit tant que le document vit, navigations comprises : la position
-   * notée au clic attend donc ici l'échange de page, sans passer par un stockage.
+   * Au clic, la position de lecture est notée pour la page d'arrivée, le temps
+   * de l'onglet (`sessionStorage`) ; BaseLayout la rétablit avant le premier
+   * rendu. Notée avec son adresse : un clic qui n'aboutit pas (lien ouvert
+   * dans un autre onglet) ne déplace pas la prochaine page visitée.
    */
-  let pending: ReadingPosition | null = null;
-
-  /** Défilement maximal de la page courante. */
-  const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
-
-  /**
-   * Garde le lien de langue sur la page courante, et note la position de
-   * lecture au clic.
-   *
-   * Le header persiste d'une page à l'autre dans une même langue : le lien rendu
-   * par le serveur viserait sinon toujours l'équivalent de la page d'arrivée.
-   */
-  onEachPage((signal) => {
+  enhance((signal) => {
     const link = document.querySelector<HTMLAnchorElement>("[data-lang-switch]");
-    const target = link?.getAttribute("hreflang") as Lang | null;
+    if (!link) return;
 
-    if (!link || !target) return;
-
-    link.href = switchLangPath(window.location.pathname, target);
     link.addEventListener(
       "click",
       () => {
@@ -1187,91 +1121,16 @@ const switches = [
         const landmarks = [...document.querySelectorAll<HTMLElement>("main section[id]")].map(
           (section) => ({ id: section.id, top: section.getBoundingClientRect().top }),
         );
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const position = readingPosition(landmarks, window.scrollY, maxScroll);
 
-        pending = readingPosition(landmarks, window.scrollY, maxScroll());
+        try {
+          sessionStorage.setItem("lang-position", JSON.stringify({ ...position, path: link.pathname }));
+        } catch {
+          // Stockage refusé : la page d'arrivée s'ouvre en haut, comme un lien ordinaire.
+        }
       },
       { signal },
     );
-  });
-
-  /*
-   * Sur la page d'arrivée, et seulement après un changement de langue : pas
-   * d'animation d'entrée du gabarit, qui ferait rejouer au header et au hero
-   * une ouverture de site. Le drapeau est posé sur le document entrant, dont
-   * les attributs de `<html>` remplacent ceux de la page quittée.
-   *
-   * ⚠️ `data-lang-switching`, pas `data-lang-switch` : sous le nom du lien, le
-   * drapeau était trouvé avant lui par le `querySelector` ci-dessus, et le lien
-   * de la page d'arrivée n'était plus câblé.
-   */
-  document.addEventListener("astro:before-swap", (event) => {
-    if (!pending) return;
-
-    const root = event.newDocument.documentElement;
-    root.setAttribute("data-lang-switching", "");
-    root.setAttribute("data-lang-fading", "");
-
-    // Le fondu fini, le contenu perd son nom de transition (voir global.css).
-    event.viewTransition?.finished.finally(() =>
-      document.documentElement.removeAttribute("data-lang-fading"),
-    );
-  });
-
-  /*
-   * Fondu de traduction : le contenu sort et entre flouté, le fond reste en
-   * place (voir global.css). Le drapeau est posé sur la page quittée avant sa
-   * capture, puis reporté sur la page d'arrivée ci-dessus.
-   *
-   * Une navigation partie d'un autre lien n'est pas un changement de langue,
-   * même après un clic sur le lien resté sans suite (ouvert dans un onglet).
-   */
-  document.addEventListener("astro:before-preparation", (event) => {
-    if (!pending) return;
-
-    if (!(event.sourceElement as Element | undefined)?.matches?.("[data-lang-switch]")) {
-      pending = null;
-      return;
-    }
-
-    document.documentElement.setAttribute("data-lang-fading", "");
-  });
-
-  /*
-   * Rétablit la position avant que la nouvelle page ne soit peinte : le fondu
-   * du routeur passe ainsi d'un texte à sa traduction, au même endroit.
-   *
-   * Les blocs déjà à l'écran sont révélés d'office : sans cela, ils
-   * rejoueraient leur apparition au défilement comme si on arrivait sur la page.
-   * Révélés SANS transition : mesurer leur position leur a déjà donné leur style
-   * masqué, et l'attribut seul les ferait remonter en fondu depuis l'opacité 0.
-   */
-  document.addEventListener("astro:after-swap", () => {
-    if (!pending) return;
-
-    const position = pending;
-    pending = null;
-
-    const landmark = position.id ? document.getElementById(position.id) : null;
-    const landmarkTop = landmark
-      ? landmark.getBoundingClientRect().top + window.scrollY
-      : undefined;
-
-    window.scrollTo({
-      top: restoredScrollY(position, landmarkTop, maxScroll()),
-      behavior: "instant",
-    });
-
-    const visible = [...document.querySelectorAll<HTMLElement>(".reveal")].filter(
-      (block) => block.getBoundingClientRect().top < window.innerHeight,
-    );
-
-    for (const block of visible) {
-      block.style.transition = "none";
-      block.setAttribute("data-revealed", "");
-    }
-
-    // Lire une mesure applique le nouvel état ; les transitions reviennent ensuite.
-    void document.body.offsetHeight;
-    for (const block of visible) block.style.removeProperty("transition");
   });
 </script>
