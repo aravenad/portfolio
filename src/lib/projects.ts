@@ -16,43 +16,9 @@ import { defaultLang, localizedUrl, type Lang } from "./i18n";
 /** Une fiche, quelle que soit sa langue : les deux collections ont le même schéma. */
 export type Project = CollectionEntry<"projects"> | CollectionEntry<"projectsEn">;
 
-/** Nombre de projets affichés par page sur la liste. */
-export const PROJECTS_PER_PAGE = 6;
-
-export interface ProjectsPage {
-  /** Les projets de la page. */
-  projects: Project[];
-  /** Tous les projets, dans l'ordre : les filtres de la liste cherchent dedans. */
-  all: Project[];
-  currentPage: number;
-  totalPages: number;
-}
-
-/** URL d'une page de la liste : la première reste `/projects`. */
-export function getProjectsPageHref(page: number, lang: Lang = defaultLang): string {
-  return localizedUrl(page <= 1 ? "/projects" : `/projects/page/${page}`, lang);
-}
-
 /** URL d'une fiche. */
 export function getProjectHref(project: Project, lang: Lang = defaultLang): string {
   return localizedUrl(`/projects/${project.id}`, lang);
-}
-
-/** Découpe les projets en pages de `PROJECTS_PER_PAGE`. */
-export async function getProjectsPage(
-  page: number,
-  lang: Lang = defaultLang,
-): Promise<ProjectsPage> {
-  const projects = await getListedProjects(lang);
-  const totalPages = Math.max(1, Math.ceil(projects.length / PROJECTS_PER_PAGE));
-  const start = (page - 1) * PROJECTS_PER_PAGE;
-
-  return {
-    projects: projects.slice(start, start + PROJECTS_PER_PAGE),
-    all: projects,
-    currentPage: page,
-    totalPages,
-  };
 }
 
 /** Tous les projets, triés par `order` croissant, fiches à venir comprises. */
@@ -112,14 +78,4 @@ export async function getProjectPaths(lang: Lang = defaultLang) {
       },
     };
   });
-}
-
-/** Les pages 2 et suivantes de la liste : la première vit sur `/projects`. */
-export async function getProjectsPagePaths(lang: Lang = defaultLang) {
-  const projects = await getListedProjects(lang);
-  const totalPages = Math.ceil(projects.length / PROJECTS_PER_PAGE);
-
-  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => ({
-    params: { page: String(index + 2) },
-  }));
 }

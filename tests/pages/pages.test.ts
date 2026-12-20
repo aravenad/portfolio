@@ -5,11 +5,9 @@ import { SITE_ORIGIN, meta, renderPage } from "../helpers/render";
 
 import Home from "../../src/pages/index.astro";
 import ProjectsIndex from "../../src/pages/projects/index.astro";
-import ProjectsPage from "../../src/pages/projects/page/[page].astro";
 import * as ProjectDetail from "../../src/pages/projects/[slug].astro";
 import HomeEn from "../../src/pages/en/index.astro";
 import ProjectsIndexEn from "../../src/pages/en/projects/index.astro";
-import ProjectsPageEn from "../../src/pages/en/projects/page/[page].astro";
 import * as ProjectDetailEn from "../../src/pages/en/projects/[slug].astro";
 import Legal from "../../src/pages/legal.astro";
 import LegalEn from "../../src/pages/en/legal.astro";
@@ -45,11 +43,9 @@ it.each([
 });
 
 it.each([
-  ["projects/", ProjectsIndex, 1], ["en/projects/", ProjectsIndexEn, 1],
-  ["projects/page/2/", ProjectsPage, 2], ["en/projects/page/2/", ProjectsPageEn, 2],
-] as const)("la liste /%s garde la pagination et toutes les cartes pour les filtres", async (path, component, page) => {
-  const { document } = await renderPage(component, { request: request(path), params: { page: String(page) } });
-  expect(document.querySelector('[data-page][aria-current="page"]')?.getAttribute("data-page")).toBe(String(page));
+  ["projects/", ProjectsIndex], ["en/projects/", ProjectsIndexEn],
+] as const)("la liste /%s montre toutes les fiches sur une seule page", async (path, component) => {
+  const { document } = await renderPage(component, { request: request(path) });
   const links = [...document.querySelectorAll("[data-project-list] a")];
   const base = path.startsWith("en/") ? "/portfolio/en/" : "/portfolio/";
   expect(links.map(a => a.getAttribute("href"))).toEqual(fixtureProjects.map(p => base + "projects/" + p.id + "/"));

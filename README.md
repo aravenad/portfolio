@@ -18,8 +18,6 @@ en français et en anglais.
 
 - **Statique et léger** : HTML généré par Astro, servi par GitHub Pages, très peu
   de JavaScript. Sans JavaScript, tout reste lisible.
-- **Projets filtrables** par statut, type, compétence et technologie ; un lien
-  filtré s'ouvre filtré.
 - **Thème sombre par défaut**, clair au choix, mémorisé.
 - **Respect du visiteur** : aucun cookie, mesure d'audience anonyme et refusable.
 

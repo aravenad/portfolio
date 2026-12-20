@@ -142,10 +142,6 @@ const fr = {
     listMetaTitle: `Projets | ${site.author}`,
     listMetaDescription:
       "Les projets réalisés par Damien Aravena Bravo en BUT Informatique : développement web, applications Java, bases de données et services réseau.",
-    pageMetaTitle: (page: number) => `Projets, page ${page} | ${site.author}`,
-    pageMetaDescription: (page: number) =>
-      `Les projets réalisés par Damien Aravena Bravo en BUT Informatique : développement web, applications Java, bases de données et services réseau (page ${page}).`,
-    pageOf: (page: number, total: number) => `Page ${page} sur ${total}`,
     discover: "Découvrir le projet",
     neighbors: "Projets précédent et suivant",
     links: {
@@ -203,36 +199,6 @@ const fr = {
       systems: "Système et réseau",
       internship: "Stage",
     } satisfies Record<ProjectKind, string>,
-    /**
-     * Les filtres de la liste (ProjectsList.astro, src/lib/project-filters.ts).
-     * Les compétences y prennent leur verbe seul : le libellé du PN ne tient
-     * pas dans une liste déroulante. `count` suit les règles de pluriel de la
-     * langue : en français, 0 et 1 sont au singulier.
-     */
-    filters: {
-      label: "Filtrer les projets",
-      /** Le bouton qui déplie les filtres, sur téléphone seulement. */
-      toggle: "Filtrer",
-      status: "Statut",
-      kind: "Type",
-      competence: "Compétence",
-      tag: "Technologie",
-      anyStatus: "Tous les statuts",
-      anyKind: "Tous les types",
-      anyCompetence: "Toutes les compétences",
-      anyTag: "Toutes les technologies",
-      reset: "Effacer les filtres",
-      count: { one: "{count} projet sur {total}", other: "{count} projets sur {total}" },
-      empty: "Aucun projet ne répond à tous ces filtres.",
-      competences: {
-        realiser: "Réaliser",
-        optimiser: "Optimiser",
-        administrer: "Administrer",
-        gerer: "Gérer",
-        conduire: "Conduire",
-        collaborer: "Collaborer",
-      } satisfies Record<Competence, string>,
-    },
   },
 
   contact: {
@@ -257,16 +223,11 @@ const fr = {
     label: "Fil d'Ariane",
     home: "Accueil",
     projects: "Projets",
-    page: (page: number) => `Page ${page}`,
   },
 
   pagination: {
-    label: "Pagination",
     previous: "Précédent",
     next: "Suivant",
-    previousPage: "Page précédente",
-    nextPage: "Page suivante",
-    page: (page: number) => `Page ${page}`,
   },
 
   toc: { title: "Sur cette page" },
@@ -302,7 +263,7 @@ const fr = {
       title: "Données personnelles",
       paragraphs: [
         "Ce site ne dépose aucun cookie et ne charge aucun script tiers : polices et images sont servies par le site lui-même.",
-        "Votre navigateur garde quelques réglages, qui n'en sortent jamais : vos choix du thème, de l'animation des titres et de celle du fond, votre refus d'être compté si vous l'avez exprimé, ainsi que votre progression et vos réglages dans la démo d'Arrow Block si vous y jouez (stockage local), pour les retrouver à la visite suivante, et, le temps de la visite, la dernière page consultée de la liste des projets (stockage de session), pour animer la pagination.",
+        "Votre navigateur garde quelques réglages, qui n'en sortent jamais : vos choix du thème, de l'animation des titres et de celle du fond, votre refus d'être compté si vous l'avez exprimé, ainsi que votre progression et vos réglages dans la démo d'Arrow Block si vous y jouez (stockage local), pour les retrouver à la visite suivante.",
         "Les e-mails envoyés à l'éditeur ne servent qu'à vous répondre et sont supprimés une fois l'échange terminé.",
         "Le responsable de ces traitements est l'éditeur. Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, de limitation et d'opposition (articles 15 à 21 du RGPD) en lui écrivant à la même adresse, et adresser une réclamation à la CNIL (cnil.fr).",
       ],
@@ -518,10 +479,6 @@ const en = {
     listMetaTitle: `Projects | ${site.author}`,
     listMetaDescription:
       "Projects by Damien Aravena Bravo during his computer science degree: web development, Java applications, databases and network services.",
-    pageMetaTitle: (page: number) => `Projects, page ${page} | ${site.author}`,
-    pageMetaDescription: (page: number) =>
-      `Projects by Damien Aravena Bravo during his computer science degree: web development, Java applications, databases and network services (page ${page}).`,
-    pageOf: (page: number, total: number) => `Page ${page} of ${total}`,
     discover: "Discover the project",
     neighbors: "Previous and next projects",
     links: {
@@ -575,29 +532,6 @@ const en = {
       systems: "Systems and networks",
       internship: "Internship",
     },
-    filters: {
-      label: "Filter the projects",
-      toggle: "Filter",
-      status: "Status",
-      kind: "Type",
-      competence: "Skill",
-      tag: "Technology",
-      anyStatus: "Any status",
-      anyKind: "Any type",
-      anyCompetence: "Any skill",
-      anyTag: "Any technology",
-      reset: "Clear the filters",
-      count: { one: "{count} project of {total}", other: "{count} projects of {total}" },
-      empty: "No project matches all these filters.",
-      competences: {
-        realiser: "Develop",
-        optimiser: "Optimize",
-        administrer: "Administer",
-        gerer: "Manage",
-        conduire: "Lead",
-        collaborer: "Collaborate",
-      } satisfies Record<Competence, string>,
-    },
   },
 
   contact: {
@@ -617,16 +551,11 @@ const en = {
     label: "Breadcrumb",
     home: "Home",
     projects: "Projects",
-    page: (page: number) => `Page ${page}`,
   },
 
   pagination: {
-    label: "Pagination",
     previous: "Previous",
     next: "Next",
-    previousPage: "Previous page",
-    nextPage: "Next page",
-    page: (page: number) => `Page ${page}`,
   },
 
   toc: { title: "On this page" },
@@ -662,7 +591,7 @@ const en = {
       title: "Personal data",
       paragraphs: [
         "This site sets no cookies and loads no third-party scripts: fonts and images are served by the site itself.",
-        "Your browser keeps a few settings, which never leave it: your choices of theme, title animation and background animation, your refusal to be counted if you gave it, plus your progress and settings in the Arrow Block demo if you play it (local storage), so they are there on your next visit, and, for the length of the visit, the last page of the project list you viewed (session storage), to animate the pagination.",
+        "Your browser keeps a few settings, which never leave it: your choices of theme, title animation and background animation, your refusal to be counted if you gave it, plus your progress and settings in the Arrow Block demo if you play it (local storage), so they are there on your next visit.",
         "Emails sent to the publisher are only used to reply to you and are deleted once the exchange is over.",
         "The controller of this processing is the publisher. You can exercise your rights of access, rectification, erasure, restriction and objection (articles 15 to 21 of the GDPR) by writing to him at the same address, and lodge a complaint with the CNIL, the French data protection authority (cnil.fr).",
       ],
