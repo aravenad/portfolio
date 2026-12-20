@@ -1,6 +1,7 @@
 ---
 import Button from "../ui/Button.astro";
 import Card from "../ui/Card.astro";
+import ReadMore from "../ui/ReadMore.astro";
 import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import { site } from "../../data/site";
@@ -24,11 +25,16 @@ const cv = publicCv(lang);
 
   {/*
     La fiche passe avant le texte sur mobile : c'est elle qu'un lecteur pressé
-    vient chercher, et quatre paragraphes la repousseraient loin sous le titre.
+    vient chercher. Du texte, seul le chapeau reste ouvert.
   */}
   <div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
-    <div class="flex flex-col gap-4 text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
-      {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <div class="text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
+      <p>{t.about.lead}</p>
+      <ReadMore class="mt-3">
+        <div class="flex flex-col gap-4">
+          {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </ReadMore>
     </div>
 
     <div class="order-first lg:order-none">

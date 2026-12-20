@@ -6,7 +6,7 @@ import Hero from "../sections/Hero.astro";
 import ProjectsPreview from "../sections/ProjectsPreview.astro";
 import Skills from "../sections/Skills.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { softSkills, softSkillsEn, technicalSkills } from "../../data/skills";
+import { softSkills, softSkillsEn, technicalGroups } from "../../data/skills";
 import { internship } from "../../data/internship";
 import { site } from "../../data/site";
 import { useTranslations } from "../../data/ui";
@@ -35,19 +35,25 @@ const t = useTranslations(lang);
 
   <About />
 
-  <Skills id="skills" title={t.skills.technical.title} skills={technicalSkills}>
-    {t.skills.technical.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-  </Skills>
+  <Skills
+    id="skills"
+    title={t.skills.technical.title}
+    lead={t.skills.technical.lead}
+    paragraphs={t.skills.technical.paragraphs}
+    groups={technicalGroups.map((skills, index) => ({
+      title: t.skills.technical.groups[index],
+      skills,
+    }))}
+  />
 
   <Skills
     id="soft-skills"
     title={t.skills.soft.title}
+    lead={t.skills.soft.lead}
+    paragraphs={t.skills.soft.paragraphs}
     skills={localized(lang, { fr: softSkills, en: softSkillsEn })}
-    variant="list"
     reverse
-  >
-    {t.skills.soft.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-  </Skills>
+  />
 
   <Career />
 

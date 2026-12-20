@@ -23,6 +23,8 @@ const fr = {
   /** Valeur de `<html lang>` et de `og:locale`. */
   htmlLang: "fr",
   ogLocale: "fr_FR",
+  /** Le repli des textes longs (ui/ReadMore.astro). */
+  readMore: "En savoir plus",
 
   meta: {
     /*
@@ -81,6 +83,8 @@ const fr = {
 
   about: {
     title: "À propos",
+    /** Ce qui reste ouvert ; `paragraphs` passent dans « En savoir plus ». */
+    lead: "Après un bac STI2D et trois ans de prépa TSI, j'ai rejoint le BUT Informatique à Grenoble : une formation par la pratique, exigeante après un enseignement très théorique, que j'ai appréciée dès la première année.",
     paragraphs: [
       "Après un bac STI2D, j'ai passé trois ans en classe préparatoire TSI à Chambéry. J'y ai appris à tenir une forte charge de travail dans la durée, à être rigoureux, et à mesurer ce que l'entraide change au travail d'équipe. En rejoignant le BUT Informatique, je suis passé d'un enseignement très théorique à une formation par la pratique : une adaptation exigeante, que j'ai appréciée dès la première année.",
       "En 2025-2026, j'ai pris une année de césure pour découvrir le monde du travail. J'ai rejoint Microstore (Horizon Groupe), une entreprise du Green IT qui gère et reconditionne les parcs informatiques de grandes entreprises. J'ai occupé trois postes au pôle technique, de la réception du matériel à la préparation logicielle d'environ 800 machines par mois. En parallèle, j'ai continué à développer des projets personnels.",
@@ -106,6 +110,9 @@ const fr = {
   skills: {
     technical: {
       title: "Compétences techniques",
+      lead: "Le web d'abord, de HTML à Symfony, mais aussi des applications en Java, Python et C++, un jeu 3D en Flutter et des bases de données PostgreSQL.",
+      /** Un intitulé par rangée de tuiles, dans l'ordre de `technicalGroups`. */
+      groups: ["Interfaces", "Programmation web", "Applications", "Données et système", "Outils"],
       paragraphs: [
         "Au fil de mes projets et de ma formation, j'ai pratiqué plusieurs langages et environnements de développement. Côté web, je travaille avec HTML, CSS, JavaScript et TypeScript, ainsi qu'avec PHP et le framework Symfony. Ce portfolio est lui-même construit avec Astro et Tailwind CSS. J'ai développé des applications en Java, avec JavaFX, en Python et en C++, et un jeu 3D, d'abord pour le web avec three.js, puis sur Android en Flutter. Côté données, j'écris du SQL, surtout sous PostgreSQL, et j'analyse les résultats avec R.",
         "Je travaille sous Linux, où j'ai installé des postes de développement et des serveurs Debian (Apache, PostgreSQL, PHP). Je teste mon code avec JUnit, je l'intègre en continu avec GitHub Actions, et j'utilise Git et GitHub pour le versionnement et le travail à plusieurs.",
@@ -114,6 +121,7 @@ const fr = {
     },
     soft: {
       title: "Compétences transversales",
+      lead: "J'ai surtout travaillé en équipe, de deux à sept personnes, et mené trois projets comme chef de projet : répartir le travail, tenir les délais, documenter pour que d'autres reprennent le code.",
       paragraphs: [
         "La plupart de mes projets se sont déroulés en équipe, de deux à sept personnes, et j'en ai mené trois comme chef de projet. J'y ai appris à répartir le travail, à tenir des délais et à documenter mes choix pour que les autres puissent reprendre le code derrière moi.",
         "Plusieurs d'entre eux m'ont demandé de sortir du code : recueillir un besoin auprès d'un client, vulgariser un sujet technique pour un public qui ne l'est pas, ou rédiger en anglais un guide d'installation suffisamment précis pour être reproduit pas à pas.",
@@ -129,6 +137,7 @@ const fr = {
     education: "Formation",
     upcoming: "À venir",
     seeProject: "Voir la fiche",
+    roles: "Détail des postes",
   },
 
   projects: {
@@ -200,7 +209,7 @@ const fr = {
   contact: {
     title: "Me contacter",
     description:
-      `Je recherche un stage de 10 à 12 semaines, du ${datesFr.start} au ${datesFr.end}, prolongeable jusqu'au ${datesFr.extendedTo}, pour valider ma deuxième année de BUT Informatique. Idéalement à Grenoble, mais je peux aussi me déplacer dans les environs. Une question, une opportunité ? Écrivez-moi.`,
+      `Je cherche un stage de 10 à 12 semaines à partir du ${datesFr.start} ${internshipYear}, idéalement à Grenoble. Une question, une opportunité ? Écrivez-moi.`,
     cv: "Télécharger mon CV",
     github: "Voir mon GitHub",
     linkedin: "Voir mon LinkedIn",
@@ -367,6 +376,7 @@ export type Dictionary = typeof fr;
 const en = {
   htmlLang: "en",
   ogLocale: "en_US",
+  readMore: "Read more",
 
   meta: {
     title: internship.open
@@ -402,6 +412,7 @@ const en = {
 
   about: {
     title: "About",
+    lead: "After a technology baccalaureate (STI2D) and three years of TSI preparatory classes, I joined the BUT in computer science in Grenoble: learning by doing, a demanding shift after very theoretical teaching, and one I enjoyed from the first year.",
     paragraphs: [
       "After a technology baccalaureate (STI2D), I spent three years in a TSI preparatory class in Chambéry. It taught me to sustain a heavy workload over time, to be rigorous, and how much helping one another changes teamwork. Moving on to the BUT in computer science took me from very theoretical teaching to learning by doing: a demanding shift, and one I enjoyed from the first year.",
       "In 2025-2026, I took a gap year to get a first taste of the working world. I joined Microstore (Horizon Groupe), a Green IT company that manages and refurbishes the IT fleets of large companies. I held three positions in the technical department, from receiving hardware to preparing the software of about 800 machines a month. Alongside that, I kept building personal projects.",
@@ -427,6 +438,8 @@ const en = {
   skills: {
     technical: {
       title: "Technical skills",
+      lead: "The web first, from HTML to Symfony, but also applications in Java, Python and C++, a 3D game in Flutter and PostgreSQL databases.",
+      groups: ["Interfaces", "Web programming", "Applications", "Data and systems", "Tools"],
       paragraphs: [
         "Through my projects and my studies, I have worked with several languages and development environments. On the web side, I use HTML, CSS, JavaScript and TypeScript, as well as PHP with the Symfony framework. This portfolio itself is built with Astro and Tailwind CSS. I have built applications in Java, with JavaFX, in Python and in C++, and a 3D game, first for the web with three.js, then on Android with Flutter. On the data side, I write SQL, mostly with PostgreSQL, and analyze the results with R.",
         "I work on Linux, where I have set up development workstations and Debian servers (Apache, PostgreSQL, PHP). I test my code with JUnit, integrate it continuously with GitHub Actions, and use Git and GitHub for version control and teamwork.",
@@ -435,6 +448,7 @@ const en = {
     },
     soft: {
       title: "Soft skills",
+      lead: "I have mostly worked in teams of two to seven people, and led three projects as project lead: sharing the work, meeting deadlines, documenting so that others can pick up the code.",
       paragraphs: [
         "Most of my projects were team efforts, with two to seven people, and I led three of them as project lead. They taught me to share the work, meet deadlines and document my choices so that others can pick up the code after me.",
         "Several of them required me to step away from the code: gathering a client's requirements, explaining a technical topic to a non-technical audience, or writing an installation guide in English precise enough to be followed step by step.",
@@ -450,6 +464,7 @@ const en = {
     education: "Education",
     upcoming: "Upcoming",
     seeProject: "See the project page",
+    roles: "Roles in detail",
   },
 
   projects: {
@@ -517,7 +532,7 @@ const en = {
   contact: {
     title: "Contact me",
     description:
-      `I am looking for a 10- to 12-week internship, from ${datesEn.start} to ${datesEn.end}, extendable until ${datesEn.extendedTo}, to complete the second year of my computer science degree. Ideally in Grenoble, but I can also work in nearby towns. Questions or an opportunity? Get in touch.`,
+      `I am looking for a 10- to 12-week internship starting ${datesEn.start}, ${internshipYear}, ideally in Grenoble. Questions or an opportunity? Get in touch.`,
     cv: "Download my résumé",
     github: "See my GitHub",
     linkedin: "See my LinkedIn",

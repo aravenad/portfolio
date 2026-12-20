@@ -17,13 +17,14 @@ describe("internship", () => {
     expect(internship.end < internship.extendedTo).toBe(true);
   });
 
-  it("donne les mêmes dates au hero et au contact", () => {
+  it("donne les mêmes dates au hero et le même début au contact", () => {
     for (const lang of ["fr", "en"] as const) {
       const { start, end } = internshipDates(lang);
       expect(ui[lang].hero.availability).toContain(start);
       expect(ui[lang].hero.availability).toContain(end);
+      // Le contact ne donne que le début : la fin est dans la fiche « À propos ».
       expect(ui[lang].contact.description).toContain(start);
-      expect(ui[lang].contact.description).toContain(end);
+      expect(ui[lang].contact.description).toContain(internship.start.slice(0, 4));
     }
   });
 });

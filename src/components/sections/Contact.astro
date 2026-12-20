@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import Button from "../ui/Button.astro";
 import GlyphLogo from "../ui/GlyphLogo.astro";
 import Section from "../ui/Section.astro";
@@ -17,19 +18,22 @@ const cv = publicCv(lang);
 
 /*
  * L'e-mail et le CV gardent des boutons à libellé, ce qu'un recruteur vient
- * chercher ; LinkedIn et GitHub passent en icônes, nommées par `aria-label`.
+ * chercher ; LinkedIn et GitHub passent en icônes, nommées par `aria-label`,
+ * sauf sur téléphone, où leur nom s'écrit à côté.
  * En sombre, le bleu du mode sombre de LinkedIn : en glyphes, l'officiel
  * éteignait le « in ».
  */
 const profiles = [
   {
     href: site.linkedin,
+    name: "LinkedIn",
     label: t.contact.linkedin,
     icon: "simple-icons:linkedin",
     brand: brandStyle({ label: "LinkedIn", color: "#70B5F9", colorLight: "#0A66C2" }),
   },
   {
     href: site.github,
+    name: "GitHub",
     label: t.contact.github,
     icon: "simple-icons:github",
     brand: brandStyle({ label: "GitHub", color: "#FFFFFF", colorLight: "#181717" }),
@@ -58,7 +62,7 @@ const profiles = [
       {t.contact.cv}
     </Button>
 
-    <div class="flex items-center gap-3 sm:gap-4">
+    <div class="grid grid-cols-2 gap-3 sm:flex sm:items-center sm:gap-4">
       <span aria-hidden="true" class="mx-1 hidden h-8 w-px bg-zinc-800 sm:block"></span>
 
       {
@@ -71,11 +75,20 @@ const profiles = [
             style={profile.brand}
             data-glyph-hote
             class:list={[
-              "inline-flex size-12 items-center justify-center rounded-lg text-zinc-300 transition hover:text-zinc-100",
+              "inline-flex h-12 items-center justify-center gap-2 rounded-lg text-zinc-300 transition hover:text-zinc-100 sm:size-12",
               outlineButton,
             ]}
           >
-            <GlyphLogo name={profile.icon} box="size-10" class="size-5" />
+            {/*
+              Sur téléphone, sans survol pour révéler la marque, le nom s'écrit,
+              précédé du logo vectoriel à la taille du texte : une trame de
+              10 cellules de côté écrasait le libellé.
+            */}
+            <Icon name={profile.icon} aria-hidden="true" class="size-4 sm:hidden" />
+            <span class="text-sm font-medium sm:hidden">{profile.name}</span>
+            <span class="hidden sm:contents">
+              <GlyphLogo name={profile.icon} box="size-10" class="size-5" />
+            </span>
           </a>
         ))
       }

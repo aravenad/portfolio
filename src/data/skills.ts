@@ -121,6 +121,27 @@ export const technicalSkills: Skill[] = [
   { label: "Claude", icon: "simple-icons:claude", color: "#D97757", lineArt: true },
 ];
 
+/*
+ * Les tuiles par rangée de quatre, chacune sous son intitulé
+ * (`skills.technical.groups` dans ui.ts, même ordre). Sur téléphone, les
+ * intitulés s'affichent ; plus large, les cinq rangées forment une seule grille.
+ */
+const GROUPS = [
+  ["HTML", "CSS", "Tailwind CSS", "Astro"],
+  ["JavaScript", "TypeScript", "PHP", "Symfony"],
+  ["Java", "C++", "Python", "Flutter"],
+  ["SQL", "PostgreSQL", "R", "Linux"],
+  ["JUnit", "Git", "GitHub", "Claude"],
+];
+
+export const technicalGroups: Skill[][] = GROUPS.map((labels) =>
+  labels.map((label) => {
+    const skill = technicalSkills.find((candidate) => candidate.label === label);
+    if (!skill) throw new Error(`Compétence inconnue : ${label}`);
+    return skill;
+  }),
+);
+
 export const softSkills: Skill[] = withFrenchSpacing([
   { label: "Travail en équipe", detail: "Projets de 2 à 7 personnes" },
   { label: "Gestion de projet", detail: "Chef de projet trois fois · planning, délais" },

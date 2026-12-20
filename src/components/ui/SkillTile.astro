@@ -15,18 +15,18 @@ const { skill } = Astro.props;
 const brand = brandStyle(skill);
 ---
 
-{/* Un élément de la liste des compétences (Skills.astro), comme SkillChip. */}
+{/* Un élément de la grille des compétences (Skills.astro). */}
 <li
   title={skill.label}
   data-glyph-hote
-  class="skill-tile surface-lit flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-800/50 to-zinc-900/60 p-3 text-center transition hover:border-zinc-600 hover:from-zinc-800/80 hover:to-zinc-800/60"
+  class="skill-tile surface-lit flex aspect-square flex-col items-center justify-center gap-1.5 rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-800/50 to-zinc-900/60 p-2 text-center sm:gap-2 sm:p-3 transition hover:border-zinc-600 hover:from-zinc-800/80 hover:to-zinc-800/60"
   style={brand}
 >
   {
     skill.icon ? (
       <GlyphLogo
         name={skill.icon}
-        box="size-16"
+        box="size-12 sm:size-16"
         class:list={[
           "skill-icon size-8 text-zinc-100 transition-colors sm:size-10",
           skill.lineArt && "skill-icon-line",
@@ -42,7 +42,7 @@ const brand = brandStyle(skill);
   {/* Inutile de répéter le nom quand la tuile n'affiche que lui. */}
   {
     (skill.icon || skill.short) && (
-      <span class="text-[0.65rem] uppercase tracking-wide text-zinc-500">
+      <span class="text-[0.65rem] leading-tight text-zinc-500 sm:uppercase sm:tracking-wide">
         {skill.label}
       </span>
     )

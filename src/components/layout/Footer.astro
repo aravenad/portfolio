@@ -10,7 +10,8 @@ const t = useTranslations(lang);
 const outbound = (href: string) => (href.startsWith("http") ? "noreferrer" : undefined);
 // D'un seul tenant : à 320 px, « Mentions légales » se coupait en deux lignes.
 // Le retour à la ligne se fait entre les liens (voir plus bas).
-const pageLink = "whitespace-nowrap transition hover:text-zinc-200";
+// Sur téléphone, chaque lien prend 44 px de haut pour le pouce.
+const pageLink = "inline-flex min-h-11 items-center whitespace-nowrap transition hover:text-zinc-200 lg:inline lg:min-h-0";
 ---
 
 {/*
@@ -31,7 +32,7 @@ const pageLink = "whitespace-nowrap transition hover:text-zinc-200";
     */}
     <p class="flex flex-col gap-1 lg:block">
       <span>© {year} {site.name}. {t.footer.rights}</span>
-      <span class="flex flex-wrap gap-x-4 gap-y-1 lg:inline">
+      <span class="flex flex-wrap gap-x-5 lg:inline">
         <span aria-hidden="true" class="mx-2 hidden text-zinc-700 lg:inline">·</span>
         <a href={localizedUrl("/sitemap", lang)} class={pageLink}>{t.footer.sitemap}</a>
         <span aria-hidden="true" class="mx-2 hidden text-zinc-700 lg:inline">·</span>
@@ -42,11 +43,11 @@ const pageLink = "whitespace-nowrap transition hover:text-zinc-200";
     </p>
 
     {/* Elle va à la ligne si le texte est agrandi (WCAG 1.4.4) : sinon toute la page défile en largeur. */}
-    <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <ul class="flex flex-wrap items-center gap-x-6">
       {
         localized(lang, { fr: socialLinks, en: socialLinksEn }).map((link) => (
           <li>
-            <a href={link.href} rel={outbound(link.href)} class="transition hover:text-zinc-200">
+            <a href={link.href} rel={outbound(link.href)} class={pageLink}>
               {link.label}
             </a>
           </li>
