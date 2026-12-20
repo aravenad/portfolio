@@ -59,8 +59,6 @@ export type Cover = (typeof COVERS)[number];
 export interface NavLink {
   label: string;
   href: string;
-  /** Ids des sections de l'accueil qui rendent ce lien actif au défilement. */
-  sections?: string[];
 }
 
 export interface SocialLink {

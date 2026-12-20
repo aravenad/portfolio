@@ -14,7 +14,7 @@ justifie : ce document n'en donne que la carte.
   vivent dans `src/data/` et `src/content/`. Les modifier ne demande pas de
   toucher aux composants.
 - **Le moins de JavaScript possible.** La trame de glyphes du fond et
-  quelques comportements : environ 17 Ko de fichiers pour tout le site, 8 Ko
+  quelques comportements : environ 14 Ko de fichiers pour tout le site, 7 Ko
   compressé, plus de petits scripts en ligne (`npm run budget` donne le
   chiffre à jour). Sans JavaScript, tout le contenu reste lisible et tous les liens fonctionnent.
 - **Toute décision est testable hors navigateur.** Les scripts des composants
@@ -144,7 +144,7 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 
 | Comportement | Script | Règle testée |
 | :--- | :--- | :--- |
-| Menu mobile, barre qui se détend, lien actif au défilement | `layout/Header.astro` | `lib/nav.ts` |
+| Menu mobile, lien de la page courante, fil d'Ariane dans la barre | `layout/Header.astro` | `lib/nav.ts` |
 | Sommaire des fiches et curseur de lecture | `ui/TableOfContents.astro` | `lib/toc.ts` |
 | Bouton de thème, changement en fondu | `layout/Header.astro` | `lib/theme.ts` |
 | Position de lecture gardée en changeant de langue | `layout/Header.astro`, `layouts/BaseLayout.astro` | `lib/lang-switch.ts`, `e2e/language.spec.ts` |
@@ -154,7 +154,7 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 | Liens du plan du site | `layout/Footer.astro` | `e2e/build.spec.ts` |
 | Démo jouable chargée au clic, arrêtable, hauteur et niveaux réussis suivis par messages | `ProjectDemo.astro` | `lib/demo.ts`, `e2e/demo.spec.ts` |
 | Captures agrandies au clic, dans un `<dialog>` modal | `ImageViewer.astro` | `lib/viewer.ts`, `e2e/viewer.spec.ts` |
-| Trame de glyphes du fond, de ses échos, des couvertures, des logos et du survol des boutons | `ui/GlyphField.astro`, `ui/GlyphEchoes.astro`, `ui/GlyphLogo.astro`, `ui/Button.astro` | `lib/glyph.ts` |
+| Trame de glyphes du fond, des couvertures, des logos et du survol des boutons | `ui/GlyphField.astro`, `ui/GlyphLogo.astro`, `ui/Button.astro` | `lib/glyph.ts` |
 
 **Mesure d'audience.** GoatCounter, sans cookie ni script tiers : à chaque
 page, BaseLayout demande lui-même l'image de 1 pixel de son API `/count`
@@ -233,11 +233,7 @@ Elle lit une copie réduite de la matière
 (`chrome-glyph.webp`, 480 px, 51 Ko, préchargée) : la photo pleine taille de
 `body::before` n'est dessinée, donc téléchargée, que sans script (`html` sans
 `data-glyph`).
-Le même moteur trame les couvertures de projet (animées au survol de la carte)
-ainsi que ses échos plus bas dans la page (`ui/GlyphEchoes.astro`) : une tache
-tous les 66rem, d'un bord puis de l'autre (sur un écran de plus de 64rem),
-entière dans la fenêtre et éteinte avant le bord, et le halo du pied de page.
-Il trame aussi des logos (`ui/GlyphLogo.astro`) : ceux des tuiles de
+Le même moteur trame, figées, les couvertures de projet. Il trame aussi des logos (`ui/GlyphLogo.astro`) : ceux des tuiles de
 compétences et les profils LinkedIn et GitHub du contact. La source est leur
 propre SVG, rendu à un pixel par cellule de 4 px (16 × 16 en tuile, 10 × 10 au
 contact). Ils sont dans la palette au repos, et au survol de leur hôte
@@ -246,15 +242,15 @@ contact). Ils sont dans la palette au repos, et au survol de leur hôte
 gardent leurs icônes vectorielles.
 Enfin, chaque `ui/Button.astro` cache un fragment de la matière (cellules de
 5 px, niveaux `NIVEAUX_BOUTON` plus clairs, cadrage différent d'un bouton à
-l'autre) qui apparaît au survol ou au focus, s'éclaircit sous le libellé et
-est balayé d'un reflet en 1,5 s. Sur le bouton plein, il passe en `difference`
+l'autre) qui apparaît au survol ou au focus et s'éclaircit sous le libellé.
+Sur le bouton plein, il passe en `difference`
 (blanc, thème sombre) ou en `multiply` (graphite, thème clair).
-Une seule boucle à 12 images/s, qui ne repeint que les cellules changées et
-s'arrête hors écran. Les teintes sont les variables `--glyph-*` de
+Seul le fond s'anime : une boucle à 12 images/s, qui ne repeint que les
+cellules changées et s'arrête hors écran. Les teintes sont les variables `--glyph-*` de
 `global.css`, en OKLCH comme le reste, une palette par thème. L'interrupteur « Animer le fond » du
-panneau de réglages pose `<html data-glyph="off">` (clé `glyph`) : chaque
-surface se fige. Comme « Animer les titres », il est coupé par défaut sous
-`prefers-reduced-motion`.
+panneau de réglages pose `<html data-glyph="off">` (clé `glyph`) : le fond se
+fige. Il est coupé par défaut sous `prefers-reduced-motion`. Les titres
+chromés (`.text-chrome`) sont un dégradé fixe.
 Pour le coût : l'atlas de glyphes est partagé par toutes les surfaces de même
 taille et de mêmes teintes (vidé au changement de thème) ; une surface loin de
 la fenêtre n'est construite qu'au repos (`requestIdleCallback`), ou dès qu'elle
@@ -317,7 +313,7 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 | **Ajouter une compétence** | Une entrée dans `src/data/skills.ts` (technique : une seule liste ; transversale : `softSkills` et `softSkillsEn`, au même rang). Les tuiles techniques vont par quatre, une rangée de la grille : les tests refusent une rangée incomplète. Une couleur de marque trop sombre fait échouer les tests : l'éclaircir, comme indiqué en tête du fichier. Une couleur quasi blanche, ou trop pâle pour la tuile claire comme le jaune de JavaScript, demande en plus `colorLight` pour le thème clair. |
 | **Ajouter une expérience** | Une entrée dans `experiences` (ou `education`) et sa traduction au même rang dans `experiencesEn` (ou `educationEn`), dans `src/data/career.ts`. Les formats de période sont décrits en tête du fichier. Les tests comparent les années. |
 | **Modifier un texte de l'interface** | `src/data/ui.ts`, dans les deux langues. |
-| **Ajouter une section à l'accueil** | Un composant dans `sections/` basé sur `ui/Section.astro` avec un `id`, ses textes dans `ui.ts`, placé dans `components/pages/Home.astro`. Pour un lien dans la barre : l'ajouter dans `navLinks` et `navLinksEn` (`src/data/site.ts`), dans l'ordre des sections, avec l'`id` dans `sections`. |
+| **Ajouter une section à l'accueil** | Un composant dans `sections/` basé sur `ui/Section.astro` avec un `id`, ses textes dans `ui.ts`, placé dans `components/pages/Home.astro`. Pour un lien dans la barre : l'ajouter dans `navLinks` et `navLinksEn` (`src/data/site.ts`), dans l'ordre des sections. |
 | **Ajouter une page** | Son contenu dans `components/pages/`, enveloppé dans `BaseLayout`, liens via `localizedUrl()` ; puis un fichier qui le rend dans `src/pages/` et un dans `src/pages/en/`. Ajouter un test dans `tests/pages/`. |
 | **Ajouter une langue** | L'ajouter à `languages` (`src/lib/i18n.ts`), lui donner un dictionnaire dans `ui.ts`, ses contenus (`…De`…), une collection dans `content.config.ts`, et ses fichiers dans `src/pages/<code>/`. Le sélecteur du header, prévu pour deux langues, devient alors une liste. |
 | **Ajouter un comportement JS** | Placer la règle dans `src/lib/` et la tester avec Vitest. L'appeler depuis le `<script>` du composant. Pour une interaction critique, compléter le parcours correspondant dans `e2e/`. |

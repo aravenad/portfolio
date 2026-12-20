@@ -8,7 +8,6 @@
  */
 import chromeGlyph from "../assets/chrome-glyph.webp";
 import Footer from "../components/layout/Footer.astro";
-import GlyphEchoes from "../components/ui/GlyphEchoes.astro";
 import GlyphField from "../components/ui/GlyphField.astro";
 import Header from "../components/layout/Header.astro";
 import { site } from "../data/site";
@@ -186,10 +185,9 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
     {/*
       Réglages posés AVANT le premier rendu, pour ne jamais montrer le mauvais
       état. Un script en ligne ne peut rien importer : les clés et valeurs sont
-      celles de src/lib/theme.ts, shine.ts et glyph.ts.
+      celles de src/lib/theme.ts et glyph.ts.
       - `data-theme` : le clair seulement si le visiteur l'a choisi ;
-      - `data-shine`, `data-glyph` : le choix mémorisé, sinon le réglage du
-        système ;
+      - `data-glyph` : le choix mémorisé, sinon le réglage du système ;
       - `data-from-site` : arrivée depuis une autre page du site, le header et
         le pied de page n'entrent plus ;
       - `data-lang-switching` : arrivée par le lien de langue, rien n'entre.
@@ -198,18 +196,13 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
       (() => {
         const root = document.documentElement;
         let theme = "dark";
-        const motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
-        let shine = motion;
-        let glyph = motion;
+        let glyph = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
         try {
           if (localStorage.getItem("theme") === "light") theme = "light";
-          const stored = localStorage.getItem("shine");
-          if (stored === "on" || stored === "off") shine = stored;
           const storedGlyph = localStorage.getItem("glyph");
           if (storedGlyph === "on" || storedGlyph === "off") glyph = storedGlyph;
         } catch {}
         root.dataset.theme = theme;
-        root.dataset.shine = shine;
         root.dataset.glyph = glyph;
 
         try {
@@ -267,7 +260,6 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
     </a>
 
     <GlyphField />
-    <GlyphEchoes />
 
     <div class="flex min-h-screen flex-col">
       <Header />
@@ -374,39 +366,6 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
 
         // Signale au garde-fou que la relève est assurée.
         root.setAttribute("data-reveal-ready", "");
-      })();
-
-      /**
-       * Met chaque reflet chromé en pause dès qu'il quitte l'écran.
-       *
-       * L'animation porte sur une `background-position` découpée par le texte :
-       * elle n'est pas composée par le GPU et repeint à chaque image. Mesurée
-       * sur le build, elle coûte ~9 % du fil principal par élément, et autant
-       * une fois sorti de l'écran, puisqu'une animation CSS en boucle ne s'arrête
-       * pas d'elle-même. Le site en compte six : sans cela, une page laissée
-       * ouverte consommerait indéfiniment pour des mots que personne ne regarde.
-       *
-       * Reflet coupé (`data-shine="off"`) ou système qui réduit les animations :
-       * il n'y a aucune animation à mettre en pause, la propriété est posée dans
-       * le vide, sans effet ni coût.
-       *
-       * Sous `prefers-reduced-motion`, il n'y a aucune animation à mettre en
-       * pause : la propriété est alors posée dans le vide, sans effet ni coût.
-       */
-      (() => {
-        const shines = document.querySelectorAll<HTMLElement>(".text-chrome");
-
-        if (shines.length === 0 || !("IntersectionObserver" in window)) return;
-
-        const observer = new IntersectionObserver((entries) => {
-          for (const entry of entries) {
-            (entry.target as HTMLElement).style.animationPlayState =
-              entry.isIntersecting ? "running" : "paused";
-          }
-        });
-
-        for (const shine of shines) observer.observe(shine);
-
       })();
     </script>
 

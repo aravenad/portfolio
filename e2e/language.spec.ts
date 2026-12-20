@@ -5,7 +5,7 @@ test("la langue suit la lecture et le thème survit à la navigation et au recha
   const html = page.locator("html");
   const switchLanguage = page.locator("a[data-lang-switch]");
   await expect(html).toHaveAttribute("data-theme", "dark");
-  await expect(html).toHaveAttribute("data-shine", "off");
+  await expect(html).toHaveAttribute("data-glyph", "off");
   await openSettings(page);
   await page.locator("#settings-panel [data-theme-toggle]").click();
   await expect(html).toHaveAttribute("data-theme", "light");

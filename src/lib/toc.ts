@@ -5,10 +5,8 @@ import type { MarkdownHeading } from "astro";
  *
  * Elles vivent ici pour être vérifiables : la moitié d'entre elles ne s'exécute
  * que dans le navigateur, au défilement, où rien ne signale une erreur — le
- * mauvais titre est simplement surligné. Le surlignage de la navigation
- * principale, resté dans le `<script>` du header, a déjà coûté deux bugs pour
- * cette raison, et celui-ci en a coûté deux de plus, mesurés seulement une fois
- * le défilement rejoué de bout en bout (voir tests/lib/toc.test.ts).
+ * mauvais titre est simplement surligné. Deux bugs n'ont été mesurés qu'une
+ * fois le défilement rejoué de bout en bout (voir tests/lib/toc.test.ts).
  */
 
 /** Hauteur du header collant, en pixels (`h-16`). */

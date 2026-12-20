@@ -75,20 +75,20 @@ export const site = {
  * y ajoute le préfixe de la langue (`localizedUrl`).
  */
 export const navLinks: NavLink[] = [
-  { label: "À propos", href: "/#about", sections: ["about"] },
-  { label: "Compétences", href: "/#skills", sections: ["skills", "soft-skills"] },
-  { label: "Parcours", href: "/#career", sections: ["career"] },
-  { label: "Projets", href: "/projects", sections: ["projects"] },
-  { label: "Contact", href: "/#contact", sections: ["contact"] },
+  { label: "À propos", href: "/#about" },
+  { label: "Compétences", href: "/#skills" },
+  { label: "Parcours", href: "/#career" },
+  { label: "Projets", href: "/projects" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 /** Les mêmes liens en anglais : seuls les libellés changent. */
 export const navLinksEn: NavLink[] = [
-  { label: "About", href: "/#about", sections: ["about"] },
-  { label: "Skills", href: "/#skills", sections: ["skills", "soft-skills"] },
-  { label: "Background", href: "/#career", sections: ["career"] },
-  { label: "Projects", href: "/projects", sections: ["projects"] },
-  { label: "Contact", href: "/#contact", sections: ["contact"] },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Background", href: "/#career" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 /** Le français écrit « e-mail », comme le recommande l'usage. */
