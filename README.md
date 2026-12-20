@@ -66,9 +66,10 @@ npm run budget   # tailles du build face à leurs plafonds, après build
 
 Node >= 22.12. Chaque push sur `main` publie le site sur
 <https://damien-aravena.fr/> via le workflow `.github/workflows/deploy.yml`.
-Le workflow installe les dépendances une fois, lance l'audit et les tests,
-puis vérifie le budget de performance et les parcours dans Chromium sur
-le même build. Seul ce build peut être publié. Voir le §7 de l'architecture.
+Après l'installation des dépendances, la CI lance en parallèle la couverture,
+le téléchargement de Chromium et l'audit suivi du build. Elle vérifie le budget
+de performance et les parcours dans Chromium sur le site qui sera publié.
+Voir le §7 de l'architecture.
 
 ## Structure
 

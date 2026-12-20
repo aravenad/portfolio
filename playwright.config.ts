@@ -21,6 +21,7 @@ export default defineConfig({
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
 
   use: {
+    ...devices["Desktop Chrome"],
     // Avec la barre finale : `page.goto("projects")` résout en /projects, et
     // `page.goto("")` ouvre l'accueil.
     baseURL: `http://127.0.0.1:${port}/`,
@@ -28,17 +29,11 @@ export default defineConfig({
     trace: process.env.CI ? "on-first-retry" : "retain-on-failure",
   },
 
-  projects: [
-    {
-      name: "desktop",
-      use: { ...devices["Desktop Chrome"] },
-      testIgnore: "mobile.spec.ts",
-    },
-    {
-      name: "mobile",
-      use: { ...devices["Pixel 7"], viewport: { width: 360, height: 780 } },
-      testMatch: "mobile.spec.ts",
-    },
+  // En CI, les deux formats partagent les mêmes processus Chromium.
+  // En local, --project permet toujours de choisir le format à tester.
+  projects: process.env.CI ? undefined : [
+    { name: "desktop", testIgnore: "mobile.spec.ts" },
+    { name: "mobile", testMatch: "mobile.spec.ts" },
   ],
 
   // Le build de production, pas le serveur de dev : c'est lui qui est publié,

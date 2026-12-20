@@ -26,20 +26,25 @@ jobs:
           node-version: '24'
           cache: npm
 
-      - run: npm ci --no-audit --no-fund
-      - run: npm audit --omit=dev --audit-level=high
+      - run: npm ci --prefer-offline --no-audit --no-fund
 
       - name: Test, build and prepare Chromium
-        # L'installation du navigateur peut avancer pendant les vérifications.
-        # Le wait propage aussi son éventuel échec.
+        # L'image Ubuntu fournit les bibliothèques de Chromium. On télécharge
+        # uniquement la version sans interface attendue par le lockfile.
         shell: bash
         run: |
-          npx playwright install --with-deps --only-shell chromium &
+          node_modules/.bin/playwright install --only-shell chromium &
           chromium=$!
-          npm run coverage
+          npm run coverage &
+          coverage=$!
+
+          npm audit --omit=dev --audit-level=high
           npm run build
           npm run budget
+
+          # Chaque échec doit bloquer la publication, même en arrière-plan.
           wait "$chromium"
+          wait "$coverage"
 
       - name: Test the production build
         run: npm run test:e2e
@@ -74,3 +79,5 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+        with:
+          reporting_interval: 1000

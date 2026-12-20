@@ -1,4 +1,9 @@
+import { devices } from "@playwright/test";
 import { expect, navLink, test } from "./helpers";
+
+// Seul le contexte change. Redéfinir defaultBrowserType relancerait le navigateur.
+const { defaultBrowserType: _browser, ...pixel } = devices["Pixel 7"];
+test.use({ ...pixel, viewport: { width: 360, height: 780 } });
 
 test("le menu se ferme à Échap et mène à la section choisie", async ({ page }) => {
   await page.goto("");

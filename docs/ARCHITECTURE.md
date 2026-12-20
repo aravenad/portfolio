@@ -403,10 +403,12 @@ version à la main comme pour `og-v6.jpg`.
 `.github/workflows/deploy.yml`, déclenché par un push sur `main`, une pull
 request vers `main`, ou à la main (onglet Actions, « Run workflow »).
 
-1. **build** utilise Node 24, exécute `npm ci` une fois et lance
-   `npm audit --omit=dev --audit-level=high`. Pendant l'installation de
-   Chromium, il vérifie la couverture, construit le site et contrôle son
-   budget de performance. Playwright teste ensuite ce même dossier `dist/`.
+1. **build** utilise Node 24 et exécute `npm ci` une fois. Le téléchargement
+   de Chromium et la mesure de couverture tournent en parallèle de
+   `npm audit --omit=dev --audit-level=high`, du build et du contrôle du
+   budget. Le job attend le succès de chaque commande. Playwright teste
+   ensuite `dist/` en réutilisant les processus Chromium pour les deux
+   formats. Chaque test garde un contexte isolé, y compris sur téléphone.
    Une relance est autorisée par test en échec. La trace de la relance est
    conservée sept jours.
 2. **deploy** publie l'artefact Pages de `build`. Sur une pull request,
@@ -421,8 +423,9 @@ request vers `main`, ou à la main (onglet Actions, « Run workflow »).
   montées de version des actions et des dépendances npm.
 - **Concurrence** — chaque nouvelle révision annule la vérification précédente
   de la même pull request. Les déploiements se suivent sans s'interrompre.
-- **Ubuntu** — les deux jobs utilisent `ubuntu-26.04`. Vérifier l'installation
-  de Chromium au changement de version.
+- **Ubuntu** — les deux jobs utilisent `ubuntu-26.04`. La CI utilise les
+  bibliothèques système déjà présentes. Au changement d'image, vérifier
+  que Chromium démarre toujours avec `playwright install --only-shell chromium`.
 - **Côté GitHub** : Pages a pour source « GitHub Actions », et l'environnement
   `github-pages` n'accepte que la branche `main`. Déployer depuis une autre
   branche demande de l'y autoriser (Settings → Environments).
