@@ -5,19 +5,15 @@ import { defineConfig, devices } from "@playwright/test";
  * vrai Chromium. Ils couvrent ce que Vitest ne voit pas — les `<script>` des
  * composants, qui relient les règles de `src/lib/` au DOM (voir §5 de
  * docs/ARCHITECTURE.md).
- *
- * Deux gabarits : le bureau lance tout sauf `mobile.spec.ts`, le mobile ne
- * lance que lui. Un même test sur les deux doublerait la durée sans rien
- * vérifier de plus.
  */
-const port = 4321;
+// Un port dédié évite de tester un serveur de développement à la place de dist/.
+const port = 4322;
+const preview = `npm run preview -- --host 127.0.0.1 --port ${port} --ignore-lock`;
 
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
-  // Plafonné : au-delà, les navigateurs se disputent le processeur et Chrome
-  // abandonne des défilements doux en route (mesuré avec 10 workers). La CI,
-  // avec 2 workers par défaut, n'y est pas exposée.
+  // Au-delà, les navigateurs se disputent le processeur.
   workers: 4,
   forbidOnly: !!process.env.CI,
   // Une relance absorbe un aléa de la machine de CI ; un vrai bug échoue deux fois.
@@ -27,8 +23,9 @@ export default defineConfig({
   use: {
     // Avec la barre finale : `page.goto("projects")` résout en /projects, et
     // `page.goto("")` ouvre l'accueil.
-    baseURL: `http://localhost:${port}/`,
-    trace: "retain-on-failure",
+    baseURL: `http://127.0.0.1:${port}/`,
+    reducedMotion: "reduce",
+    trace: process.env.CI ? "on-first-retry" : "retain-on-failure",
   },
 
   projects: [
@@ -39,7 +36,7 @@ export default defineConfig({
     },
     {
       name: "mobile",
-      use: { ...devices["Pixel 7"] },
+      use: { ...devices["Pixel 7"], viewport: { width: 360, height: 780 } },
       testMatch: "mobile.spec.ts",
     },
   ],
@@ -51,9 +48,8 @@ export default defineConfig({
   // passe en arrière-plan quand il se croit lancé par un outil automatisé et
   // rend la main aussitôt — Playwright croit alors que le serveur est tombé.
   webServer: {
-    command: `npm run build && npm run preview -- --port ${port} --ignore-lock`,
-    url: `http://localhost:${port}/`,
-    reuseExistingServer: !process.env.CI,
+    command: process.env.PLAYWRIGHT_PREBUILT === "1" ? preview : `npm run build && ${preview}`,
+    url: `http://127.0.0.1:${port}/`,
     timeout: 120_000,
   },
 });

@@ -21,32 +21,6 @@ function createContainer() {
 }
 
 /**
- * Rend un composant Astro et renvoie le document correspondant.
- *
- * Les assertions passent par le DOM plutôt que par la chaîne HTML : une classe
- * Tailwind déplacée ou un attribut réordonné ne doit pas casser un test qui
- * porte en réalité sur la structure. `linkedom` suffit — aucun test ici n'a
- * besoin de mise en page ni d'exécution de script.
- */
-export async function render(
-  Component: unknown,
-  options: Parameters<AstroContainer["renderToString"]>[1] = {},
-) {
-  const container = await AstroContainer.create();
-  const html = await container.renderToString(Component as never, options);
-  // ⚠️ Envelopper dans <html> : sans lui, linkedom construit bien un document,
-  // mais `document.body` reste vide et toutes les requêtes renvoient null.
-  const { document } = parseHTML(`<!doctype html><html><body>${html}</body></html>`);
-
-  return { html, document, body: document.body };
-}
-
-/** Rend un composant tel qu'il apparaîtrait sur une page donnée du site. */
-export function at(pathname: string) {
-  return { request: new Request(`${SITE_ORIGIN}${pathname}`) };
-}
-
-/**
  * Rend une page entière — `BaseLayout` émet un document complet, `<head>`
  * compris — et renvoie ce document tel quel.
  */

@@ -143,7 +143,7 @@ export const colophon: Colophon = withFrenchSpacing({
       id: "colophon-checks",
       title: "Vérifié avant chaque mise en ligne",
       paragraphs: [
-        "Chaque règle des scripts est écrite à part, en TypeScript pur, et testée ; chaque comportement est aussi vérifié dans un vrai navigateur. Ces tests tournent à chaque modification, avec un audit des dépendances : si l'un échoue, le site en ligne reste la version précédente.",
+        "Les tests vérifient les règles des scripts en TypeScript et les principaux parcours dans un vrai navigateur. Avant chaque publication, ils s’exécutent avec un audit des dépendances. En cas d’échec, la version précédente reste en ligne.",
       ],
     },
   ],
@@ -246,7 +246,7 @@ export const colophonEn = {
       id: "colophon-checks",
       title: "Checked before every release",
       paragraphs: [
-        "Every rule in the scripts is written separately, in plain TypeScript, and tested; every behavior is also checked in a real browser. These tests run on every change, along with a dependency audit: if one fails, the live site stays on the previous version.",
+        "Tests check the TypeScript logic and walk through the main tasks in a real browser. They run alongside a dependency audit before each release. If a check fails, the previous version stays online.",
       ],
     },
   ],

@@ -15,12 +15,12 @@ export default getViteConfig({
     fsModuleCache: true,
     coverage: {
       provider: "v8",
-      reporter: ["text", "html"],
+      reporter: process.env.CI ? ["text-summary"] : ["text", "html"],
       // Les composants .astro sont instrumentés comme le reste : le plugin
       // Astro les compile en JavaScript avant que v8 ne les mesure.
       include: ["src/**/*.{ts,astro}"],
       // `types` ne contient que des interfaces, `content.config` est un schéma
-      // vérifié à part — dans tests/content.
+      // vérifié par Astro au build.
       exclude: ["src/types/**", "src/content.config.ts", "src/env.d.ts"],
       thresholds: { statements: 80, branches: 80, functions: 80, lines: 80 },
     },

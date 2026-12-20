@@ -58,7 +58,7 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # génère ./dist
 npm run preview  # prévisualise le build
-npm test         # 986 tests
+npm test         # Vitest
 npm run coverage # tests + rapport de couverture
 npm run test:e2e # tests de bout en bout (Playwright)
 npm run budget   # tailles du build face à leurs plafonds, après build
@@ -66,9 +66,9 @@ npm run budget   # tailles du build face à leurs plafonds, après build
 
 Node >= 22.12. Chaque push sur `main` publie le site sur
 <https://damien-aravena.fr/> via le workflow `.github/workflows/deploy.yml`.
-Le workflow lance d'abord les tests et un `npm audit`, et ne construit rien si
-l'un des deux échoue. Rien n'est publié non plus si les tests de bout en bout
-échouent. Détail : §7 de l'architecture.
+Le workflow installe les dépendances une fois, lance l'audit et les tests,
+puis vérifie le budget de performance et les parcours dans Chromium sur
+le même build. Seul ce build peut être publié. Voir le §7 de l'architecture.
 
 ## Structure
 
@@ -93,7 +93,7 @@ src/
 
 public/              servi tel quel : CV, favicon, images d'aperçu
 tools/               sources des images générées, budget de performance
-tests/               Vitest : données, composants, pages
+tests/               Vitest : données, règles et rendu des pages
 e2e/                 Playwright : le site construit, dans un navigateur
 docs/                architecture du projet
 .github/             workflow de publication et Dependabot
@@ -213,25 +213,16 @@ npm test
 npm run test:e2e
 ```
 
-Les composants sont rendus sans navigateur, par l'API Container d'Astro, et les
-assertions portent sur le DOM produit. La suite couvre les helpers, les données,
-les composants et les quatre routes, dans les deux langues, à 100 % (la CI
-exige 80 %) ; elle tourne en quelques secondes.
+Vitest vérifie les règles du site, la cohérence des contenus français et
+anglais, les contrastes et le rendu des pages avec le conteneur Astro.
+La CI impose 80 % de couverture des lignes, instructions, branches et fonctions.
 
-Elle sert surtout à vérifier ce qui ne se voit pas à la relecture : l'espace
-insécable des périodes du parcours, le contraste des couleurs de marque sur les
-tuiles dans les deux thèmes, les métadonnées d'aperçu LinkedIn, le marquage du
-lien de navigation courant, et l'alignement des contenus anglais sur les
-français. Un nouveau projet ou une nouvelle compétence est validé par les tests
-avant même le build.
-
-Les tests de bout en bout (`e2e/`, Playwright) prennent le relais là où Vitest
-ne voit rien : les scripts des composants, sur le site construit, dans Chromium.
-Ils cliquent, défilent et changent de langue ou de thème comme un visiteur, sur
-bureau et sur téléphone. Les vérifications de mise en page mobile tournent à
-360 px, la largeur des téléphones les plus étroits : le Pixel 7 de Playwright
-(412 px) laissait passer deux défauts visibles à 360 px. Première fois :
-`npx playwright install --only-shell chromium`. Voir §5 de l'architecture.
+Avant le premier essai, installer Chromium avec
+`npx playwright install --only-shell chromium`. En local, `npm run test:e2e`
+construit et sert le site. La suite contrôle les liens et métadonnées du HTML
+produit, puis exerce les principaux parcours sur ordinateur et téléphone
+(360 px), dont la recherche de projets, le contact et le téléchargement du CV.
+Voir le §5 de l'architecture.
 
 ## Logos des compétences
 

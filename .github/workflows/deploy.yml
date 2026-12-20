@@ -1,7 +1,3 @@
-# Tests, build et tests de bout en bout, puis publication sur GitHub Pages. Un
-# job qui échoue arrête la chaîne : le site en ligne reste alors la version
-# précédente.
-# Vue d'ensemble : §7 de docs/ARCHITECTURE.md.
 name: Deploy to GitHub Pages
 
 on:
@@ -9,116 +5,63 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  # Permet de relancer un déploiement depuis l'onglet Actions.
   workflow_dispatch:
 
-# Rien par défaut : chaque job demande le strict nécessaire. Le job de build
-# n'avait aucun usage de `pages: write` ni du jeton OIDC, et c'est lui qui
-# exécute le code des dépendances.
 permissions: {}
 
-# Les jobs visent une version d'Ubuntu nommée, pas `ubuntu-latest` : le système
-# ne change que quand on le décide, ici, et non au gré de GitHub.
-
-# Un seul déploiement à la fois, sans annuler celui qui est en cours.
+# Chaque PR a sa propre file. Un déploiement en cours va jusqu'au bout.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.event.pull_request.number || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
-      - name: Checkout
-        # Les actions sont épinglées par empreinte de commit : un tag peut être
-        # redéplacé sur un autre commit, une empreinte non. Dependabot les tient
-        # à jour et rappelle la version en commentaire.
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Setup Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          # Le même défaut que withastro/action, qui construit ensuite.
-          node-version: '24'
-          cache: npm
-
-      - name: Install
-        # `npm ci` installe exactement le lockfile, sans le réécrire.
-        run: npm ci
-
-      - name: Audit
-        # Échoue sur une faille connue de gravité haute ou critique dans ce qui
-        # part réellement en production.
-        run: npm audit --omit=dev --audit-level=high
-
-      - name: Test
-        run: npm run coverage
-
-  # Le site construit, dans un vrai Chromium : les scripts des composants, que
-  # les tests unitaires ne voient pas. En parallèle du build, qui n'en dépend pas.
-  e2e:
-    needs: test
-    runs-on: ubuntu-26.04
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Setup Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: npm
 
-      - name: Install
-        run: npm ci
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --omit=dev --audit-level=high
 
-      - name: Install Chromium
-        # La version sans interface seule, et les bibliothèques système dont
-        # elle a besoin sur Ubuntu.
-        run: npx playwright install --with-deps --only-shell chromium
+      - name: Test, build and prepare Chromium
+        # L'installation du navigateur peut avancer pendant les vérifications.
+        # Le wait propage aussi son éventuel échec.
+        shell: bash
+        run: |
+          npx playwright install --with-deps --only-shell chromium &
+          chromium=$!
+          npm run coverage
+          npm run build
+          npm run budget
+          wait "$chromium"
 
-      - name: Test
-        # Construit le site et le sert lui-même (webServer, playwright.config.ts).
+      - name: Test the production build
         run: npm run test:e2e
+        env:
+          PLAYWRIGHT_PREBUILT: '1'
 
       - name: Traces
-        # Les traces des essais ratés, même rattrapés par la relance : un test
-        # instable se lit dans `npx playwright show-trace`. Rien si tout passe.
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && hashFiles('test-results/**/trace.zip') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-traces
           path: test-results/**/trace.zip
-          if-no-files-found: ignore
           retention-days: 7
 
-  build:
-    needs: test
-    runs-on: ubuntu-26.04
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Build
-        # Sans `node-version`, l'action suit son défaut (24). package.json
-        # exige >= 22.12.0, les deux conviennent.
-        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
-
-      - name: Budget
-        # Le site construit tient dans ses plafonds de taille (JS, CSS, HTML,
-        # images) : un gain de performance ne s'érode pas sans qu'on le voie.
-        # Voir tools/budget/budget.mjs.
-        run: node tools/budget/check.mjs
+      - name: Upload the tested site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
 
   deploy:
-    needs: [build, e2e]
-    # Une pull request est vérifiée et construite, mais jamais publiée.
+    needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-26.04
     permissions:

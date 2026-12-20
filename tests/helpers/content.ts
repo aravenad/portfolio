@@ -1,5 +1,5 @@
 import type { AcCode, SaeCode } from "../../src/data/pn";
-import type { Cover, ProjectKind } from "../../src/types";
+import { COVERS, type Cover, type ProjectKind } from "../../src/types";
 import Content from "./Content.astro";
 
 export interface FixtureProject {
@@ -26,20 +26,19 @@ export interface FixtureProject {
 }
 
 /**
- * Sept projets, comme le dossier réel : assez pour dépasser la page (six) et
+ * Un projet par motif de couverture, assez pour dépasser la page (six) et
  * donc pour que la pagination apparaisse.
  */
-export const fixtureProjects: FixtureProject[] = Array.from({ length: 7 }, (_, index) => ({
+export const fixtureProjects: FixtureProject[] = Array.from({ length: COVERS.length }, (_, index) => ({
   id: `projet-${index + 1}`,
   data: {
     title: `Projet ${index + 1}`,
     summary: `Résumé du projet ${index + 1}.`,
     tags: index % 2 === 0 ? ["Java", "SQL"] : ["PHP"],
-    // Trois applications web, quatre bases de données : le filtre par type
-    // doit compter chacun.
     kind: index % 3 === 0 ? "web-app" : "database",
     status: index === 0 ? "en-cours" : "termine",
     team: index === 0 ? "En binôme" : undefined,
+    cover: COVERS[index],
     year: 2026 - index,
     order: index + 1,
     featured: index < 3,

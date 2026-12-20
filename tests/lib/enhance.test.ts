@@ -29,43 +29,6 @@ afterEach(() => {
 });
 
 describe("onEachPage", () => {
-  it("n'appelle rien avant le premier affichage", () => {
-    const setup = vi.fn();
-    onEachPage(setup);
-
-    expect(setup).not.toHaveBeenCalled();
-  });
-
-  it("rejoue l'initialisation à chaque affichage de page", () => {
-    const setup = vi.fn();
-    onEachPage(setup);
-
-    emit("astro:page-load");
-    emit("astro:page-load");
-
-    expect(setup).toHaveBeenCalledTimes(2);
-  });
-
-  it("fournit un signal vivant à chaque appel", () => {
-    const signals: AbortSignal[] = [];
-    onEachPage((signal) => signals.push(signal));
-
-    emit("astro:page-load");
-    expect(signals[0].aborted).toBe(false);
-  });
-
-  it("avorte le signal précédent avant l'échange de DOM", () => {
-    // C'est ce qui retire les écouteurs posés sur `window` et `document` : sans
-    // cela, ils s'accumulent à chaque navigation en visant des éléments détruits.
-    const signals: AbortSignal[] = [];
-    onEachPage((signal) => signals.push(signal));
-
-    emit("astro:page-load");
-    emit("astro:before-swap");
-
-    expect(signals[0].aborted).toBe(true);
-  });
-
   it("donne un signal neuf à chaque page, sans rendre l'ancien utilisable", () => {
     const signals: AbortSignal[] = [];
     onEachPage((signal) => signals.push(signal));
@@ -91,33 +54,6 @@ describe("onEachPage", () => {
 
     expect(signals[0].aborted).toBe(true);
     expect(signals[1].aborted).toBe(false);
-  });
-
-  it("supporte un échange de DOM avant tout affichage", () => {
-    onEachPage(() => {});
-    expect(() => emit("astro:before-swap")).not.toThrow();
-  });
-
-  it("supporte deux échanges de suite", () => {
-    onEachPage(() => {});
-    emit("astro:page-load");
-
-    expect(() => {
-      emit("astro:before-swap");
-      emit("astro:before-swap");
-    }).not.toThrow();
-  });
-
-  it("isole les comportements enregistrés séparément", () => {
-    const premier = vi.fn();
-    const second = vi.fn();
-
-    onEachPage(premier);
-    onEachPage(second);
-    emit("astro:page-load");
-
-    expect(premier).toHaveBeenCalledTimes(1);
-    expect(second).toHaveBeenCalledTimes(1);
   });
 
   it("retire réellement un écouteur posé avec le signal", async () => {

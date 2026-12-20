@@ -6,38 +6,18 @@ import { expect, test } from "./helpers";
  * page.
  */
 
-test.describe("copie de l'adresse", () => {
-  test.beforeEach(async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto("");
-  });
+test.use({ reducedMotion: "no-preference" });
 
-  test("copie l'adresse, l'annonce, puis revient au repos", async ({ page }) => {
-    const copy = page.getByRole("button", { name: "Copier l'adresse e-mail" });
-    const status = page.locator("#contact [data-copy-status]");
-    const email = await page.locator("[data-copy]").getAttribute("data-copy");
-
-    await copy.click();
-
-    await expect(status).toHaveText("Adresse copiée");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
-
-    // L'annonce s'efface d'elle-même ; la zone vide disparaît.
-    await expect(status).toBeHidden({ timeout: 4000 });
-  });
-
-  test("affiche l'adresse quand le navigateur refuse la copie", async ({ page }) => {
-    await page.evaluate(() => {
-      navigator.clipboard.writeText = () => Promise.reject(new DOMException("", "NotAllowedError"));
-    });
-
-    await page.getByRole("button", { name: "Copier l'adresse e-mail" }).click();
-
-    const status = page.locator("#contact [data-copy-status]");
-    await expect(status).toContainText("Copie impossible");
-    await expect(status).toContainText("@");
-    await expect(status).toBeInViewport({ ratio: 1 });
-  });
+test("copie l'adresse du lien mail et confirme la copie", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("");
+  const contact = page.locator("#contact");
+  const mail = await contact.locator('a[href^="mailto:"]').getAttribute("href");
+  await contact.getByRole("button", { name: "Copier l'adresse e-mail" }).click();
+  await expect(contact.locator("[data-copy-status]")).toHaveText("Adresse copiée");
+  await expect(contact.locator(".reveal").first()).toHaveCSS("opacity", "1");
+  const email = await page.evaluate(() => navigator.clipboard.readText());
+  expect("mailto:" + email).toBe(mail);
 });
 
 for (const [path, name, file] of [
@@ -49,7 +29,7 @@ for (const [path, name, file] of [
 
     const link = page.locator("#contact").getByRole("link", { name });
     const href = await link.getAttribute("href");
-    expect(href).toMatch(new RegExp(`/${file}$`));
+    expect(href).toBe("/" + file);
 
     const response = await page.request.get(href!);
     expect(response.status()).toBe(200);

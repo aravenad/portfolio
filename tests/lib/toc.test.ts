@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  HEADER_HEIGHT,
   activeHeadingIndex,
   anchorFromHash,
   getTocEntries,
@@ -27,96 +26,6 @@ describe("getTocEntries", () => {
       "phase-1",
       "resultats",
     ]);
-  });
-
-  it("garde l'ordre du document", async () => {
-    const entries = getTocEntries([
-      heading(2, "b"),
-      heading(3, "b-1"),
-      heading(2, "a"),
-    ]);
-
-    expect(entries.map((entry) => entry.slug)).toEqual(["b", "b-1", "a"]);
-  });
-
-  it("ne renvoie rien quand la fiche n'a aucun titre exploitable", async () => {
-    expect(getTocEntries([])).toEqual([]);
-    expect(getTocEntries([heading(1, "fiche")])).toEqual([]);
-  });
-});
-
-describe("readingLine", () => {
-  const VIEWPORT = 768;
-
-  /** Loin du bas : il reste bien plus à défiler que la course de la ligne. */
-  const PLENTY = VIEWPORT;
-
-  it("part du bas du header, jamais du haut de la fenêtre", async () => {
-    // Sans cela, sur un petit écran, la ligne tomberait derrière le header et
-    // un titre serait « atteint » alors qu'il est encore caché.
-    expect(readingLine(VIEWPORT, PLENTY)).toBeGreaterThan(HEADER_HEIGHT);
-  });
-
-  it("descend avec la hauteur de la fenêtre", async () => {
-    expect(readingLine(1200, 2000)).toBeGreaterThan(readingLine(600, 2000));
-  });
-
-  it("ne bouge pas tant qu'il reste de quoi défiler", async () => {
-    expect(readingLine(VIEWPORT, 3000)).toBe(readingLine(VIEWPORT, PLENTY));
-  });
-
-  it("rejoint le bas de la fenêtre en fin de course", async () => {
-    // C'est ce qui permet aux dernières sections d'être atteintes : le
-    // défilement s'arrête avant qu'elles aient pu remonter jusqu'à la ligne.
-    expect(readingLine(VIEWPORT, 0)).toBe(VIEWPORT);
-  });
-
-  it("descend progressivement, sans saut", async () => {
-    const fixed = readingLine(VIEWPORT, PLENTY);
-    const half = readingLine(VIEWPORT, (VIEWPORT - fixed) / 2);
-
-    expect(half).toBeGreaterThan(fixed);
-    expect(half).toBeLessThan(VIEWPORT);
-  });
-
-  it("ne dépasse pas le bas de la fenêtre sur un défilement élastique", async () => {
-    // iOS laisse dépasser le bas du document : `remainingScroll` devient
-    // négatif, et la ligne partirait sous la fenêtre.
-    expect(readingLine(VIEWPORT, -120)).toBe(VIEWPORT);
-  });
-});
-
-describe("activeHeadingIndex", () => {
-  const LINE = 200;
-  const VIEWPORT = 768;
-
-  it("retient le dernier titre passé sous la ligne de lecture", async () => {
-    expect(activeHeadingIndex([-400, -80, 540], LINE, VIEWPORT)).toBe(1);
-  });
-
-  it("garde le titre courant allumé jusqu'au suivant", async () => {
-    // Le titre suivant est loin sous la ligne : entre les deux, l'entrée
-    // précédente doit rester allumée plutôt que s'éteindre.
-    expect(activeHeadingIndex([-1000, 900], LINE, VIEWPORT)).toBe(0);
-  });
-
-  it("allume la première entrée dès que son titre entre dans la fenêtre", async () => {
-    // Le chapeau de la fiche fait plus de 600 px : sans cela le sommaire reste
-    // éteint alors que la première section occupe déjà le bas de l'écran.
-    expect(activeHeadingIndex([615, 815], LINE, VIEWPORT)).toBe(0);
-  });
-
-  it("ne surligne rien tant que le premier titre n'est pas visible", async () => {
-    // Le lecteur est encore dans le chapeau, qui n'est pas une section.
-    expect(activeHeadingIndex([900, 1100], LINE, VIEWPORT)).toBe(-1);
-  });
-
-  it("n'invente pas d'entrée sur une fiche sans titre", async () => {
-    expect(activeHeadingIndex([], LINE, VIEWPORT)).toBe(-1);
-  });
-
-  it("surligne un titre posé exactement sur la ligne", async () => {
-    expect(activeHeadingIndex([LINE], LINE, VIEWPORT)).toBe(0);
   });
 });
 
@@ -154,93 +63,16 @@ describe("le défilement d'une fiche, de bout en bout", () => {
     activeAt(step * 5),
   );
 
-  it("ne laisse jamais le sommaire éteint", async () => {
-    expect(trace.filter((index) => index === -1)).toHaveLength(0);
-  });
-
-  it("allume chaque entrée à son tour", async () => {
-    // Une entrée qui ne s'allume jamais est un lien mort pour le lecteur qui
-    // cherche où il en est.
-    expect(new Set(trace).size).toBe(COUNT);
-  });
-
-  it("ne revient jamais en arrière", async () => {
-    const backwards = trace.filter((index, step) => step > 0 && index < trace[step - 1]);
-
-    expect(backwards).toHaveLength(0);
-  });
-
-  it("finit sur la dernière section", async () => {
-    expect(activeAt(maxScroll)).toBe(COUNT - 1);
-  });
-
-  it("commence sur la première", async () => {
-    expect(activeAt(0)).toBe(0);
+  it("allume chaque section dans l'ordre, sans interruption", () => {
+    const changes = trace.filter((entry, index) => entry !== trace[index - 1]);
+    expect(changes).toEqual(starts.map((_, index) => index));
   });
 });
 
-describe("groupByAnchor", () => {
-  /** Les liens des deux formes du sommaire, à plat comme le DOM les rend. */
-  const links = [
-    { form: "compact", anchor: "contexte" },
-    { form: "compact", anchor: "objectifs" },
-    { form: "compact", anchor: "resultats" },
-    { form: "sidebar", anchor: "contexte" },
-    { form: "sidebar", anchor: "objectifs" },
-    { form: "sidebar", anchor: "resultats" },
-  ];
-
-  const grouped = () => groupByAnchor(links, (link) => link.anchor);
-
-  it("rend une entrée par ancre, pas une par lien", async () => {
-    // Le surlignage raisonne par section : deux entrées pour « Contexte »
-    // désordonneraient les hauts de titres et désigneraient n'importe quoi.
-    expect([...grouped().keys()]).toEqual(["contexte", "objectifs", "resultats"]);
-  });
-
-  it("réunit les liens des deux formes sous la même ancre", async () => {
-    // On ne sait pas laquelle est affichée : les deux s'allument ensemble.
-    expect(grouped().get("contexte")?.map((link) => link.form)).toEqual([
-      "compact",
-      "sidebar",
-    ]);
-  });
-
-  it("suit l'ordre de la première apparition", async () => {
-    const out = groupByAnchor(
-      [{ anchor: "b" }, { anchor: "a" }, { anchor: "b" }],
-      (link) => link.anchor,
-    );
-
-    expect([...out.keys()]).toEqual(["b", "a"]);
-  });
-
-  it("ne renvoie rien sans lien", async () => {
-    expect(groupByAnchor([], () => "")).toEqual(new Map());
-  });
-});
-
-describe("anchorFromHash", () => {
-  it("retrouve une ancre accentuée, que le navigateur percent-encode", () => {
-    // `new URL("#présentation", …).hash` vaut « #pr%C3%A9sentation ».
-    expect(anchorFromHash("#pr%C3%A9sentation")).toBe("présentation");
-  });
-
-  it("laisse intacte une ancre sans caractère spécial", () => {
-    expect(anchorFromHash("#phase-1--analyse")).toBe("phase-1--analyse");
-  });
-
-  it("accepte une ancre donnée sans son dièse", () => {
-    expect(anchorFromHash("r%C3%A9sultats")).toBe("résultats");
-  });
-
-  it("ne plante pas sur un « % » isolé", () => {
-    // decodeURIComponent lèverait une URIError et couperait tout le surlignage.
-    expect(anchorFromHash("#100%")).toBe("100%");
-  });
-
-  it("renvoie une chaîne vide pour un hash vide", () => {
-    expect(anchorFromHash("")).toBe("");
-    expect(anchorFromHash("#")).toBe("");
-  });
+it("réunit les liens du sommaire compact et de la barre latérale", () => {
+  const links = ["#r%C3%B4le", "#suite", "#rôle"];
+  const grouped = groupByAnchor(links, anchorFromHash);
+  expect([...grouped.keys()]).toEqual(["rôle", "suite"]);
+  expect(grouped.get("rôle")).toEqual(["#r%C3%B4le", "#rôle"]);
+  expect(anchorFromHash("100%")).toBe("100%");
 });

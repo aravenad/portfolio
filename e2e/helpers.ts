@@ -1,4 +1,4 @@
-import { test as base, expect, type Locator, type Page } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
 
 declare global {
   interface Window {
@@ -71,98 +71,9 @@ export async function scrollToId(page: Page, id: string, offset = 0): Promise<vo
   );
 }
 
-/** Défile jusqu'à une position, sans défilement doux. */
-export async function scrollToY(page: Page, y: number): Promise<void> {
-  await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
-}
-
-export const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
-
-/**
- * Attend la fin d'un défilement doux : deux mesures de suite, à 150 ms
- * d'écart, identiques. Un délai fixe ne suffit pas : sur une machine chargée,
- * le saut d'ancre dure plus longtemps.
- */
-export async function scrollSettled(page: Page): Promise<void> {
-  let last = Number.NaN;
-
-  await expect
-    .poll(
-      async () => {
-        const y = await scrollY(page);
-        const still = y === last;
-        last = y;
-        return still;
-      },
-      { intervals: [150] },
-    )
-    .toBe(true);
-}
-
 /** Position du haut d'un élément dans la fenêtre. */
 export const topOf = (page: Page, id: string) =>
   page.evaluate((target) => document.getElementById(target)!.getBoundingClientRect().top, id);
-
-/**
- * Clique au centre de l'élément comme le ferait un visiteur, sans le faire
- * défiler dans la vue d'abord.
- *
- * `locator.click()` amène toujours sa cible à l'écran avant de cliquer. Sur un
- * élément de la barre collante, ce recadrage lance un défilement doux de
- * quelques pixels, qu'aucun visiteur ne provoque. Il fausse la position de
- * lecture, et, s'il se termine après le changement de page, il annule le
- * défilement vers l'ancre visée. À utiliser pour tout clic dans la barre dont
- * le test observe le défilement.
- *
- * La cible est d'abord attendue immobile, puis à portée : le point visé doit lui
- * appartenir, et non à `<html>` ou à un élément posé dessus.
- *
- * Immobile, c'est sans transition en cours sur elle ni sur ses parents : juste
- * après un défilement ou une navigation, les contrôles de la barre glissent
- * vers leur place (0,8 s). Deux mesures identiques ne suffisent pas : prises
- * avant l'image qui lance le glissement, elles concordent, et si la page est
- * ensuite occupée (trames construites à l'approche de l'écran), le clic
- * n'est traité qu'une fois le lien parti de sous le pointeur. On laisse donc
- * aussi passer une image et un moment de repos avant de regarder.
- */
-export async function clickInPlace(page: Page, locator: Locator): Promise<void> {
-  await page.evaluate(
-    () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestIdleCallback(resolve, { timeout: 2000 })),
-      ),
-  );
-
-  let box = await locator.boundingBox();
-
-  await expect
-    .poll(async () => {
-      const previous = box;
-      box = await locator.boundingBox();
-      if (!box || JSON.stringify(box) !== JSON.stringify(previous)) return false;
-
-      const { x, y, width, height } = box;
-      return locator.evaluate(
-        (element, [px, py]) => {
-          for (let node: Element | null = element; node; node = node.parentElement) {
-            const moving = node
-              .getAnimations()
-              .some(
-                (animation) =>
-                  animation.playState === "running" &&
-                  animation.effect?.getComputedTiming().iterations !== Infinity,
-              );
-            if (moving) return false;
-          }
-          return element.contains(document.elementFromPoint(px, py));
-        },
-        [x + width / 2, y + height / 2],
-      );
-    })
-    .toBe(true);
-
-  await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
-}
 
 /**
  * Le lien de navigation affiché qui porte ce libellé : celui de la barre large
@@ -172,27 +83,6 @@ export async function clickInPlace(page: Page, locator: Locator): Promise<void> 
  */
 export const navLink = (page: Page, name: string) =>
   page.getByRole("link", { name, exact: true }).and(page.locator("[data-nav-link]"));
-
-/**
- * Les `count` éléments atteints à la touche Tab depuis `from`, nommés par leur
- * texte ou, à défaut, leur `aria-label`.
- */
-export async function tabOrder(page: Page, from: Locator, count: number): Promise<string[]> {
-  await from.focus();
-  const names: string[] = [];
-
-  for (let i = 0; i < count; i++) {
-    await page.keyboard.press("Tab");
-    names.push(
-      await page.evaluate(() => {
-        const element = document.activeElement!;
-        return element.textContent?.trim() || element.getAttribute("aria-label") || "";
-      }),
-    );
-  }
-
-  return names;
-}
 
 /**
  * Ouvre le panneau des réglages d'affichage (thème, reflet des titres) et

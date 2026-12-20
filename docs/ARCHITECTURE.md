@@ -32,7 +32,7 @@ justifie : ce document n'en donne que la carte.
 | `src/components/layout/` | Header et footer ; le footer ouvre le plan du site par-dessus la page (`popover`) | Persistés entre les pages (`transition:persist`) |
 | `src/data/` | Contenu éditable en TypeScript ; `ui.ts` : tous les textes de l'interface | Chaque contenu a sa version anglaise à côté (`…En`), vérifiée par `tests/data/` |
 | `src/content/projects/` | Une fiche Markdown par projet ; `en/` : les mêmes en anglais | Schéma dans `src/content.config.ts`, vérifié au build |
-| `src/lib/` | Logique pure : URL, langues, thème, projets, navigation, sommaire, pagination, CV public, données structurées, mesure d'audience | Sans DOM, couverte à 100 % |
+| `src/lib/` | Logique pure : URL, langues, thème, projets, navigation, sommaire, pagination, CV public, données structurées, mesure d'audience | Règles testées avec Vitest |
 | `src/styles/global.css` | Thème Tailwind, calques du fond, utilitaires, rendu Markdown | Seule feuille de style globale |
 | `src/assets/` | Images traitées par Vite (URL empreintée) | Celles que le CSS, le code ou les fiches importent |
 | `public/` | Fichiers servis tels quels (CV, favicon, images d'aperçu) ; `demos/` : les démos jouables, construites dans le dépôt de chaque projet | Nom stable : c'est lui qui fait l'URL. Ne jamais retoucher `demos/` à la main |
@@ -147,7 +147,7 @@ chargement. Tout comportement doit donc passer par `onEachPage()`
 Les liens d'icônes du `<head>` portent `transition:persist` : sans cela, le
 routeur les remplace et le navigateur les retélécharge à chaque page.
 
-Chaque comportement est aussi vérifié de bout en bout, dans `e2e/`.
+Les parcours principaux sont vérifiés dans `e2e/`.
 
 | Comportement | Script | Règle testée |
 | :--- | :--- | :--- |
@@ -160,12 +160,11 @@ Chaque comportement est aussi vérifié de bout en bout, dans `e2e/`.
 | Bouton de thème, front de glyphes qui descend puis remonte | `layout/Header.astro` | `lib/theme.ts`, `lib/theme-front.ts` |
 | Lien de langue recalé après chaque navigation | `layout/Header.astro` | `lib/i18n.ts` |
 | Position de lecture gardée en changeant de langue | `layout/Header.astro` | `lib/lang-switch.ts` |
-| Apparition au défilement, ancres depuis une autre page | `layouts/BaseLayout.astro` | Tests de page |
+| Apparition au défilement, ancres depuis une autre page | `layouts/BaseLayout.astro` | `e2e/header.spec.ts` |
 | Page vue comptée par GoatCounter, sur le vrai domaine seulement | `layouts/BaseLayout.astro` | `lib/analytics.ts`, `e2e/analytics.spec.ts` |
 | Refus d'être compté, depuis les mentions légales | `pages/LegalPage.astro` | `lib/analytics.ts`, `e2e/analytics.spec.ts` |
-| Plan du site (`popover` natif) refermé en suivant un de ses liens | `layout/Footer.astro` | Tests de composant, `e2e/footer.spec.ts` |
-| Texte replié sous lg (« Lire la suite » / « Réduire »), ouverture et fermeture animées | `ui/ReadMore.astro` | `e2e/mobile.spec.ts`, `e2e/pages.spec.ts` |
-| Couleur de marque des pastilles à l'appui (écouteur pour Safari iOS) | `sections/Skills.astro` | `e2e/mobile.spec.ts` |
+| Liens du plan du site | `layout/Footer.astro` | `e2e/build.spec.ts` |
+| Texte replié sous lg (« Lire la suite » / « Réduire »), ouverture et fermeture animées | `ui/ReadMore.astro` | `e2e/mobile.spec.ts` |
 | Démo jouable chargée au clic, arrêtable, hauteur et niveaux réussis suivis par messages | `ProjectDemo.astro` | `lib/demo.ts`, `e2e/demo.spec.ts` |
 | Captures agrandies au clic, zoom (molette, pincement, clic, clavier) et retour animé vers la miniature | `ImageViewer.astro` | `lib/viewer.ts`, `e2e/viewer.spec.ts` |
 | Trame de glyphes du fond, de ses échos, des couvertures, des logos et du survol des boutons | `ui/GlyphField.astro`, `ui/GlyphEchoes.astro`, `ui/GlyphLogo.astro`, `ui/Button.astro` | `lib/glyph.ts` |
@@ -191,8 +190,8 @@ recharger le document, et seule la politique du premier reste appliquée. La CSP
 intégrée d'Astro (`security.csp`) ne gère pas `<ClientRouter />`. Les styles
 gardent `'unsafe-inline'`, que des centaines d'attributs `style` réclament.
 `astro dev` n'a que la base : Vite y injecte ses propres scripts.
-`e2e/csp.spec.ts` parcourt le site sous la politique ; une empreinte manquante
-s'y lit aussi comme une erreur de console, qui fait échouer tout test e2e.
+`e2e/build.spec.ts` contrôle la directive des scripts dans le HTML produit.
+Une empreinte manquante provoque aussi une erreur de console dans Chromium.
 
 **Filtres des projets.** Chaque page de la liste porte toutes les fiches,
 celles des autres pages masquées (`data-off-page`) : sans script, rien ne
@@ -332,43 +331,27 @@ quand ni le thème ni `data-glyph` n'ont changé.
 
 ## 5. Tests
 
-```sh
-npm test          # 892 tests, quelques secondes
-npm run coverage  # idem, avec le seuil de couverture (80 %) exigé par la CI
-npm run test:e2e  # 94 tests de bout en bout, une quarantaine de secondes
-```
+`npm test` lance Vitest. Les tests de données comparent les deux langues,
+les fiches et les cartes d'aperçu. Astro valide le schéma des fiches au build.
+Les tests de pages rendent chaque gabarit avec le conteneur Astro, une collection
+factice et une base `/portfolio/` pour repérer les liens écrits en dur.
+`npm run coverage` impose au moins 80 % pour les instructions, les branches,
+les fonctions et les lignes.
 
-Deux niveaux, qui se complètent :
+Pour le premier lancement de Playwright, installer le navigateur avec
+`npx playwright install --only-shell chromium`. La commande `npm run test:e2e`
+construit et sert le site en local. La CI fournit déjà `dist/` et passe
+`PLAYWRIGHT_PREBUILT=1` pour le réutiliser.
 
-- **Vitest (`tests/`)** vérifie les règles et le HTML produit, couverts à
-  100 %. Il ne voit pas les `<script>` des composants : Vite les compile à part,
-  pour le navigateur.
-- **Playwright (`e2e/`)** vérifie ce câblage sur le site construit, servi à la
-  racine, dans Chromium : barre de navigation, menu mobile, thème,
-  langue et position de lecture, apparition au défilement, sommaire, retour en
-  haut, pagination, plan du site, texte replié. Bureau pour tout, gabarit de
-  téléphone pour `mobile.spec.ts`, dont les contrôles de mise en page tournent
-  à 360 px : le Pixel 7 (412 px) ne voyait pas les défauts des écrans étroits. Chaque test échoue aussi sur une erreur de console, sauf celles qu'un fichier
-  déclare attendues (`test.use({ expectedErrors })`), comme le statut 404 de la
-  page introuvable. Les clics dans la barre passent par `clickInPlace`
-  (`e2e/helpers.ts`), qui attend la cible immobile, ses transitions finies.
-  Après un saut d'ancre, `scrollSettled` attend la page immobile plutôt qu'un
-  délai fixe : un saut doux dure plus longtemps sur une machine chargée.
-  Première fois : `npx playwright install --only-shell chromium`.
-
-Côté Vitest :
-
-- **Composants et pages** sont rendus sans navigateur par l'API Container
-  d'Astro, puis interrogés comme un DOM (`linkedom`). Les aides sont dans
-  `tests/helpers/render.ts`.
-- **`astro:content`** n'existe pas hors d'un build : les tests le remplacent par
-  sept projets factices (`tests/helpers/content.ts`).
-- **Les données** sont vérifiées sur ce qui ne se voit pas à la relecture :
-  format des périodes du parcours, contraste des couleurs de marque et des
-  gris de texte (dans les deux thèmes, `tests/styles/contrast.test.ts`), icônes existantes, schéma et cohérence des fiches.
-- **Les deux langues** sont vérifiées ensemble : dictionnaires de même forme,
-  contenus anglais alignés sur les français, et pages anglaises dont aucun lien
-  ne ramène vers le français.
+- `e2e/build.spec.ts` lit le HTML avec LinkeDOM et vérifie les destinations
+  des liens et des ancres, les traductions, le référencement et la politique
+  des scripts sans ouvrir chaque page dans Chromium.
+- Les parcours interactifs couvrent la navigation, le thème, la langue,
+  les projets, le contact, les CV, le refus de la mesure et la page 404.
+  Le téléphone est testé à 360 px. La plupart des tests demandent des
+  animations réduites. La copie de l'adresse conserve les animations.
+  Les erreurs de console font échouer le test, sauf erreur explicitement
+  attendue comme le statut 404.
 
 ## 6. Faire évoluer
 
@@ -376,7 +359,7 @@ Côté Vitest :
 | :--- | :--- |
 | **Ajouter un projet** | Deux fichiers de même nom : `src/content/projects/mon-projet.md` et sa traduction dans `src/content/projects/en/`, avec l'en-tête décrit dans le README. Le nom devient l'URL. Puis `npm run og` pour sa carte d'aperçu : les tests la réclament. |
 | **Ajouter une compétence** | Une entrée dans `src/data/skills.ts` (technique : une seule liste ; transversale : `softSkills` et `softSkillsEn`, au même rang). Les tuiles techniques vont par quatre, une rangée de la grille : les tests refusent une rangée incomplète. Une couleur de marque trop sombre fait échouer les tests : l'éclaircir, comme indiqué en tête du fichier. Une couleur quasi blanche, ou trop pâle pour la tuile claire comme le jaune de JavaScript, demande en plus `colorLight` pour le thème clair. |
-| **Ajouter une expérience** | Une entrée dans `experiences` (ou `education`) et sa traduction au même rang dans `experiencesEn` (ou `educationEn`), dans `src/data/career.ts`. Les formats de période sont décrits en tête du fichier et vérifiés par les tests. |
+| **Ajouter une expérience** | Une entrée dans `experiences` (ou `education`) et sa traduction au même rang dans `experiencesEn` (ou `educationEn`), dans `src/data/career.ts`. Les formats de période sont décrits en tête du fichier. Les tests comparent les années. |
 | **Modifier un texte de l'interface** | `src/data/ui.ts`, dans les deux langues. |
 | **Ajouter une section à l'accueil** | Un composant dans `sections/` basé sur `ui/Section.astro` avec un `id`, ses textes dans `ui.ts`, placé dans `components/pages/Home.astro`. Pour un lien dans la barre : l'ajouter dans `navLinks` et `navLinksEn` (`src/data/site.ts`), dans l'ordre des sections, avec l'`id` dans `sections`. |
 | **Ajouter une page** | Son contenu dans `components/pages/`, enveloppé dans `BaseLayout`, liens via `localizedUrl()` ; puis un fichier qui le rend dans `src/pages/` et un dans `src/pages/en/`. Ajouter un test dans `tests/pages/`. |
@@ -386,7 +369,7 @@ Côté Vitest :
 | **Refaire l'image d'aperçu** | Modifier `tools/og.html`, la rendre (commande ci-dessous) sous un **nouveau nom** (`og-v7.jpg`), puis pointer `ogImage` dessus dans `BaseLayout`. LinkedIn garde en cache l'ancienne URL ; ne pas supprimer l'ancien fichier, les partages existants y pointent. Les cartes des fiches, elles, se refont par `npm run og` (titre, équipe, année ou couverture changés, ou retouche de `tools/og-projects/Card.astro`). |
 | **Retoucher le fondu du fond** | Modifier `tools/chrome-fade/chrome-fade.svg`, puis `node tools/chrome-fade/render.mjs` (détails dans son README). |
 | **Charger une ressource d'un autre site** | Ajouter son origine à la directive qui la concerne dans `sitePolicy()` (`src/lib/csp.ts`), avec son test. Un script en ligne n'a besoin de rien : le build calcule son empreinte. |
-| **Changer de domaine** | Mettre à jour `site` dans `astro.config.mjs` et `SITE_ORIGIN` dans `tests/helpers/render.ts`, le domaine personnalisé dans les réglages Pages du dépôt, puis les DNS chez le registraire (Infomaniak). Pour revenir sur `aravenad.github.io/portfolio`, remettre aussi `base: '/portfolio'` et le préfixe `/portfolio/` dans `e2e/` et `playwright.config.ts`. |
+| **Changer de domaine** | Mettre à jour `site` dans `astro.config.mjs`, `SITE_ORIGIN` dans `tests/helpers/render.ts` et l’origine de `e2e/build.spec.ts`, le domaine personnalisé dans les réglages Pages du dépôt, puis les DNS chez le registraire (Infomaniak). Pour revenir sur `aravenad.github.io/portfolio`, remettre aussi `base: '/portfolio'` et le préfixe `/portfolio/` dans `e2e/` et `playwright.config.ts`. |
 
 Rendu de l'image d'aperçu, depuis la racine du projet. Sous Windows, remplacer
 `chrome` par le chemin complet de `chrome.exe` et l'URL par
@@ -420,18 +403,14 @@ version à la main comme pour `og-v6.jpg`.
 `.github/workflows/deploy.yml`, déclenché par un push sur `main`, une pull
 request vers `main`, ou à la main (onglet Actions, « Run workflow »).
 
-```text
-        ┌──> build ──┐
-test ───┤            ├──> deploy
-        └──> e2e ────┘
-```
-
-| Job | Fait | Échoue si |
-| :--- | :--- | :--- |
-| `test` | `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm run coverage` | Faille haute ou critique dans une dépendance de production, test rouge, couverture sous 80 % |
-| `build` | `withastro/action` : installe, construit, dépose `dist/` comme artefact Pages ; puis le budget de performance (`tools/budget/`) | Erreur de build, dont une fiche projet invalide ; site construit au-dessus d'un plafond de taille |
-| `e2e` | `npm ci`, installe Chromium, `npm run test:e2e` (construit et sert le site lui-même) | Test de bout en bout rouge ; une relance est tentée avant d'échouer. Les traces des essais ratés, même rattrapés, sont publiées (`playwright-traces`, 7 jours) |
-| `deploy` | `actions/deploy-pages` publie l'artefact de `build`, une fois `e2e` passé | Jamais lancé sur une pull request |
+1. **build** utilise Node 24, exécute `npm ci` une fois et lance
+   `npm audit --omit=dev --audit-level=high`. Pendant l'installation de
+   Chromium, il vérifie la couverture, construit le site et contrôle son
+   budget de performance. Playwright teste ensuite ce même dossier `dist/`.
+   Une relance est autorisée par test en échec. La trace de la relance est
+   conservée sept jours.
+2. **deploy** publie l'artefact Pages de `build`. Sur une pull request,
+   le workflow s'arrête après les vérifications, sans envoyer le site.
 
 - **Un échec n'abîme rien** : tant que `deploy` ne s'est pas exécuté, le site en
   ligne reste la version précédente.
@@ -440,12 +419,10 @@ test ───┤            ├──> deploy
 - **Actions épinglées par empreinte de commit**, pas par tag (un tag peut être
   déplacé). Dependabot (`.github/dependabot.yml`) propose chaque semaine les
   montées de version des actions et des dépendances npm.
-- **Un déploiement à la fois** (`concurrency: pages`), sans annuler celui en
-  cours.
-- **Ubuntu nommé** (`ubuntu-26.04`), pas `ubuntu-latest` : changer de version
-  est un commit, pas une bascule imposée par GitHub. Pour monter, remplacer le
-  label dans les quatre jobs, puis vérifier que le job `e2e` installe toujours
-  Chromium (Playwright doit connaître la version).
+- **Concurrence** — chaque nouvelle révision annule la vérification précédente
+  de la même pull request. Les déploiements se suivent sans s'interrompre.
+- **Ubuntu** — les deux jobs utilisent `ubuntu-26.04`. Vérifier l'installation
+  de Chromium au changement de version.
 - **Côté GitHub** : Pages a pour source « GitHub Actions », et l'environnement
   `github-pages` n'accepte que la branche `main`. Déployer depuis une autre
   branche demande de l'y autoriser (Settings → Environments).
