@@ -33,55 +33,34 @@ export function toggledTheme(theme: Theme): Theme {
   return theme === "light" ? "dark" : "light";
 }
 
-/** Ce que l'animation reçoit de la transition lancée. */
-export interface ThemeTransition {
-  /** Résolue quand les captures sont prêtes et que l'animation commence. */
-  ready: Promise<unknown>;
-  finished: Promise<unknown>;
-}
-
 /** Ce que la transition utilise du document. */
 export interface TransitionDocument {
   documentElement: Pick<HTMLElement, "setAttribute" | "removeAttribute">;
-  startViewTransition?: (update: () => void) => ThemeTransition;
+  startViewTransition?: (update: () => void) => { finished: Promise<unknown> };
 }
 
 /**
- * Applique `update` dans une transition de toute la page (View Transitions),
- * ou directement si le navigateur ne sait pas le faire.
+ * Applique `update` dans un fondu de toute la page (View Transitions), ou
+ * directement si le navigateur ne sait pas le faire.
  *
- * La transition couvre tout d'un coup, y compris ce que les transitions CSS ne
+ * Le fondu couvre tout d'un coup, y compris ce que les transitions CSS ne
  * savent pas animer : la matière du fond qui s'inverse, son mode de fusion.
- * Elle se pose sur `<html data-theme-switching>`, ce qui laisse global.css en
- * régler l'allure sans toucher aux fondus de navigation du routeur :
- *
- * - `glyph` : `animate` reçoit la transition et la mène, image par image. Le
- *   header y fait passer un front de glyphes (src/lib/theme-front.ts).
- * - `fade` : pour qui préfère réduire les animations, un simple fondu, sans
- *   rien qui bouge. Passer du noir au papier sans aucune transition serait le
- *   changement le plus brutal de tous.
+ * Il se pose sur `<html data-theme-switching>`, ce qui laisse global.css en
+ * régler la durée sans toucher aux fondus de navigation du routeur. Passer du
+ * noir au papier sans aucune transition serait trop brutal.
  */
-export function withViewTransition(
-  doc: TransitionDocument,
-  motionOk: boolean,
-  update: () => void,
-  animate?: (transition: ThemeTransition) => void,
-): void {
+export function withViewTransition(doc: TransitionDocument, update: () => void): void {
   if (typeof doc.startViewTransition !== "function") {
     update();
     return;
   }
 
   const root = doc.documentElement;
-  const glyph = motionOk && animate !== undefined;
+  root.setAttribute("data-theme-switching", "");
 
-  root.setAttribute("data-theme-switching", glyph ? "glyph" : "fade");
-
-  const transition = doc.startViewTransition(update);
-  if (glyph) animate(transition);
-
-  transition.finished
-    .finally(() => root.removeAttribute("data-theme-switching"))
+  doc
+    .startViewTransition(update)
+    .finished.finally(() => root.removeAttribute("data-theme-switching"))
     // Une transition interrompue (nouveau clic, navigation) ne doit rien signaler.
     .catch(() => {});
 }

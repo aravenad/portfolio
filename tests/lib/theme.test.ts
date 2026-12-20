@@ -170,10 +170,7 @@ describe("withViewTransition", () => {
         ? (update: () => void) => {
             calls.push("start");
             update();
-            return {
-              ready: Promise.resolve(),
-              finished: new Promise<void>((resolve) => (finish = resolve)),
-            };
+            return { finished: new Promise<void>((resolve) => (finish = resolve)) };
           }
         : undefined,
     };
@@ -181,18 +178,16 @@ describe("withViewTransition", () => {
     return { doc, attributes, calls, finish: () => finish() };
   }
 
-  it("confie la transition à l'animation et marque <html> le temps qu'elle dure", async () => {
+  it("fond le changement et marque <html> le temps qu'il dure", async () => {
+    // Un passage instantané du noir au papier serait le plus brutal de tous.
     const { doc, attributes, calls, finish } = fakeDocument();
     const update = vi.fn();
-    const animate = vi.fn();
 
-    withViewTransition(doc, true, update, animate);
+    withViewTransition(doc, update);
 
     expect(calls).toEqual(["start"]);
     expect(update).toHaveBeenCalledOnce();
-    expect(animate).toHaveBeenCalledOnce();
-    expect(animate.mock.calls[0][0]).toHaveProperty("ready");
-    expect(attributes.get("data-theme-switching")).toBe("glyph");
+    expect(attributes.has("data-theme-switching")).toBe(true);
 
     finish();
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -209,47 +204,23 @@ describe("withViewTransition", () => {
       },
       startViewTransition: (update: () => void) => {
         update();
-        return { ready: Promise.resolve(), finished: Promise.reject(new Error("AbortError")) };
+        return { finished: Promise.reject(new Error("AbortError")) };
       },
     };
 
-    expect(() => withViewTransition(doc, true, () => {}, () => {})).not.toThrow();
+    expect(() => withViewTransition(doc, () => {})).not.toThrow();
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(attributes.has("data-theme-switching")).toBe(false);
-  });
-
-  it("se contente d'un fondu, sans animation, quand le visiteur réduit les animations", () => {
-    // Un passage instantané du noir au papier serait le plus brutal de tous.
-    const { doc, attributes, calls } = fakeDocument();
-    const update = vi.fn();
-    const animate = vi.fn();
-
-    withViewTransition(doc, false, update, animate);
-
-    expect(calls).toEqual(["start"]);
-    expect(update).toHaveBeenCalledOnce();
-    expect(animate).not.toHaveBeenCalled();
-    expect(attributes.get("data-theme-switching")).toBe("fade");
-  });
-
-  it("se contente aussi d'un fondu sans animation fournie", () => {
-    const { doc, attributes } = fakeDocument();
-
-    withViewTransition(doc, true, () => {});
-
-    expect(attributes.get("data-theme-switching")).toBe("fade");
   });
 
   it("applique directement sur un navigateur sans View Transitions", () => {
     const { doc, attributes, calls } = fakeDocument(false);
     const update = vi.fn();
-    const animate = vi.fn();
 
-    withViewTransition(doc, true, update, animate);
+    withViewTransition(doc, update);
 
     expect(calls).toEqual([]);
     expect(update).toHaveBeenCalledOnce();
-    expect(animate).not.toHaveBeenCalled();
     expect(attributes.size).toBe(0);
   });
 });
