@@ -453,7 +453,7 @@ total (brut et gzip), CSS gzip, page HTML la plus lourde, plus grosse image
 servie aux pages, plus lourde carte d'aperçu (les JPEG : celle du site et
 celles des fiches), poids total des démos (`demos/`) et plus lourd des CV
 en PDF. Chaque poste a un plafond,
-15 à 20 % au-dessus de sa taille de novembre 2026 ; un dépassement fait
+15 à 20 % au-dessus de sa taille au moment où il est fixé ; un dépassement fait
 échouer le job `build`, donc le déploiement. Relever un plafond se fait dans
 un commit qui dit pourquoi.
 

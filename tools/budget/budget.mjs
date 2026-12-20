@@ -13,17 +13,17 @@ import { join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
 /**
- * Les plafonds, en octets, avec une marge de 15 à 20 % sur les tailles du
- * jour (novembre 2026, entre parenthèses). Les relever est permis, mais dans
- * un commit qui dit pourquoi.
+ * Les plafonds, en octets, fixés avec une marge de 15 à 20 % sur la taille du
+ * poste à ce moment-là ; entre parenthèses, les tailles de décembre 2026. Les
+ * relever est permis, mais dans un commit qui dit pourquoi.
  */
 export const LIMITS = {
-  // Tout le JavaScript du site, toutes pages confondues (59 Ko, 26,2 Ko gzip).
+  // Tout le JavaScript du site, toutes pages confondues (61,5 Ko, 26,9 Ko gzip).
   js: 70 * 1024,
   jsGzip: 30 * 1024,
-  // La feuille de style, la même pour toutes les pages (13,9 Ko gzip).
+  // La feuille de style, la même pour toutes les pages (14,1 Ko gzip).
   cssGzip: 17 * 1024,
-  // La page HTML la plus lourde, l'accueil (27,8 Ko gzip).
+  // La page HTML la plus lourde, l'accueil (28,1 Ko gzip).
   htmlGzip: 34 * 1024,
   // La plus grosse image servie aux visiteurs : la matière du fond (417 Ko,
   // 5,2 Mo avant son passage en WebP q80).
@@ -36,10 +36,10 @@ export const LIMITS = {
   // Les démos jouables, tous fichiers confondus (1061 Ko). Chargées à la
   // demande, mais d'un seul bloc : le moteur de la démo pèse 824 Ko à lui seul.
   demos: 1250 * 1024,
-  // Le plus lourd des CV publics, l'anglais (261 Ko, 914 Ko avant que
-  // tools/cv-pdf/compress.mjs passe son bandeau en JPEG). Ses polices, que
-  // Chrome a écrites en Type 3, en font l'essentiel ; le français pèse 137 Ko.
-  pdf: 300 * 1024,
+  // Le plus lourd des CV publics, le français (59 Ko ; l'anglais, 58 Ko), une
+  // fois son bandeau passé en JPEG par tools/cv-pdf/compress.mjs. Un export
+  // oublié, au bandeau resté en PNG (720 Ko à lui seul), dépasse le plafond.
+  pdf: 70 * 1024,
 };
 
 /** Les images que les pages affichent ; les JPEG sont les cartes d'aperçu, lues par LinkedIn. */
