@@ -1,7 +1,7 @@
 ---
+import ReadMore from "../ui/ReadMore.astro";
 import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SkillChip from "../ui/SkillChip.astro";
 import SkillList from "../ui/SkillList.astro";
 import SkillTile from "../ui/SkillTile.astro";
 import type { Skill } from "../../types";
@@ -9,14 +9,17 @@ import type { Skill } from "../../types";
 interface Props {
   id: string;
   title: string;
-  skills: Skill[];
-  /** Grille d'icônes (langages, outils) ou liste détaillée. */
-  variant?: "grid" | "list";
+  /** Le chapeau, toujours visible ; `paragraphs` se replient dessous. */
+  lead: string;
+  paragraphs: readonly string[];
+  /** Tuiles par rangées de quatre, chacune sous son intitulé, ou liste détaillée. */
+  groups?: { title: string; skills: Skill[] }[];
+  skills?: Skill[];
   /** Place les compétences à gauche et le texte à droite. */
   reverse?: boolean;
 }
 
-const { id, title, skills, variant = "grid", reverse = false } = Astro.props;
+const { id, title, lead, paragraphs, groups, skills = [], reverse = false } = Astro.props;
 
 /*
  * Sur grand écran, deux rangées : le titre seul, puis le texte et les
@@ -35,39 +38,41 @@ const skillsColumn = reverse ? "lg:col-start-1" : "lg:col-start-2";
     </div>
 
     <div class:list={["lg:row-start-2", textColumn]}>
-      <div class="mt-6 flex flex-col gap-4 text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
-        <slot />
+      <div class="mt-6 text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
+        <p>{lead}</p>
+        <ReadMore class="mt-3">
+          <div class="flex flex-col gap-4">
+            {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </ReadMore>
       </div>
     </div>
 
     {/* `lg:mt-6` : la même marge que le texte. */}
-    <div class:list={["mt-12 lg:row-start-2 lg:mt-6", skillsColumn]}>
+    <div class:list={["mt-10 lg:row-start-2 lg:mt-6", skillsColumn]}>
       {
-        variant === "grid" ? (
-          <Fragment>
+        groups ? (
+          <div class="mx-auto flex max-w-lg flex-col gap-6 sm:gap-3">
             {/*
-              Sur téléphone, vingt tuiles carrées feraient sept rangées (plus
-              d'un écran) pour des noms déjà cités dans le texte. Des pastilles
-              logo + nom disent la même chose en trois fois moins de hauteur.
+              Une rangée de quatre par groupe. Sur téléphone, l'intitulé dit ce
+              qui les réunit ; plus large, les rangées se suivent en une seule
+              grille, et l'intitulé ne reste que pour les lecteurs d'écran.
+              Entre 640 et 1023 px, la grille passe sous le texte : `max-w-lg`
+              garde aux tuiles leur taille de grand écran.
             */}
-            <ul data-skill-chips class="flex flex-wrap gap-2 sm:hidden">
-              {skills.map((skill) => (
-                <SkillChip skill={skill} />
-              ))}
-            </ul>
-            {/*
-              À côté du texte, la colonne plafonne la grille à 512 px. Entre
-              640 et 1023 px, la grille passe sous le texte et prenait toute la
-              largeur : des tuiles de 230 px. `max-w-lg` leur garde la taille
-              qu'elles ont sur grand écran, et la grille se centre sous le
-              texte, qui lui court sur toute la largeur.
-            */}
-            <ul class="mx-auto hidden max-w-lg grid-cols-4 gap-3 sm:grid">
-              {skills.map((skill) => (
-                <SkillTile skill={skill} />
-              ))}
-            </ul>
-          </Fragment>
+            {groups.map((group) => (
+              <div>
+                <h3 class="mb-2 text-xs uppercase tracking-wide text-zinc-500 sm:sr-only">
+                  {group.title}
+                </h3>
+                <ul class="grid grid-cols-4 gap-2 sm:gap-3">
+                  {group.skills.map((skill) => (
+                    <SkillTile skill={skill} />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         ) : (
           <SkillList skills={skills} />
         )
@@ -75,14 +80,3 @@ const skillsColumn = reverse ? "lg:col-start-1" : "lg:col-start-2";
     </div>
   </div>
 </Section>
-
-<script>
-
-  /*
-   * Safari iOS n'applique `:active` qu'aux éléments qui écoutent le toucher :
-   * sans cet écouteur vide, appuyer sur une pastille n'allumerait pas son logo.
-   */
-  (() => {
-    document.querySelector("[data-skill-chips]")?.addEventListener("touchstart", () => {}, { passive: true });
-  })();
-</script>

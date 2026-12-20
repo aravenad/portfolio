@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import Arrow from "./Arrow.astro";
+import ReadMore from "./ReadMore.astro";
 import { useTranslations } from "../../data/ui";
 import { getLang, localizedUrl } from "../../lib/i18n";
 import type { CareerEntry } from "../../types";
@@ -104,7 +105,8 @@ const subtitle = title ? organization : undefined;
 
     {
       roles && roles.length > 0 && (
-        <ol class="mt-5 max-w-2xl space-y-5 border-l border-zinc-800 pl-5">
+        <ReadMore label={t.career.roles} class="mt-2">
+        <ol class="mt-2 max-w-2xl space-y-5 border-l border-zinc-800 pl-5">
           {roles.map((role) => (
             <li>
               <p class="text-sm font-medium text-zinc-200">
@@ -128,6 +130,7 @@ const subtitle = title ? organization : undefined;
             </li>
           ))}
         </ol>
+        </ReadMore>
       )
     }
   </div>

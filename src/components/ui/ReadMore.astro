@@ -1,0 +1,45 @@
+---
+import { useTranslations } from "../../data/ui";
+import { getLang } from "../../lib/i18n";
+
+interface Props {
+  /** Le libellé du repli, « En savoir plus » par défaut. */
+  label?: string;
+  class?: string;
+}
+
+const t = useTranslations(getLang(Astro.url.pathname));
+const { label = t.readMore, class: className } = Astro.props;
+---
+
+{/*
+  La suite d'un texte, repliée : un `<details>` natif, qui s'ouvre sans script
+  et que la recherche du navigateur déplie d'elle-même. Rien n'est retiré de la
+  page, seulement mis de côté pour qui veut lire en diagonale.
+*/}
+<details class:list={["read-more group", className]}>
+  <summary
+    class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium text-zinc-300 transition hover:text-accent"
+  >
+    {label}
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      class="size-4 transition-transform group-open:rotate-180"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </summary>
+  <div class="mt-2">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .read-more > summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

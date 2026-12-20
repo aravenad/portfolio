@@ -6,7 +6,7 @@ import type { Skill } from "../types";
  * `--skill-color-light` (thème clair).
  *
  * Elles ne sont que transportées : ce sont les règles de survol de SkillTile
- * et de SkillChip qui les allument. Sans aucune couleur, rien n'est posé, et
+ * qui les allument. Sans aucune couleur, rien n'est posé, et
  * le logo garde `currentColor`.
  */
 export function brandStyle(skill: Skill): string | undefined {

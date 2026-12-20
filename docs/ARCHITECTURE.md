@@ -227,6 +227,13 @@ et effacée sous les liens de la barre de navigation) et un grain fin (`::after`
 titre de l'accueil entre mot par mot, du flou au net (`.blur-word`), en CSS
 seul ; le reste du gabarit monte en fondu (`.page-enter`).
 
+**Textes longs repliés.** Sur l'accueil, À propos et les deux sections de
+compétences n'ouvrent qu'un chapeau (`lead` dans `ui.ts`) ; leurs paragraphes
+passent dans un repli « En savoir plus »
+(`ui/ReadMore.astro`, un `<details>` natif : sans script, et la recherche du
+navigateur le déplie). De même pour le détail des postes d'une entrée du
+parcours.
+
 **Trame de glyphes.** `ui/GlyphField.astro` recompose la matière en glyphes
 ASCII (rampe ` ·:+×xX#`, tramage de Bayer 4×4, IBM Plex Mono) sur un canvas.
 Elle lit une copie réduite de la matière
@@ -235,11 +242,10 @@ Elle lit une copie réduite de la matière
 `data-glyph`).
 Le même moteur trame, figées, les couvertures de projet. Il trame aussi des logos (`ui/GlyphLogo.astro`) : ceux des tuiles de
 compétences et les profils LinkedIn et GitHub du contact. La source est leur
-propre SVG, rendu à un pixel par cellule de 4 px (16 × 16 en tuile, 10 × 10 au
-contact). Ils sont dans la palette au repos, et au survol de leur hôte
+propre SVG, rendu à un pixel par cellule de 4 px (16 × 16 en tuile, 12 × 12 sur
+téléphone, 10 × 10 au contact, où le téléphone prend le logo vectoriel à côté du nom). Ils sont dans la palette au repos, et au survol de leur hôte
 (`[data-glyph-hote]`) ils prennent les couleurs de marque `--skill-color*`
-(`lib/skills.ts`). Le SVG reste dans la page, effacé ; les puces mobiles
-gardent leurs icônes vectorielles.
+(`lib/skills.ts`). Le SVG reste dans la page, effacé.
 Enfin, chaque `ui/Button.astro` cache un fragment de la matière (cellules de
 5 px, niveaux `NIVEAUX_BOUTON` plus clairs, cadrage différent d'un bouton à
 l'autre) qui apparaît au survol ou au focus et s'éclaircit sous le libellé.
@@ -310,7 +316,7 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 | Je veux… | Je fais… |
 | :--- | :--- |
 | **Ajouter un projet** | Prendre modèle sur les fiches de Musigma en [français](../src/content/projects/musigma.md) et en [anglais](../src/content/projects/en/musigma.md). Garder le même nom de fichier dans les deux langues, car il détermine l'URL. Choisir un `order` libre et un `teaser` de 70 caractères maximum pour chaque langue. |
-| **Ajouter une compétence** | Une entrée dans `src/data/skills.ts` (technique : une seule liste ; transversale : `softSkills` et `softSkillsEn`, au même rang). Les tuiles techniques vont par quatre, une rangée de la grille : les tests refusent une rangée incomplète. Une couleur de marque trop sombre fait échouer les tests : l'éclaircir, comme indiqué en tête du fichier. Une couleur quasi blanche, ou trop pâle pour la tuile claire comme le jaune de JavaScript, demande en plus `colorLight` pour le thème clair. |
+| **Ajouter une compétence** | Une entrée dans `src/data/skills.ts` (technique : une seule liste ; transversale : `softSkills` et `softSkillsEn`, au même rang). Les tuiles techniques vont par rangées de quatre, chacune sous un intitulé (`GROUPS` dans `skills.ts`, `skills.technical.groups` dans `ui.ts`) : les tests refusent une rangée incomplète. Une couleur de marque trop sombre fait échouer les tests : l'éclaircir, comme indiqué en tête du fichier. Une couleur quasi blanche, ou trop pâle pour la tuile claire comme le jaune de JavaScript, demande en plus `colorLight` pour le thème clair. |
 | **Ajouter une expérience** | Une entrée dans `experiences` (ou `education`) et sa traduction au même rang dans `experiencesEn` (ou `educationEn`), dans `src/data/career.ts`. Les formats de période sont décrits en tête du fichier. Les tests comparent les années. |
 | **Modifier un texte de l'interface** | `src/data/ui.ts`, dans les deux langues. |
 | **Ajouter une section à l'accueil** | Un composant dans `sections/` basé sur `ui/Section.astro` avec un `id`, ses textes dans `ui.ts`, placé dans `components/pages/Home.astro`. Pour un lien dans la barre : l'ajouter dans `navLinks` et `navLinksEn` (`src/data/site.ts`), dans l'ordre des sections. |

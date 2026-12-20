@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { technicalSkills } from "../../src/data/skills";
+import { technicalGroups, technicalSkills } from "../../src/data/skills";
+import { useTranslations } from "../../src/data/ui";
 
 /** Luminance relative sRGB, définition WCAG. */
 function luminance(hex: string) {
@@ -48,9 +49,14 @@ describe("compétences techniques", () => {
     expect(new Set(labels).size).toBe(labels.length);
   });
 
-  it("remplit toutes les rangées de la grille de quatre colonnes", () => {
-    // Une tuile de plus ou de moins laisse la dernière rangée à trous.
-    expect(technicalSkills.length % 4).toBe(0);
+  it("range chaque tuile une fois, par rangées pleines de quatre", () => {
+    // Une tuile de plus ou de moins laisse une rangée à trous.
+    for (const group of technicalGroups) expect(group).toHaveLength(4);
+    const grouped = technicalGroups.flat().map((skill) => skill.label);
+    expect(grouped.toSorted()).toEqual(technicalSkills.map((skill) => skill.label).toSorted());
+    for (const lang of ["fr", "en"] as const) {
+      expect(useTranslations(lang).skills.technical.groups).toHaveLength(technicalGroups.length);
+    }
   });
 
   it("garde le logo lisible sur la tuile une fois teinté", () => {
