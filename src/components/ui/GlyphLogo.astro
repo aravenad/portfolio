@@ -21,7 +21,8 @@ const { name, class: iconClass, box } = Astro.props;
 */}
 <span class:list={["glyph-logo relative flex shrink-0 items-center justify-center", box]}>
   <Icon name={name} aria-hidden="true" class={iconClass} />
-  <canvas data-glyph-logo aria-hidden="true" class="absolute inset-0"></canvas>
+  {/* `size-full` : sans taille posée, un canvas mesure 300 px tant que la trame ne l'a pas dimensionné. */}
+  <canvas data-glyph-logo aria-hidden="true" class="absolute inset-0 size-full"></canvas>
 </span>
 
 <style>
