@@ -105,10 +105,10 @@ const t = useTranslations(getLang(Astro.url.pathname));
 </style>
 
 <script>
-  import { onEachPage } from "../lib/enhance";
+  import { enhance } from "../lib/enhance";
   import { enhanceFigures, wireViewer } from "../lib/viewer";
 
-  onEachPage((signal) => {
+  enhance((signal) => {
     const dialog = document.querySelector<HTMLDialogElement>("[data-viewer]");
     const images = document.querySelectorAll<HTMLImageElement>(".prose figure > img");
     if (!dialog || images.length === 0) return;

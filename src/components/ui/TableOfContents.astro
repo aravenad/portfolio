@@ -126,7 +126,7 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
 </style>
 
 <script>
-  import { onEachPage } from "../../lib/enhance";
+  import { enhance } from "../../lib/enhance";
   import {
     activeHeadingIndex,
     anchorFromHash,
@@ -155,7 +155,7 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
    * Sans JavaScript, seul le surlignage manque : les entrées du sommaire sont
    * de simples ancres et continuent de mener où il faut.
    */
-  onEachPage((signal) => {
+  enhance((signal) => {
     const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
 
     const sections = [
@@ -332,7 +332,7 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
    * Le repli a lieu avant que le navigateur ne calcule le saut d'ancre : la
    * page raccourcit d'abord, la position visée est mesurée ensuite.
    */
-  onEachPage((signal) => {
+  enhance((signal) => {
     const details = document.querySelector<HTMLDetailsElement>("[data-toc-details]");
 
     if (!details) return;

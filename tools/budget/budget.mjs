@@ -18,11 +18,11 @@ import { gzipSync } from "node:zlib";
  * relever est permis, mais dans un commit qui dit pourquoi.
  */
 export const LIMITS = {
-  // Tout le JavaScript du site, toutes pages confondues (45,1 Ko, 19,3 Ko gzip).
-  js: 53 * 1024,
-  jsGzip: 23 * 1024,
-  // La feuille de style, la même pour toutes les pages (13,3 Ko gzip).
-  cssGzip: 16 * 1024,
+  // Tout le JavaScript du site, toutes pages confondues (25,9 Ko, 12,6 Ko gzip).
+  js: 30 * 1024,
+  jsGzip: 15 * 1024,
+  // La feuille de style, la même pour toutes les pages (13,0 Ko gzip).
+  cssGzip: 15 * 1024,
   // La page HTML la plus lourde, l'accueil (27,2 Ko gzip).
   htmlGzip: 32 * 1024,
   // La plus grosse image servie aux visiteurs : la matière du fond (417 Ko,

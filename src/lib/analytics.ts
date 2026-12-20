@@ -66,8 +66,8 @@ export interface PageView {
 
 /**
  * La page d'où vient le visiteur, seulement si elle est hors du site : un lien
- * interne n'est pas une provenance. Seule la première page vue d'une visite en
- * a une ; les suivantes, servies par le routeur, n'en ont pas.
+ * interne n'est pas une provenance : seule la première page vue d'une visite
+ * en a une.
  *
  * Minimisation (RGPD, art. 5.1.c) : seuls le site et le chemin partent. Les
  * paramètres et l'ancre, qui peuvent porter un identifiant ou une recherche,

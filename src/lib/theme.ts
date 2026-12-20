@@ -46,7 +46,7 @@ export interface TransitionDocument {
  * Le fondu couvre tout d'un coup, y compris ce que les transitions CSS ne
  * savent pas animer : la matière du fond qui s'inverse, son mode de fusion.
  * Il se pose sur `<html data-theme-switching>`, ce qui laisse global.css en
- * régler la durée sans toucher aux fondus de navigation du routeur. Passer du
+ * régler la durée sans toucher au fondu entre les pages. Passer du
  * noir au papier sans aucune transition serait trop brutal.
  */
 export function withViewTransition(doc: TransitionDocument, update: () => void): void {

@@ -13,9 +13,9 @@ justifie : ce document n'en donne que la carte.
 - **Le contenu est séparé du code.** Textes, compétences, parcours et projets
   vivent dans `src/data/` et `src/content/`. Les modifier ne demande pas de
   toucher aux composants.
-- **Le moins de JavaScript possible.** Un routeur de transitions, la trame de
-  glyphes du fond et quelques comportements : environ 45 Ko pour tout le site,
-  19 Ko compressé (`npm run budget` donne le chiffre à jour). Sans JavaScript,
+- **Le moins de JavaScript possible.** La trame de glyphes du fond et
+  quelques comportements : environ 26 Ko pour tout le site,
+  13 Ko compressé (`npm run budget` donne le chiffre à jour). Sans JavaScript,
   tout le contenu reste lisible et tous les liens fonctionnent.
 - **Toute décision est testable hors navigateur.** Les scripts des composants
   mesurent le DOM et appliquent un résultat ; la règle qui décide est dans
@@ -30,7 +30,7 @@ justifie : ce document n'en donne que la carte.
 | `src/layouts/BaseLayout.astro` | Le document HTML commun : `<head>`, header, footer, scripts globaux | Toute page passe par lui |
 | `src/components/sections/` | Blocs de page (hero, compétences, parcours…) | Lisent les données, composent des `ui/` |
 | `src/components/ui/` | Primitives réutilisables ; `button-styles.ts` : les surfaces cliquables partagées par les boutons | Ne lisent aucune donnée : tout arrive par les props |
-| `src/components/layout/` | Header et footer ; le footer ouvre le plan du site par-dessus la page (`popover`) | Persistés entre les pages (`transition:persist`) |
+| `src/components/layout/` | Header et footer ; le footer ouvre le plan du site par-dessus la page (`popover`) | Animation d'entrée à l'arrivée sur le site seulement |
 | `src/data/` | Contenu éditable en TypeScript ; `ui.ts` : tous les textes de l'interface | Chaque contenu a sa version anglaise à côté (`…En`), vérifiée par `tests/data/` |
 | `src/content/projects/` | Une fiche Markdown par projet ; `en/` : les mêmes en anglais | Schéma dans `src/content.config.ts`, vérifié au build |
 | `src/lib/` | Logique pure : URL, langues, thème, projets, navigation, sommaire, CV public, données structurées, mesure d'audience | Règles testées avec Vitest |
@@ -97,11 +97,9 @@ La version anglaise a les mêmes routes, préfixées par `/en` :
 - **Le sélecteur de langue** (header) mène à la même page dans l'autre langue
   (`switchLangPath`), **au même endroit** : la section en cours est replacée au
   même pixel, ou, sur une fiche projet dont les ancres sont traduites, la même
-  proportion de la page (`lib/lang-switch.ts`). La position est rétablie avant
-  l'affichage, pendant le fondu du routeur, et le gabarit ne rejoue ni son
-  entrée ni l'apparition des blocs déjà visibles. Le header et le footer sont
-  persistés par langue (`transition:persist="header-fr"`…) : changer de langue
-  les remplace.
+  proportion de la page (`lib/lang-switch.ts`). Notée au clic dans
+  `sessionStorage`, la position est rétablie par un script en ligne de fin de
+  page, avant le premier rendu, et la page arrive sans animation d'entrée.
 - **Pour les moteurs de recherche**, chaque page déclare ses deux versions
   (`<link rel="alternate" hreflang>`), le français servant de défaut. Le plan
   du site (`@astrojs/sitemap`, `/sitemap-index.xml`) fait de même pour chaque
@@ -134,13 +132,14 @@ La version anglaise a les mêmes routes, préfixées par `/en` :
 
 ## 4. Dans le navigateur
 
-**Navigation.** `<ClientRouter />` remplace le DOM au lieu de recharger la page.
-Conséquence : le `<script>` d'un composant ne s'exécute qu'une fois, au premier
-chargement. Tout comportement doit donc passer par `onEachPage()`
-(`src/lib/enhance.ts`), qui le rejoue à chaque page et fournit un `AbortSignal`
-à poser sur chaque écouteur, pour qu'aucun ne survive à la page suivante.
-Les liens d'icônes du `<head>` portent `transition:persist` : sans cela, le
-routeur les remplace et le navigateur les retélécharge à chaque page.
+**Navigation.** Chaque page est un vrai document, sans routeur : le
+navigateur enchaîne les pages dans un fondu natif (`@view-transition`, déclaré
+en ligne dans `BaseLayout.astro` ; sans ce support, comme dans Firefox, la
+page change simplement). Le `<script>` d'un composant s'exécute donc une fois par page ;
+il passe par `enhance()` (`src/lib/enhance.ts`), qui fournit l'`AbortSignal`
+qu'attendent les fonctions de câblage de `src/lib/`. Un script en ligne du
+`<head>` note si l'on vient d'une autre page du site (`data-from-site`) : le
+header et le footer ne rejouent alors pas leur entrée.
 
 Les parcours principaux sont vérifiés dans `e2e/`.
 
@@ -149,9 +148,8 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 | Menu mobile, barre qui se détend, lien actif au défilement | `layout/Header.astro` | `lib/nav.ts` |
 | Sommaire des fiches et curseur de lecture | `ui/TableOfContents.astro` | `lib/toc.ts` |
 | Bouton de thème, changement en fondu | `layout/Header.astro` | `lib/theme.ts` |
-| Lien de langue recalé après chaque navigation | `layout/Header.astro` | `lib/i18n.ts` |
-| Position de lecture gardée en changeant de langue | `layout/Header.astro` | `lib/lang-switch.ts` |
-| Apparition au défilement, ancres depuis une autre page | `layouts/BaseLayout.astro` | `e2e/header.spec.ts` |
+| Position de lecture gardée en changeant de langue | `layout/Header.astro`, `layouts/BaseLayout.astro` | `lib/lang-switch.ts`, `e2e/language.spec.ts` |
+| Apparition au défilement | `layouts/BaseLayout.astro` | `e2e/header.spec.ts` |
 | Page vue comptée par GoatCounter, sur le vrai domaine seulement | `layouts/BaseLayout.astro` | `lib/analytics.ts`, `e2e/analytics.spec.ts` |
 | Refus d'être compté, depuis les mentions légales | `pages/LegalPage.astro` | `lib/analytics.ts`, `e2e/analytics.spec.ts` |
 | Liens du plan du site | `layout/Footer.astro` | `e2e/build.spec.ts` |
@@ -175,9 +173,7 @@ pose que la base ; une fois le site construit, l'intégration
 la politique complète (`src/lib/csp.ts`) : tout vient du site, les scripts en
 ligne sont autorisés un par un par leur empreinte SHA-256, et les images
 acceptent en plus le pixel de GoatCounter. La même politique pour tout le site,
-qui réunit les empreintes de toutes les pages : le routeur change de page sans
-recharger le document, et seule la politique du premier reste appliquée. La CSP
-intégrée d'Astro (`security.csp`) ne gère pas `<ClientRouter />`. Les styles
+qui réunit les empreintes de toutes les pages. Les styles
 gardent `'unsafe-inline'`, que des centaines d'attributs `style` réclament.
 `astro dev` n'a que la base : Vite y injecte ses propres scripts.
 `e2e/build.spec.ts` contrôle la directive des scripts dans le HTML produit.
@@ -267,8 +263,9 @@ première peinture passe par tranches de 25 ms au plus, la partie à l'écran
 d'abord, canvas masqué jusqu'à ce qu'elle soit finie, pour ne pas bloquer la
 page à son ouverture ; les effacements d'une ligne sont fusionnés en
 un seul `clearRect` ;
-et l'observateur de `<html>` ignore la réécriture des attributs par le routeur
-quand ni le thème ni `data-glyph` n'ont changé.
+et l'observateur de `<html>` ignore un attribut réécrit à la même valeur.
+Pendant le fondu entre deux pages, la nouvelle n'apparaît qu'après un court
+délai : le temps que sa trame se peigne, sans que le fond s'éteigne.
 
 ### Thèmes
 
@@ -278,8 +275,7 @@ quand ni le thème ni `data-glyph` n'ont changé.
   plus sombre, nuances réservées aux puces, filets et bordures. Le clair s'active par le bouton du header, qui pose
   `<html data-theme="light">` et mémorise le choix (`localStorage`, clé `theme`).
 - **Aucun flash** : un script en ligne du `<head>` applique le thème mémorisé
-  avant le premier rendu, et le reporte sur la page suivante à chaque
-  navigation.
+  avant le premier rendu, sur chaque page.
 - **Un fondu au changement** : le bouton bascule le thème dans une View
   Transition de 0,6 s, qui couvre aussi ce que CSS ne sait pas animer, comme
   la matière qui s'inverse. La trame du fond se fige pendant le fondu. Sans
@@ -324,7 +320,7 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 | **Ajouter une section à l'accueil** | Un composant dans `sections/` basé sur `ui/Section.astro` avec un `id`, ses textes dans `ui.ts`, placé dans `components/pages/Home.astro`. Pour un lien dans la barre : l'ajouter dans `navLinks` et `navLinksEn` (`src/data/site.ts`), dans l'ordre des sections, avec l'`id` dans `sections`. |
 | **Ajouter une page** | Son contenu dans `components/pages/`, enveloppé dans `BaseLayout`, liens via `localizedUrl()` ; puis un fichier qui le rend dans `src/pages/` et un dans `src/pages/en/`. Ajouter un test dans `tests/pages/`. |
 | **Ajouter une langue** | L'ajouter à `languages` (`src/lib/i18n.ts`), lui donner un dictionnaire dans `ui.ts`, ses contenus (`…De`…), une collection dans `content.config.ts`, et ses fichiers dans `src/pages/<code>/`. Le sélecteur du header, prévu pour deux langues, devient alors une liste. |
-| **Ajouter un comportement JS** | Placer la règle dans `src/lib/` et la tester avec Vitest. La relier au composant via `onEachPage((signal) => …)`. Pour une interaction critique, compléter le parcours correspondant dans `e2e/`. |
+| **Ajouter un comportement JS** | Placer la règle dans `src/lib/` et la tester avec Vitest. La relier au composant via `enhance((signal) => …)`. Pour une interaction critique, compléter le parcours correspondant dans `e2e/`. |
 | **Changer une couleur** | `--color-accent` dans `@theme` (`global.css`) pour le sombre, et dans le bloc `:root[data-theme="light"]` pour le clair, qui redéfinit aussi l'échelle `zinc`. Les autres teintes du sombre sont les gris `zinc` de Tailwind, sauf `zinc-500`, redéfini dans `@theme` ; un gris de texte sous 4,5:1 fait échouer les tests. |
 | **Refaire l'image d'aperçu** | Modifier `tools/og.html`, la rendre (commande ci-dessous) sous un **nouveau nom** (`og-v7.jpg`), puis pointer `ogImage` dessus dans `BaseLayout` et supprimer l'ancien fichier. LinkedIn garde en cache l'aperçu d'une URL : seul un nouveau nom le fait changer. |
 | **Retoucher le fondu du fond** | Modifier `tools/chrome-fade/chrome-fade.svg`, puis `node tools/chrome-fade/render.mjs` (détails dans son README). |

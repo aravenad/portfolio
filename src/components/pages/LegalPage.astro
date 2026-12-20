@@ -152,10 +152,10 @@ const link = "text-zinc-200 underline decoration-zinc-600 underline-offset-4 tra
    * pas refusé. Le refus se garde sous la clé de GoatCounter (`skipgc`), que
    * le compteur de BaseLayout lit avant chaque page vue.
    */
-  import { onEachPage } from "../../lib/enhance";
+  import { enhance } from "../../lib/enhance";
   import { isCounted, saveCounted } from "../../lib/analytics";
 
-  onEachPage((signal) => {
+  enhance((signal) => {
     const box = document.querySelector<HTMLElement>("[data-count-box]");
     const button = box?.querySelector<HTMLButtonElement>("[data-count-toggle]");
     if (!box || !button) return;

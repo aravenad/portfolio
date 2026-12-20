@@ -54,13 +54,7 @@ export function localizedUrl(path: string, lang: Lang): string {
   return url(withTrailingSlash(lang === defaultLang ? clean : `/${lang}${clean}`));
 }
 
-/**
- * La même page dans une autre langue, à partir du chemin courant.
- *
- * Le header porte `transition:persist` : il traverse les navigations d'une
- * même langue, et son lien de langue doit donc être recalculé côté client après
- * chaque page, avec cette même fonction.
- */
+/** La même page dans une autre langue, à partir du chemin courant. */
 export function switchLangPath(pathname: string, target: Lang): string {
   const path = withoutBase(pathname);
   const neutral = getLang(pathname) === "en" ? path.slice("/en".length) || "/" : path;

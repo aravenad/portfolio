@@ -112,7 +112,7 @@ export const DEMO_READY_TIMEOUT = 8000;
  * comportement du lien. Le bouton « Arrêter » retire l'iframe, et avec elle le
  * jeu et son son : l'image d'attente revient, et le lien reprend le focus.
  *
- * ⚠️ Tous les écouteurs portent le `signal` d'`onEachPage`, et le délai
+ * ⚠️ Tous les écouteurs portent le `signal` d'`enhance`, et le délai
  * d'attente est annulé avec lui.
  */
 export function wireDemo(

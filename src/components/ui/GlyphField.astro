@@ -27,9 +27,6 @@
  * large, une cinquantaine de Ko) : un pixel par cellule lui suffit. La photo
  * pleine taille n'est chargée que sans script, où global.css la garde en fond
  * et sur les couvertures.
- *
- * `transition:persist` garde le calque, et sa trame, d'une page à l'autre :
- * le reflet poursuit sa course au lieu de repartir à chaque navigation.
  */
 import chromeGlyph from "../../assets/chrome-glyph.webp";
 ---
@@ -39,13 +36,12 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
   aria-hidden="true"
   data-glyph-field
   data-glyph-src={chromeGlyph.src}
-  transition:persist="glyph-field"
 >
   <canvas></canvas>
 </div>
 
 <script>
-  import { onEachPage } from "../../lib/enhance";
+  import { enhance } from "../../lib/enhance";
   import {
     BALAYAGE,
     type Cadre,
@@ -636,10 +632,8 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
   }
 
   /*
-   * Le thème change les couleurs ; l'interrupteur, l'animation. À chaque
-   * navigation, le routeur retire puis remet les attributs de `<html>` : les
-   * mêmes valeurs reviennent, et rien n'est à repeindre. Les prendre pour un
-   * changement de thème repeignait toutes les surfaces au moment du swap.
+   * Le thème change les couleurs ; l'interrupteur, l'animation. Un attribut
+   * réécrit à la même valeur n'est pas un changement : rien n'est à repeindre.
    */
   let theme = root.dataset.theme;
   let anime = root.dataset.glyph;
@@ -651,15 +645,12 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     repeindre(nouvellesCouleurs);
   }).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-glyph"] });
 
-  onEachPage((signal) => {
+  enhance((signal) => {
     const champ = document.querySelector<HTMLElement>("[data-glyph-field]");
     if (!champ || !("ResizeObserver" in window) || !("IntersectionObserver" in window)) return;
 
-    // Le calque persiste d'une page à l'autre : sa surface aussi.
-    if (!fond) {
-      fond = surfaceDuFond(champ);
-      observer(fond);
-    }
+    fond = surfaceDuFond(champ);
+    observer(fond);
 
     const src = champ.dataset.glyphSrc!;
     const page = [

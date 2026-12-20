@@ -108,8 +108,8 @@ function projectRedirects(renamed) {
 /**
  * Complète la politique de sécurité du contenu de chaque page construite :
  * scripts du site seulement, et les scripts en ligne autorisés par leur
- * empreinte (src/lib/csp.ts). Une seule politique pour tout le site : le
- * routeur garde celle du premier document chargé.
+ * empreinte (src/lib/csp.ts). Une seule politique pour tout le site, qui
+ * réunit les empreintes de toutes les pages.
  *
  * @returns {import('astro').AstroIntegration}
  */
