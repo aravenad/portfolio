@@ -36,8 +36,8 @@ export default defineConfig({
   // chaque ancienne adresse une page qui renvoie aussitôt à la nouvelle.
   redirects: {
     // La liste tenait sur deux pages : un lien vers la seconde mène à la liste.
-    '/projects/page/2': '/projects',
-    '/en/projects/page/2': '/en/projects',
+    '/projects/page/2': '/projects/',
+    '/en/projects/page/2': '/en/projects/',
     ...projectRedirects({
       'sae-3-01-2026': 'passe',
       'developpement-application': 'musigma',
