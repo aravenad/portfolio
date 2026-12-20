@@ -1,19 +1,8 @@
 /**
- * Garder sa place en changeant de langue, sans DOM.
- *
- * Changer de langue, c'est naviguer vers une autre page : sans rien faire, la
- * page s'ouvre en haut, et le lecteur perd l'endroit où il en était. On note
- * donc la position au clic, et le script de fin de page de BaseLayout la
- * rétablit dans l'autre langue avant que la nouvelle page ne s'affiche.
- *
- * Deux façons de retrouver l'endroit :
- *
- * - par un repère présent dans les deux langues : les sections de l'accueil
- *   portent les mêmes `id`. Le repère retenu est la dernière section commencée,
- *   et il est replacé au même pixel dans la fenêtre ;
- * - à défaut (fiche projet, dont les titres ont des ancres traduites), par la
- *   part du défilement déjà parcourue : les deux versions ont la même structure,
- *   donc à peu près les mêmes proportions.
+ * Garder sa place en changeant de langue. La position est notée au clic, et le
+ * script de fin de page de BaseLayout la rétablit dans l'autre langue : par
+ * une section de même `id` sur l'accueil, replacée au même pixel, sinon par la
+ * part du défilement parcourue (les fiches ont des ancres traduites).
  */
 
 export interface ReadingPosition {

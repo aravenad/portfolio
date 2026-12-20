@@ -111,14 +111,10 @@ export const DEMO_READY_TIMEOUT = 8000;
  * navigation de la page). Un clic avec Ctrl, Maj ou la molette garde le
  * comportement du lien. Le bouton « Arrêter » retire l'iframe, et avec elle le
  * jeu et son son : l'image d'attente revient, et le lien reprend le focus.
- *
- * ⚠️ Tous les écouteurs portent le `signal` d'`enhance`, et le délai
- * d'attente est annulé avec lui.
  */
 export function wireDemo(
   parts: DemoParts,
   win: DemoWindow,
-  signal: AbortSignal,
   options: DemoOptions,
 ): void {
   const { root, play, stop, stage, status } = parts;
@@ -169,10 +165,9 @@ export function wireDemo(
       event.preventDefault();
       start();
     },
-    { signal },
   );
 
-  stop.addEventListener("click", end, { signal });
+  stop.addEventListener("click", end);
 
   win.addEventListener(
     "message",
@@ -189,8 +184,5 @@ export function wireDemo(
         status.textContent = solvedText(options.solved, message.time, options.lang);
       }
     },
-    { signal },
   );
-
-  signal.addEventListener("abort", () => clearTimeout(timer));
 }

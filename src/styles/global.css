@@ -4,24 +4,14 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 
 /*
- * Couleur d'accent du site. Un argent froid, calqué sur les hautes lumières de
- * la bannière LinkedIn : la direction artistique est strictement monochrome,
- * l'accent se distingue par sa température, pas par une teinte franche.
- * Il porte le lien de nav actif, les flèches au survol, le focus clavier.
+ * Accent : un argent froid, distinct par sa température plutôt que par une
+ * teinte (direction monochrome). Police : Noto Sans, celle du CV, servie avec
+ * le site (romain seul).
  *
- * Police : Noto Sans, la même que le CV et la lettre de motivation. Servie avec
- * le site (Fontsource, version variable) plutôt que laissée à la police système,
- * qui changeait d'un appareil à l'autre (Segoe UI, San Francisco, Roboto…).
- * Seul le romain est importé : le site n'emploie pas d'italique.
- *
- * `zinc-500`, plus clair que celui de Tailwind (55,2 %) en thème sombre. C'est
- * le gris le plus discret qui porte du texte (dates, lieux, pied de page) :
- * à 55,2 %, il ne tenait que 4,1:1 sur le fond et 3,7:1 sur une carte, sous les
- * 4,5:1 exigés pour du texte. À 61 %, 5,2:1 et 4,7:1, et il reste nettement
- * sous le `zinc-400` du texte courant (7,6:1). Vérifié par les tests.
- *
- * D'où la règle : aucun texte en `zinc-600` ni plus sombre. Ces nuances sont
- * réservées aux puces, filets, séparateurs et bordures.
+ * `zinc-500` éclairci à 61 % : le gris le plus discret qui porte du texte doit
+ * tenir 4,5:1 sur le fond et sur une carte (5,2:1 et 4,7:1, vérifié par les
+ * tests). Aucun texte en `zinc-600` ni plus sombre : ces nuances sont pour les
+ * puces, filets et bordures.
  */
 @theme {
   --color-accent: oklch(90% 0.032 250);
@@ -40,34 +30,15 @@
 @custom-variant light (&:where(:root[data-theme="light"] *));
 
 /*
- * Thème clair, sur choix du visiteur (bouton du header, src/lib/theme.ts). Le
- * sombre reste le thème par défaut : c'est la palette de Tailwind, intacte à
- * `zinc-500` près (voir `@theme`).
+ * Thème clair, sur choix du visiteur (src/lib/theme.ts). Il retourne l'échelle
+ * zinc au lieu de la remplacer : chaque nuance est un rôle (`zinc-950` le fond,
+ * `zinc-100` les titres, `zinc-400` le texte…), si bien que le site s'éclaire
+ * sans toucher une classe. Le blanc et le noir s'échangent de même.
  *
- * LE CLAIR RETOURNE L'ÉCHELLE ZINC, IL NE LA REMPLACE PAS. Sur ce site, chaque
- * nuance est un rôle : `zinc-950` est le fond, `zinc-100` les titres, `zinc-400`
- * le texte courant, `zinc-800` les bordures… Leur redonner des valeurs claires
- * suffit donc à éclairer tout le site sans toucher une seule classe, et chaque
- * composant garde exactement la même hiérarchie dans les deux thèmes. Le blanc
- * et le noir s'échangent de la même façon : le bouton plein devient graphite,
- * et le lettrage chromé devient un reflet sombre sur le papier.
- *
- * UN PAPIER, PAS UN ÉCRAN BLANC. Le sombre est un métal froid ; le clair en est
- * le négatif sur papier : fond crème (#ECE5DA, teinte 81), encre graphite
- * légèrement chaude (teinte 62). Le premier clair, un gris perle froid à
- * 94,6 %, éblouissait, surtout au basculement depuis le noir. Le papier
- * descend à 92,4 % et sa chaleur retire le bleu qui fatiguait : ~13:1 pour les
- * titres, ~7,5:1 pour le texte courant, nets sans être durs. Un crème plus
- * clair (#F4EFE6, 95,4 %) a été essayé : plus lumineux que l'ancien gris, il
- * éblouissait autant.
- *
- * Les surfaces suivent le papier (cartes et filets un ton plus foncés, boutons
- * à contour un ton plus clairs, comme une carte posée dessus) ; les ombres sont
- * brunes et les arêtes de lumière crème, un noir ou un blanc neutres salissant
- * le papier.
- *
- * L'accent argent, illisible sur fond clair, devient un bleu acier de même
- * teinte (250) : une encre bleue sur le papier, la même que la trame.
+ * Un papier, pas un écran blanc : fond crème (#ECE5DA) et encre graphite
+ * chaude, ~13:1 pour les titres et ~7,5:1 pour le texte. Plus clair, le fond
+ * éblouissait au basculement. Ombres brunes, arêtes crème, et l'accent devient
+ * un bleu acier, l'argent étant illisible sur fond clair.
  */
 :root {
   color-scheme: dark;
@@ -171,24 +142,15 @@ body {
 }
 
 /*
- * La photo, pour qui n'a pas de script : avec un script, la trame de glyphes
- * (plus bas) la remplace. Source originale 1920 × 3770, encodée en WebP avec
- * perte (voir BaseLayout). Le décalage proportionnel à sa largeur choisit le
- * même départ de motif (y ≈ 1670 dans la source) à chaque taille d'écran, sans
- * déformer les plis.
+ * La photo, pour qui n'a pas de script (sinon la trame de glyphes la
+ * remplace). Le décalage proportionnel garde le même départ de motif à chaque
+ * largeur ; `screen` neutralise son noir, et un masque gaussien irrégulier
+ * fond son bas sans ligne visible.
  *
- * `screen` rend le noir de l'image neutre : il ne peut plus créer une nappe
- * plus noire que le fond zinc. Un masque à décroissance gaussienne, légèrement
- * irrégulier, évite une ligne horizontale dans les derniers reflets. Il ne
- * déforme que le fondu, jamais la matière. Il s'éteint avant le bord du calque.
- *
- * ⚠️ Ce masque est une IMAGE, pas le SVG dont il est tiré. Le SVG
- * (tools/chrome-fade/) obtient son bord irrégulier par deux filtres,
- * `feTurbulence` et `feDisplacementMap`, et un SVG est redessiné à chaque palier
- * de zoom : au pavé tactile, Firefox recalculait ces filtres sur tout le haut de
- * page à chaque image, et fond comme contenu saccadaient. Rastérisé une fois
- * pour toutes, il n'est plus que mis à l'échelle. Pour le retoucher : modifier
- * le SVG, puis `node tools/chrome-fade/render.mjs`.
+ * ⚠️ Le masque est une image rastérisée, pas le SVG à filtres dont il est
+ * tiré : Firefox recalculait ces filtres à chaque palier de zoom et saccadait.
+ * Pour le retoucher : modifier le SVG de tools/chrome-fade/, puis
+ * `node tools/chrome-fade/render.mjs`.
  */
 body::before {
   --chrome-width: max(64rem, 100vw);
@@ -695,33 +657,13 @@ body::after {
 
 /*
  * Apparition au défilement : le bloc monte de 48 px en se révélant, une fois
- * entré dans la fenêtre, avec un décalage entre voisins.
+ * entré dans la fenêtre, en décalé entre voisins. Une transition jouée une
+ * fois plutôt qu'une animation liée au défilement (`animation-timeline`), que
+ * Firefox ne connaît pas et qui se lit comme un contenu déjà là.
  *
- * ⚠️ VOIE UNIQUE, VOLONTAIREMENT. Une première version utilisait les animations
- * pilotées par le défilement (`animation-timeline: view()`), avec ce repli pour
- * les navigateurs qui ne les connaissent pas. Deux raisons de n'en garder qu'une :
- *
- * 1. Une animation pilotée par le défilement est ASSERVIE à la position, pas au
- *    temps : elle avance au rythme de la molette et recule si l'on remonte. Elle
- *    se lit comme un contenu qui est là, pas comme quelque chose qui arrive.
- *    Jouée une fois à son propre rythme, la révélation se remarque enfin.
- * 2. Firefox ne connaît ni `animation-timeline` ni `animation-range` : garder
- *    les deux voies, c'était deux comportements à régler et à vérifier, et un
- *    site qui ne bouge pas pareil selon le navigateur.
- *
- * ⚠️ L'état masqué est conditionné à `[data-reveal-armed]`, posé par un script,
- * et JAMAIS écrit en dur sur `.reveal`. Sans cette précaution, un échec du
- * JavaScript laisserait la moitié du site invisible pour toujours — le pire
- * défaut possible, et il ne se verrait qu'en production.
- *
- * Une transition plutôt qu'une animation : elle part de l'état courant, donc un
- * bloc déjà révélé ne peut pas se remasquer.
- *
- * ⚠️ LA COURBE COMPTE AUTANT QUE LA DURÉE. `cubic-bezier(0.22, 1, 0.36, 1)`,
- * employée ailleurs sur le site, place 90 % du mouvement dans le premier quart :
- * une transition de 0,7 s s'y lit comme 0,2 s, et l'effet paraît escamoté.
- * L'assouplissement cubique ci-dessous étale le déplacement sur toute la durée,
- * ce qui le rend enfin lisible — c'est le réglage qui manquait, pas l'amplitude.
+ * ⚠️ L'état masqué dépend de `[data-reveal-armed]`, posé par script : si le
+ * JavaScript échoue, rien ne reste invisible. La courbe cubique étale le
+ * mouvement sur toute la durée, sans quoi il paraît escamoté.
  */
 @media (prefers-reduced-motion: no-preference) {
   /*
@@ -753,19 +695,9 @@ body::after {
 
 
 /*
- * Entrée du gabarit à l'ouverture de la page. Le header descend, le hero et le
- * pied de page montent, en trois temps rapprochés.
- *
- * Ce n'est pas un squelette de chargement : le site est statique, son HTML
- * arrive complet, il n'y a rien à masquer en attendant. Masquer volontairement
- * un contenu déjà présent le ferait seulement paraître plus lent.
- *
- * L'apparition au défilement ne couvre pas ce cas : au chargement, les blocs
- * déjà visibles ont dépassé leur plage d'entrée et s'affichent d'un coup.
- *
- * ⚠️ Les durées et les décalages restent courts. Le titre du hero est
- * l'élément le plus grand de la page, donc sa mesure de LCP : chaque
- * milliseconde d'opacité nulle y est comptée comme du retard d'affichage.
+ * Entrée du gabarit à l'ouverture : le header descend, le hero et le pied de
+ * page montent. ⚠️ Durées courtes : le titre du hero est la mesure de LCP, et
+ * chaque milliseconde d'opacité nulle y compte comme du retard.
  */
 @media (prefers-reduced-motion: no-preference) {
   .page-enter {

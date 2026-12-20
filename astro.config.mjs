@@ -20,7 +20,7 @@ import { satteriExternalLinks } from './src/lib/external-links.ts';
 
 import { satteriFigures } from './src/lib/figures.ts';
 
-import { collectHashes, sitePolicy, withPolicy } from './src/lib/csp.ts';
+import { sitePolicy, withPolicy } from './src/lib/csp.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -124,8 +124,7 @@ function contentSecurityPolicy() {
           .map((file) => join(root, file));
         const pages = await Promise.all(files.map(async (file) => ({ file, html: await readFile(file, 'utf8') })));
 
-        const hashes = collectHashes(pages.map(({ html }) => html));
-        const policy = sitePolicy(hashes);
+        const policy = sitePolicy(pages.map(({ html }) => html));
 
         let count = 0;
         for (const { file, html } of pages) {
@@ -134,7 +133,7 @@ function contentSecurityPolicy() {
           await writeFile(file, updated);
           count++;
         }
-        logger.info(`${count} pages, ${hashes.size} scripts en ligne autorisés par empreinte`);
+        logger.info(`politique de sécurité posée sur ${count} pages`);
       },
     },
   };

@@ -208,7 +208,6 @@ describe("wireGlyphToggle", () => {
       [button],
       root,
       () => ({ setItem: (key: string, value: string) => values.set(key, value) }),
-      new AbortController().signal,
     );
     onClick?.();
 

@@ -85,7 +85,6 @@ export function wireThemeToggle<Button extends ThemeButton>(
   buttons: readonly Button[],
   root: ThemeRoot,
   getStore: () => ThemeStore,
-  signal: AbortSignal,
   /**
    * Enrobe le changement, par exemple dans `withViewTransition`. Reçoit le
    * bouton cliqué, d'où la transition peut partir.
@@ -109,7 +108,6 @@ export function wireThemeToggle<Button extends ThemeButton>(
         transition(() => apply(next), button);
         saveTheme(getStore, next);
       },
-      { signal },
     );
   }
 }

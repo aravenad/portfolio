@@ -16,17 +16,10 @@ interface Props {
 }
 
 /*
- * La démo jouable d'une fiche projet. Rien n'est chargé tant que le visiteur
- * ne l'a pas demandé : une image d'attente, carrée, et un lien « Jouer ». Sans
- * script, le lien ouvre la démo en pleine page ; avec, elle prend la place de
- * l'image (src/lib/demo.ts).
- *
- * Une fois lancée, un bouton « Arrêter » la retire et remet l'image. Il flotte
- * à droite de la légende : la scène ne bouge pas quand il apparaît.
- *
- * La scène fait la hauteur que la démo conseille pour sa largeur (`ab:size`) :
- * la même formule en CSS, sur la largeur du bloc (`cqw`), évite que la page
- * ne saute à l'arrivée du premier message.
+ * La démo jouable d'une fiche : rien n'est chargé avant le clic sur « Jouer ».
+ * Sans script, le lien l'ouvre en pleine page ; avec, elle prend la place de
+ * l'image (src/lib/demo.ts). La scène reprend en CSS (`cqw`) la hauteur que la
+ * démo conseillera, pour que la page ne saute pas.
  */
 const { title, src, caption } = Astro.props;
 const lang = getLang(Astro.url.pathname);
@@ -120,11 +113,10 @@ const folder = url(src);
 </style>
 
 <script>
-  import { enhance } from "../lib/enhance";
   import { wireDemo } from "../lib/demo";
 
   /** Tout le câblage est dans src/lib/demo.ts, où il est testé. */
-  enhance((signal) => {
+  (() => {
     for (const root of document.querySelectorAll<HTMLElement>("[data-demo]")) {
       const play = root.querySelector<HTMLElement>("[data-demo-play]");
       const stop = root.querySelector<HTMLElement>("[data-demo-stop]");
@@ -133,7 +125,7 @@ const folder = url(src);
       if (!play || !stop || !stage || !status) continue;
 
       const data = root.dataset;
-      wireDemo({ root, play, stop, stage, status }, window, signal, {
+      wireDemo({ root, play, stop, stage, status }, window, {
         src: data.demoSrc ?? "",
         lang: data.demoLang ?? "fr",
         theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
@@ -143,5 +135,5 @@ const folder = url(src);
         solved: data.demoSolved ?? "",
       });
     }
-  });
+  })();
 </script>

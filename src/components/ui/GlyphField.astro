@@ -41,7 +41,6 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
 </div>
 
 <script>
-  import { enhance } from "../../lib/enhance";
   import {
     BALAYAGE,
     type Cadre,
@@ -413,7 +412,7 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
   }
 
   /** Suit la taille et la visibilité d'une surface. */
-  function observer(toile: Toile, signal?: AbortSignal) {
+  function observer(toile: Toile) {
     const boite = toile.canvas.parentElement!;
     let largeur = 0;
     let hauteur = 0;
@@ -434,10 +433,6 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
 
     taille.observe(boite);
     vue.observe(boite);
-    signal?.addEventListener("abort", () => {
-      taille.disconnect();
-      vue.disconnect();
-    });
   }
 
   function surfaceDuFond(champ: HTMLElement): Toile {
@@ -460,7 +455,7 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
    * fois par défaut). Quittée, elle le laisse finir sa traversée avant de se
    * figer : un reflet coupé net au milieu se verrait comme un saut.
    */
-  function refletAuSurvol(cible: HTMLElement, signal: AbortSignal, acceleration = 3) {
+  function refletAuSurvol(cible: HTMLElement, acceleration = 3) {
     let depart: number | undefined;
     let sortie = false;
     let survolee = false;
@@ -476,8 +471,8 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
       survolee = false;
     };
 
-    for (const type of ["pointerenter", "focusin"]) cible.addEventListener(type, entrer, { signal });
-    for (const type of ["pointerleave", "focusout"]) cible.addEventListener(type, sortir, { signal });
+    for (const type of ["pointerenter", "focusin"]) cible.addEventListener(type, entrer);
+    for (const type of ["pointerleave", "focusout"]) cible.addEventListener(type, sortir);
 
     return {
       anime: () => {
@@ -495,13 +490,13 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     };
   }
 
-  function surfaceDeCouverture(canvas: HTMLCanvasElement, src: string, signal: AbortSignal): Toile {
+  function surfaceDeCouverture(canvas: HTMLCanvasElement, src: string): Toile {
     const couverture = canvas.parentElement!;
     const carte = couverture.closest<HTMLElement>(".group") ?? couverture;
     const style = getComputedStyle(couverture);
     const x = fraction(style.getPropertyValue("--cover-x"));
     const y = fraction(style.getPropertyValue("--cover-y"));
-    const { anime, temps } = refletAuSurvol(carte, signal);
+    const { anime, temps } = refletAuSurvol(carte);
 
     return {
       canvas,
@@ -520,8 +515,8 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
    * et cadrée d'un bouton à l'autre sur un autre pli. Son reflet traverse en
    * une seconde et demie : un survol de bouton est bref.
    */
-  function surfaceDeBouton(canvas: HTMLCanvasElement, src: string, rang: number, signal: AbortSignal): Toile {
-    const { anime, temps } = refletAuSurvol(canvas.parentElement!, signal, 6);
+  function surfaceDeBouton(canvas: HTMLCanvasElement, src: string, rang: number): Toile {
+    const { anime, temps } = refletAuSurvol(canvas.parentElement!, 6);
     const x = (0.2 + rang * 0.37) % 1;
     const y = (0.15 + rang * 0.61) % 1;
 
@@ -574,13 +569,13 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     });
   }
 
-  function surfaceDeLogo(canvas: HTMLCanvasElement, signal: AbortSignal): Toile | undefined {
+  function surfaceDeLogo(canvas: HTMLCanvasElement): Toile | undefined {
     const hote = canvas.closest<HTMLElement>("[data-glyph-hote]");
     const svg = canvas.parentElement?.querySelector<SVGSVGElement>("svg");
     if (!hote || !svg) return;
 
     let logo: Promise<HTMLImageElement | null> | undefined;
-    const { anime, temps, survolee } = refletAuSurvol(hote, signal);
+    const { anime, temps, survolee } = refletAuSurvol(hote);
 
     /*
      * Les couleurs de la marque, comme les règles de survol de SkillTile : la
@@ -645,7 +640,7 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     repeindre(nouvellesCouleurs);
   }).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-glyph"] });
 
-  enhance((signal) => {
+  (() => {
     const champ = document.querySelector<HTMLElement>("[data-glyph-field]");
     if (!champ || !("ResizeObserver" in window) || !("IntersectionObserver" in window)) return;
 
@@ -655,22 +650,22 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     const src = champ.dataset.glyphSrc!;
     const page = [
       ...[...document.querySelectorAll<HTMLCanvasElement>("[data-glyph-cover]")].map((canvas) =>
-        surfaceDeCouverture(canvas, src, signal),
+        surfaceDeCouverture(canvas, src),
       ),
       ...[...document.querySelectorAll<HTMLCanvasElement>("[data-glyph-echo]")].map((canvas, rang) =>
         surfaceDEcho(canvas, src, rang),
       ),
       ...[...document.querySelectorAll<HTMLCanvasElement>("[data-glyph-logo]")].flatMap(
-        (canvas) => surfaceDeLogo(canvas, signal) ?? [],
+        (canvas) => surfaceDeLogo(canvas) ?? [],
       ),
       ...[...document.querySelectorAll<HTMLCanvasElement>("[data-glyph-bouton]")].map((canvas, rang) =>
-        surfaceDeBouton(canvas, src, rang, signal),
+        surfaceDeBouton(canvas, src, rang),
       ),
     ];
 
-    for (const toile of page) observer(toile, signal);
+    for (const toile of page) observer(toile);
     toiles = [fond, ...page];
 
     boucle ||= requestAnimationFrame(image);
-  });
+  })();
 </script>
