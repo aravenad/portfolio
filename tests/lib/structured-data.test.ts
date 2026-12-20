@@ -100,7 +100,6 @@ describe("projectSchema", () => {
     expect(data).not.toHaveProperty("keywords");
     expect(data).not.toHaveProperty("dateCreated");
     expect(data).not.toHaveProperty("codeRepository");
-    expect(data).not.toHaveProperty("image");
   });
 });
 

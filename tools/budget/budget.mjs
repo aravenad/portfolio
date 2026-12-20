@@ -28,11 +28,11 @@ export const LIMITS = {
   // La plus grosse image servie aux visiteurs : la matière du fond (417 Ko,
   // 5,2 Mo avant son passage en WebP q80).
   image: 500 * 1024,
-  // La plus lourde des cartes d'aperçu, celle du site et celles des fiches
-  // (77 Ko). LinkedIn et les messageries la téléchargent à chaque partage, et
-  // certaines ignorent un aperçu de plus de 300 Ko : rendues en 2400 × 1260,
-  // elles pesaient jusqu'à 400 Ko.
-  card: 100 * 1024,
+  // L'image d'aperçu du site, la même pour toutes les pages (44 Ko).
+  // LinkedIn et les messageries la téléchargent à chaque partage, et
+  // certaines ignorent un aperçu de plus de 300 Ko : rendue en 2400 × 1260,
+  // elle pesait 400 Ko.
+  card: 52 * 1024,
   // Les démos jouables, tous fichiers confondus (1061 Ko). Chargées à la
   // demande, mais d'un seul bloc : le moteur de la démo pèse 824 Ko à lui seul.
   demos: 1250 * 1024,
@@ -45,11 +45,7 @@ export const LIMITS = {
 /** Les images que les pages affichent ; les JPEG sont les cartes d'aperçu, lues par LinkedIn. */
 const VISITOR_IMAGE = /\.(webp|avif|png|svg|gif)$/i;
 
-/**
- * Les cartes d'aperçu : celle du site (public/og-v<n>.jpg) et celles des fiches
- * (_astro/). Les anciennes versions en PNG restent servies pour les partages
- * passés, mais aucune page ne les annonce plus.
- */
+/** L'image d'aperçu du site (public/og-v<n>.jpg) : le seul JPEG hors des démos. */
 const CARD = /\.jpe?g$/i;
 
 /** Les fichiers d'un dossier, sous-dossiers compris. */
@@ -110,7 +106,7 @@ const LABELS = {
   cssGzip: "CSS (gzip)",
   htmlGzip: "Page HTML la plus lourde (gzip)",
   image: "Plus grosse image",
-  card: "Carte d'aperçu la plus lourde",
+  card: "Image d'aperçu",
   demos: "Démos jouables",
   pdf: "CV en PDF, le plus lourd",
 };
