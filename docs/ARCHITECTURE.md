@@ -331,45 +331,47 @@ quand ni le thème ni `data-glyph` n'ont changé.
 
 ## 5. Tests
 
-`npm test` lance Vitest. Les tests de données comparent les deux langues,
-les fiches et les cartes d'aperçu. Astro valide le schéma des fiches au build.
-Les tests de pages rendent chaque gabarit avec le conteneur Astro, une collection
-factice et une base `/portfolio/` pour repérer les liens écrits en dur.
-`npm run coverage` impose au moins 80 % pour les instructions, les branches,
-les fonctions et les lignes.
-
-Pour le premier lancement de Playwright, installer le navigateur avec
-`npx playwright install --only-shell chromium`. La commande `npm run test:e2e`
-construit et sert le site en local. La CI fournit déjà `dist/` et passe
-`PLAYWRIGHT_PREBUILT=1` pour le réutiliser.
-
-- `e2e/build.spec.ts` lit le HTML avec LinkeDOM et vérifie les destinations
-  des liens et des ancres, les traductions, le référencement et la politique
-  des scripts sans ouvrir chaque page dans Chromium.
-- Les parcours interactifs couvrent la navigation, le thème, la langue,
-  les projets, le contact, les CV, le refus de la mesure et la page 404.
-  Le téléphone est testé à 360 px. La plupart des tests demandent des
-  animations réduites. La copie de l'adresse conserve les animations.
-  Les erreurs de console font échouer le test, sauf erreur explicitement
-  attendue comme le statut 404.
+Le [guide de test](TESTS.md) décrit les parcours prioritaires, les commandes
+et les vérifications manuelles. Vitest rend les gabarits avec le conteneur
+Astro, une collection factice et une base `/portfolio/` pour repérer les liens
+écrits en dur. Playwright vérifie le site construit à la racine du domaine.
+En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 
 ## 6. Faire évoluer
 
 | Je veux… | Je fais… |
 | :--- | :--- |
-| **Ajouter un projet** | Deux fichiers de même nom : `src/content/projects/mon-projet.md` et sa traduction dans `src/content/projects/en/`, avec l'en-tête décrit dans le README. Le nom devient l'URL. Puis `npm run og` pour sa carte d'aperçu : les tests la réclament. |
+| **Ajouter un projet** | Prendre modèle sur les fiches de Musigma en [français](../src/content/projects/musigma.md) et en [anglais](../src/content/projects/en/musigma.md). Garder le même nom de fichier dans les deux langues, car il détermine l'URL. Choisir un `order` libre et un `teaser` de 70 caractères maximum pour chaque langue. Lancer `npm run og` pour les cartes d'aperçu. |
 | **Ajouter une compétence** | Une entrée dans `src/data/skills.ts` (technique : une seule liste ; transversale : `softSkills` et `softSkillsEn`, au même rang). Les tuiles techniques vont par quatre, une rangée de la grille : les tests refusent une rangée incomplète. Une couleur de marque trop sombre fait échouer les tests : l'éclaircir, comme indiqué en tête du fichier. Une couleur quasi blanche, ou trop pâle pour la tuile claire comme le jaune de JavaScript, demande en plus `colorLight` pour le thème clair. |
 | **Ajouter une expérience** | Une entrée dans `experiences` (ou `education`) et sa traduction au même rang dans `experiencesEn` (ou `educationEn`), dans `src/data/career.ts`. Les formats de période sont décrits en tête du fichier. Les tests comparent les années. |
 | **Modifier un texte de l'interface** | `src/data/ui.ts`, dans les deux langues. |
 | **Ajouter une section à l'accueil** | Un composant dans `sections/` basé sur `ui/Section.astro` avec un `id`, ses textes dans `ui.ts`, placé dans `components/pages/Home.astro`. Pour un lien dans la barre : l'ajouter dans `navLinks` et `navLinksEn` (`src/data/site.ts`), dans l'ordre des sections, avec l'`id` dans `sections`. |
 | **Ajouter une page** | Son contenu dans `components/pages/`, enveloppé dans `BaseLayout`, liens via `localizedUrl()` ; puis un fichier qui le rend dans `src/pages/` et un dans `src/pages/en/`. Ajouter un test dans `tests/pages/`. |
 | **Ajouter une langue** | L'ajouter à `languages` (`src/lib/i18n.ts`), lui donner un dictionnaire dans `ui.ts`, ses contenus (`…De`…), une collection dans `content.config.ts`, et ses fichiers dans `src/pages/<code>/`. Le sélecteur du header, prévu pour deux langues, devient alors une liste. |
-| **Ajouter un comportement JS** | La règle dans `src/lib/` avec son test, le câblage dans le `<script>` du composant via `onEachPage((signal) => …)`, et un test de ce que voit le visiteur dans `e2e/`. |
+| **Ajouter un comportement JS** | Placer la règle dans `src/lib/` et la tester avec Vitest. La relier au composant via `onEachPage((signal) => …)`. Pour une interaction critique, compléter le parcours correspondant dans `e2e/`. |
 | **Changer une couleur** | `--color-accent` dans `@theme` (`global.css`) pour le sombre, et dans le bloc `:root[data-theme="light"]` pour le clair, qui redéfinit aussi l'échelle `zinc`. Les autres teintes du sombre sont les gris `zinc` de Tailwind, sauf `zinc-500`, redéfini dans `@theme` ; un gris de texte sous 4,5:1 fait échouer les tests. |
 | **Refaire l'image d'aperçu** | Modifier `tools/og.html`, la rendre (commande ci-dessous) sous un **nouveau nom** (`og-v7.jpg`), puis pointer `ogImage` dessus dans `BaseLayout`. LinkedIn garde en cache l'ancienne URL ; ne pas supprimer l'ancien fichier, les partages existants y pointent. Les cartes des fiches, elles, se refont par `npm run og` (titre, équipe, année ou couverture changés, ou retouche de `tools/og-projects/Card.astro`). |
 | **Retoucher le fondu du fond** | Modifier `tools/chrome-fade/chrome-fade.svg`, puis `node tools/chrome-fade/render.mjs` (détails dans son README). |
 | **Charger une ressource d'un autre site** | Ajouter son origine à la directive qui la concerne dans `sitePolicy()` (`src/lib/csp.ts`), avec son test. Un script en ligne n'a besoin de rien : le build calcule son empreinte. |
 | **Changer de domaine** | Mettre à jour `site` dans `astro.config.mjs`, `SITE_ORIGIN` dans `tests/helpers/render.ts` et l’origine de `e2e/build.spec.ts`, le domaine personnalisé dans les réglages Pages du dépôt, puis les DNS chez le registraire (Infomaniak). Pour revenir sur `aravenad.github.io/portfolio`, remettre aussi `base: '/portfolio'` et le préfixe `/portfolio/` dans `e2e/` et `playwright.config.ts`. |
+
+### Illustrations et logos
+
+Pour une capture légendée, placer le WebP dans `src/assets/projects/<nom>/`.
+Dans la fiche, écrire l'image seule sur sa ligne, avec une description et
+un titre. La fiche anglaise se trouve un niveau plus bas, donc son chemin
+commence par `../../../assets/`.
+
+```md
+![Accueil de Dauphinéo avec la barre de recherche.](../../assets/projects/dauphineo/accueil-fr.webp "La page d'accueil de la démonstration.")
+```
+
+Pour un logo de compétence absent de Simple Icons, déposer le SVG dans
+`src/icons/` et référencer son nom sans extension ni préfixe. Pour une
+organisation du parcours, placer le fichier dans `public/logos/` et renseigner
+`logo` dans `src/data/career.ts`.
+
+### Images d'aperçu
 
 Rendu de l'image d'aperçu, depuis la racine du projet. Sous Windows, remplacer
 `chrome` par le chemin complet de `chrome.exe` et l'URL par
@@ -391,8 +393,8 @@ machine qui fait la capture (fonts.google.com), sinon Chrome en substitue une
 autre. Vérifier le rendu avant de le publier.
 
 Les cartes des fiches ne sont pas rendues par `astro build` : la trame de la
-couverture se peint dans un `<canvas>`, que seul un navigateur sait dessiner,
-et la CI n'en a pas. `npm run og` (`tools/og-projects/render.mjs`) lance son
+couverture se peint dans un `<canvas>` du navigateur.
+`npm run og` (`tools/og-projects/render.mjs`) lance son
 propre `astro dev`, le seul à servir la page des cartes (`/__og/<langue>/<fiche>/`,
 intégration `ogCards` d'`astro.config.mjs`), et la capture à 2× dans le Chromium de Playwright, réduite ensuite en JPEG de
 1200 × 630. Le nom d'une carte porte une empreinte (src/lib/og.ts) : pas de
