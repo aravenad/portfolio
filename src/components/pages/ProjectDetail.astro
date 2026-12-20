@@ -37,24 +37,28 @@ const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 
 /*
- * Les rubriques de la grille du PPP qui ne vivent pas dans le Markdown, à la
- * suite du corps. Une rubrique vide n'est pas rendue : la fiche reste
- * publiable tant qu'elle n'est pas complète. Ses titres rejoignent ceux du
+ * Les rubriques de la grille du PPP qui ne vivent pas dans le Markdown. « Mon
+ * rôle » ouvre la fiche, avant le corps : c'est ce qu'un recruteur vient
+ * chercher, et il tombait après quatre à sept écrans sur téléphone. Les deux
+ * autres suivent le corps. Une rubrique vide n'est pas rendue : la fiche reste
+ * publiable tant qu'elle n'est pas complète. Leurs titres rejoignent ceux du
  * Markdown dans le sommaire.
  *
  * Les compétences ne sont pas une simple liste : ProjectCompetences les range
  * par compétence et par niveau, d'après les codes des AC. Sans AC, la rubrique
  * n'apparaît pas, même si la fiche donne sa SAÉ.
  */
+const roleSection = role.length > 0 ? { ...t.projects.sections.role, items: role } : undefined;
 const sections = [
-  { ...t.projects.sections.role, items: role, pn: false },
   { ...t.projects.sections.competences, items: ac, pn: true },
   { ...t.projects.sections.learned, items: learned, pn: false },
 ].filter((section) => section.items.length > 0);
 
+const asHeading = ({ slug, title: text }: { slug: string; title: string }) => ({ depth: 2, slug, text });
 const tocHeadings = [
+  ...(roleSection ? [asHeading(roleSection)] : []),
   ...headings,
-  ...sections.map(({ slug, title: text }) => ({ depth: 2, slug, text })),
+  ...sections.map(asHeading),
 ];
 
 const meta = [team, year?.toString()].filter(Boolean);
@@ -184,6 +188,19 @@ const schema =
         <TableOfContents headings={tocHeadings} class="lg:col-start-2 lg:row-start-1" />
 
         <div class="prose mt-8 max-w-3xl sm:mt-10 lg:col-start-1 lg:row-start-1 lg:mt-0">
+          {
+            roleSection && (
+              <>
+                <h2 id={roleSection.slug}>{roleSection.title}</h2>
+                <ul>
+                  {roleSection.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+
           <Content />
 
           {
