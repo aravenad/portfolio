@@ -46,22 +46,11 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
       ]}
     >
       {/*
-        ⚠️ DEUX RENDUS, ET C'EST VOULU. Sous `lg` le sommaire est replié : une
-        fiche fournie en compte huit entrées, qui repousseraient le premier
-        paragraphe sous la ligne de flottaison. Dans la colonne de droite, au
-        contraire, il doit rester ouvert — c'est tout son intérêt.
-
-        Un `<details>` ne peut pas être rouvert de force en CSS. `open` est un
-        attribut, pas une propriété de style, et la seule prise CSS existante
-        (`::details-content`) n'est pas encore comprise partout : un navigateur
-        qui l'ignore masquerait le sommaire sur grand écran, exactement là où on
-        veut le voir. Le déplier au chargement en JavaScript le ferait clignoter
-        et le perdrait si le script n'arrive pas.
-
-        Restent deux formes, dont une seule est rendue à la fois. `display: none`
-        les retire aussi de l'arbre d'accessibilité : un lecteur d'écran n'en
-        rencontre jamais deux. Leur contenu, lui, vient d'un seul `TocList` —
-        rien à maintenir en double.
+        ⚠️ DEUX RENDUS, VOULUS : replié sous `lg` (huit entrées repousseraient le
+        texte), ouvert dans la colonne de droite. Un `<details>` ne se rouvre
+        pas en CSS, et le déplier en JavaScript clignoterait. Une seule forme est
+        affichée à la fois, et `display: none` retire l'autre de l'arbre
+        d'accessibilité. Le contenu vient d'un seul `TocList`.
       */}
       <nav data-toc="compact" aria-label={t.toc.title} class="lg:hidden">
         {/*
@@ -126,7 +115,6 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
 </style>
 
 <script>
-  import { enhance } from "../../lib/enhance";
   import {
     activeHeadingIndex,
     anchorFromHash,
@@ -135,27 +123,13 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
   } from "../../lib/toc";
 
   /**
-   * Surligne l'entrée de la dernière section commencée, ou celle qu'on vient
-   * de choisir dans le sommaire.
-   *
-   * Les règles sont dans src/lib/toc.ts, où elles sont testées ; il ne reste ici
-   * que les mesures du navigateur.
-   *
-   * ⚠️ Les deux formes du sommaire sont dans le document, donc CHAQUE titre est
-   * visé par deux liens. Les parcourir à plat casserait le surlignage : les
-   * hauts de titres ne seraient plus croissants, et « le dernier passé sous la
-   * ligne » désignerait n'importe quoi. D'où le regroupement par ancre, qui
-   * rend un titre par section, dans l'ordre du document, et allume les deux
-   * liens d'un coup, puisqu'on ne sait pas lequel est affiché.
-   *
-   * `aria-current="location"` porte l'état pour le style et pour les lecteurs
-   * d'écran à la fois ; « location » plutôt que « page » car la fiche entière
-   * est la page : seule la position dans le document change.
-   *
-   * Sans JavaScript, seul le surlignage manque : les entrées du sommaire sont
-   * de simples ancres et continuent de mener où il faut.
+   * Surligne l'entrée de la dernière section commencée, ou celle qu'on vient de
+   * choisir (règles testées dans src/lib/toc.ts). Chaque titre est visé par deux
+   * liens, un par forme du sommaire : ils sont regroupés par ancre et allumés
+   * ensemble. `aria-current="location"` : la fiche est la page, seule la
+   * position change.
    */
-  enhance((signal) => {
+  (() => {
     const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
 
     const sections = [
@@ -177,33 +151,14 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
 
     /*
      * L'entrée choisie dans le sommaire, tenue jusqu'à ce que le lecteur
-     * reprenne le défilement lui-même.
+     * défile lui-même. Sans elle, le clic allume souvent une autre entrée : un
+     * `h3` collé à son `h2` passe la ligne avec lui, et en fin de page la ligne
+     * descend sur le titre suivant.
      *
-     * ⚠️ SANS ELLE, LE CLIC ALLUME SOUVENT UNE AUTRE ENTRÉE. La règle de
-     * franchissement ne sait pas qu'on a visé un titre : elle prend le dernier
-     * passé sous la ligne de lecture. Deux cas la trompent, mesurés sur la fiche
-     * du site web :
-     *
-     * - un `h2` suivi aussitôt d'un `h3` : le saut pose le `h2` en haut, le `h3`
-     *   passe la ligne avec lui, et c'est lui qui s'allume ;
-     * - les dernières sections : la page ne peut plus défiler assez, la ligne
-     *   descend (`readingLine`) et rattrape le titre suivant.
-     *
-     * Le saut est lui-même un défilement, doux qui plus est : les évènements
-     * `scroll` ne disent pas qui défile. Un délai de silence pour dater la fin
-     * du saut a été essayé puis écarté : Chrome marque déjà une pause de 85 ms
-     * avant de démarrer, et une machine chargée dépassait le délai, si bien que
-     * le saut relâchait sa propre entrée. Ce sont donc les gestes du lecteur
-     * qui la relâchent (molette, toucher, clavier, clic), qu'un saut d'ancre
-     * n'émet jamais.
-     *
-     * Le clic sur une entrée commence par un `pointerdown`, et la touche Entrée
-     * par un `keydown` : tous deux relâchent l'entrée précédente avant que le
-     * `click` ne tienne la nouvelle.
-     *
-     * Reste la barre de défilement, qu'on peut tirer sans émettre aucun de ces
-     * gestes (Firefox). Une fois le saut terminé (`scrollend`), l'entrée est
-     * aussi relâchée dès que son titre quitte l'écran.
+     * Le saut d'ancre défile aussi, et les évènements `scroll` ne disent pas qui
+     * défile : ce sont donc les gestes du lecteur qui la relâchent (molette,
+     * toucher, clavier, pointeur), ou, pour la barre de défilement, la sortie de
+     * son titre de l'écran une fois le saut fini (`scrollend`).
      */
     let pinned: string | null = null;
     let landed = false;
@@ -255,15 +210,13 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
      * et suivant du navigateur.
      */
     for (const link of links) {
-      link.addEventListener("click", () => hold(anchorFromHash(link.hash)), { signal });
+      link.addEventListener("click", () => hold(anchorFromHash(link.hash)));
     }
 
-    window.addEventListener("hashchange", () => hold(anchorFromHash(location.hash)), {
-      signal,
-    });
+    window.addEventListener("hashchange", () => hold(anchorFromHash(location.hash)));
 
     for (const gesture of ["wheel", "touchstart", "keydown", "pointerdown"]) {
-      window.addEventListener(gesture, release, { capture: true, passive: true, signal });
+      window.addEventListener(gesture, release, { capture: true, passive: true });
     }
 
     /*
@@ -283,7 +236,6 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
           if (bottom >= 0 && top <= window.innerHeight) landed = true;
         }
       },
-      { signal },
     );
 
     /*
@@ -317,10 +269,10 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
 
         update();
       },
-      { passive: true, signal },
+      { passive: true },
     );
-    window.addEventListener("resize", update, { signal });
-  });
+    window.addEventListener("resize", update);
+  })();
 
   /**
    * Referme le sommaire replié dès qu'on y choisit une section.
@@ -332,13 +284,13 @@ const title = "pl-4 text-sm font-semibold text-zinc-100";
    * Le repli a lieu avant que le navigateur ne calcule le saut d'ancre : la
    * page raccourcit d'abord, la position visée est mesurée ensuite.
    */
-  enhance((signal) => {
+  (() => {
     const details = document.querySelector<HTMLDetailsElement>("[data-toc-details]");
 
     if (!details) return;
 
     for (const link of details.querySelectorAll("a")) {
-      link.addEventListener("click", () => details.removeAttribute("open"), { signal });
+      link.addEventListener("click", () => details.removeAttribute("open"));
     }
-  });
+  })();
 </script>

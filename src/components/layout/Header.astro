@@ -94,22 +94,11 @@ const switches = [
     </div>
 
     {/*
-      Navigation, langue et réglages, écartés ensemble vers le bord en haut de page.
-
-      Deux listes des mêmes liens, chacune à sa place dans l'ordre de tabulation
-      (RGAA 12.8) : celle de la barre large avant la langue et les réglages, celle du
-      menu replié après son bouton. Une seule liste, remontée en tête de la barre
-      par CSS (`order`), faisait passer le focus du nom à « EN » puis au thème,
-      avant de revenir aux liens qu'on voyait pourtant en premier. Une seule des
-      deux est affichée à la fois : l'autre, en `display: none`, sort aussi de
-      l'arbre d'accessibilité, et un lecteur d'écran ne lit qu'une navigation.
-
-      Sous 48rem, les liens et les réglages vivent dans le panneau déplié :
-      restent visibles la langue, puis le bouton du menu, au bord. L'engrenage y
-      disparaît : à côté du menu, deux icônes de « plus d'options » se
-      faisaient concurrence. En rem et non en px : la barre large demande 43rem, et ce seuil suit la taille de police choisie par
-      le visiteur (RGAA 10.4). L'ancien seuil, 40rem, était trop juste : le nom
-      recouvrait « À propos » à 640 px, et jusqu'à 1 350 px avec une police à 200 %.
+      Deux listes des mêmes liens, chacune à sa place dans l'ordre de
+      tabulation (RGAA 12.8) : la barre large avant la langue et les réglages,
+      le menu replié après son bouton. Une seule est affichée à la fois.
+      Sous 48rem (en rem pour suivre la taille de police, RGAA 10.4), liens et
+      réglages passent dans le menu replié.
     */}
     <div class="header-end -mr-2 flex shrink-0 items-center gap-1 md:gap-0">
       {/*
@@ -175,19 +164,10 @@ const switches = [
       </button>
 
       {/*
-        Panneau des réglages d'affichage : le thème, et le reflet des titres
-        chromés, qui tourne en boucle et doit donc pouvoir être arrêté et relancé
-        depuis la page (RGAA 13.8).
-
-        Un `popover` natif : l'engrenage l'ouvre sans script, Échap et un clic à
-        côté le ferment, et l'engrenage s'annonce déplié (`aria-expanded`). Placé
-        juste après l'engrenage dans le code, ses interrupteurs suivent celui-ci
-        dans l'ordre de tabulation (RGAA 12.8), avant le bouton du menu. Le
-        panneau vit dans la couche supérieure : le `transform` du groupe de
-        droite ne l'enferme pas, et le script le cale sous l'engrenage.
-
-        Les interrupteurs : voir SettingSwitch. Sous 48rem, l'engrenage est
-        masqué et les mêmes interrupteurs se retrouvent au pied du menu replié.
+        Réglages d'affichage, dont le reflet des titres qui tourne en boucle et
+        doit pouvoir s'arrêter (RGAA 13.8). Un `popover` natif : l'engrenage
+        l'ouvre sans script, Échap et un clic à côté le ferment. Placé juste
+        après l'engrenage pour l'ordre de tabulation.
       */}
       <div
         id="settings-panel"
@@ -382,22 +362,9 @@ const switches = [
   }
 
   /*
-   * Sans fond, les liens reposent directement sur la matière. Mesuré sur ses
-   * reflets les plus clairs (95e centile, de 1280 à 1920 px), le `zinc-400`
-   * habituel tombe à 2,5:1 — loin des 4,5:1 d'un texte. Le `zinc-200` tombait
-   * encore à 4,4:1 sur « Compétences » à 1280 px (audit RGAA, 12 octobre 2026) :
-   * le `zinc-100` remonte ce pire cas autour de 5:1. Le survol passe alors à
-   * l'encre maximale (`white`) pour rester perceptible ; le lien actif garde
-   * l'accent.
-   *
-   * Le lien de langue et l'engrenage suivent exactement les mêmes règles que
-   * les liens : même couleur, même rythme, même survol.
-   *
-   * La couleur suit le même rythme que le reste ; seul le survol reste vif.
-   *
-   * Grand écran seulement : sous 48rem, les liens vivent dans le panneau
-   * déplié, qui a son propre fond. Seul le bouton du menu reste sur la matière,
-   * et son `zinc-300` y tient déjà.
+   * Sans fond, les liens reposent sur la matière : `zinc-100` pour tenir
+   * ~5:1 sur ses reflets les plus clairs (audit RGAA, octobre 2026), `white`
+   * au survol. Grand écran seulement : sous 48rem, ils vivent dans le menu.
    */
   @media (width >= 48rem) {
     :is([data-nav-link], [data-lang-switch], [data-settings-toggle]) {
@@ -692,7 +659,6 @@ const switches = [
 </style>
 
 <script>
-  import { enhance } from "../../lib/enhance";
   /**
    * Sur la page d'accueil, le logo remonte en haut au lieu de recharger.
    *
@@ -705,7 +671,7 @@ const switches = [
    * clavier et le clic du milieu restent intacts — seul le clic simple, sans
    * modificateur, est détourné.
    */
-  enhance((signal) => {
+  (() => {
     const homeLink = document.querySelector<HTMLAnchorElement>("[data-home-link]");
 
     if (homeLink) {
@@ -730,14 +696,12 @@ const switches = [
             history.replaceState(null, "", window.location.pathname);
           }
         },
-        { signal },
       );
     }
-  });
+  })();
 </script>
 
 <script>
-  import { enhance } from "../../lib/enhance";
   import { barReturnThreshold, initialBarScrolled, nextBarScrolled, trailInBar } from "../../lib/nav";
 
   /**
@@ -753,14 +717,10 @@ const switches = [
    *   barre ne doit se poser sur aucun mot. Sur l'accueil, le hero laisse toute
    *   la marge ; sur les pages projets, le fil d'Ariane la réduit à ~58 px.
    *
-   * ⚠️ Le tout premier alignement se fait sans transition. Une page rechargée
-   * au milieu, ou ouverte sur une ancre, arrive déjà défilée : sans cela, la
-   * barre s'animerait toute seule sous les yeux du lecteur. Les navigations
-   * suivantes, elles, gardent l'animation — le header persiste d'une page à
-   * l'autre, et le voir se détendre en arrivant en haut d'une nouvelle page est
-   * précisément l'effet voulu.
+   * ⚠️ Le premier alignement se fait sans transition : une page rechargée au
+   * milieu, ou ouverte sur une ancre, arrive déjà défilée, et la barre
+   * s'animerait toute seule sous les yeux du lecteur.
    */
-  let firstPage = true;
 
   /** Haut du premier texte de la page, en coordonnées du document. */
   function firstTextTop(): number {
@@ -782,7 +742,7 @@ const switches = [
     return Infinity;
   }
 
-  enhance((signal) => {
+  (() => {
     const header = document.querySelector("header");
 
     if (!header) return;
@@ -802,22 +762,14 @@ const switches = [
     /*
      * Fil d'Ariane de la barre : recopié du `<template>` du Breadcrumb de la
      * page, puis affiché dès que le fil de la page est passé sous la barre
-     * (`trailInBar`, src/lib/nav.ts). Vidé sur une page qui n'en a pas.
-     *
-     * Le header persiste : en arrivant d'une page où il était affiché, l'ancien
-     * fil repart d'abord en fondu, et n'est remplacé qu'une fois invisible. Il
-     * ne peut pas revenir entre-temps : tant que la copie n'est pas faite, son
-     * placement est suspendu.
+     * (`trailInBar`, src/lib/nav.ts).
      */
     const bar = header.querySelector<HTMLElement>(".header-bar");
     const trail = header.querySelector<HTMLElement>("[data-header-trail]");
     const crumbs = document.querySelector<HTMLElement>("main [data-breadcrumb]");
     const source = document.querySelector<HTMLTemplateElement>("main template[data-trail-source]");
-    let filled = false;
 
     const placeTrail = () => {
-      if (!filled) return;
-
       const inBar =
         crumbs && bar
           ? trailInBar(crumbs.getBoundingClientRect().bottom, bar.getBoundingClientRect().bottom)
@@ -826,53 +778,29 @@ const switches = [
       header.toggleAttribute("data-trail", inBar);
     };
 
-    const fillTrail = () => {
-      trail?.replaceChildren(...(source ? [source.content.cloneNode(true)] : []));
-      filled = true;
-      placeTrail();
-    };
+    if (source) trail?.replaceChildren(source.content.cloneNode(true));
 
-    if (header.hasAttribute("data-trail")) {
-      header.removeAttribute("data-trail");
-      // La durée du fondu de sortie, dans le style plus haut.
-      const timer = window.setTimeout(fillTrail, 150);
-      signal.addEventListener("abort", () => window.clearTimeout(timer));
-    } else {
-      fillTrail();
-    }
+    // Premier alignement sans transition, sur le seul seuil bas. Deux images :
+    // la première applique l'état, la seconde rend la main aux transitions.
+    header.setAttribute("data-instant", "");
+    set(initialBarScrolled(window.scrollY));
+    placeTrail();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => header.removeAttribute("data-instant"));
+    });
 
-    // Sans sens de défilement connu (chargement, navigation) : seul le seuil bas compte.
-    const sync = () => {
-      set(initialBarScrolled(window.scrollY));
-      placeTrail();
-    };
-
-    if (firstPage) {
-      firstPage = false;
-      header.setAttribute("data-instant", "");
-      sync();
-      // Deux images : la première applique l'état, la seconde rend la main
-      // aux transitions une fois cet état peint.
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => header.removeAttribute("data-instant"));
-      });
-    } else {
-      sync();
-    }
-
-    window.addEventListener("scroll", update, { passive: true, signal });
+    window.addEventListener("scroll", update, { passive: true });
     // Un fil qui passe sur deux lignes, ou une barre qui change de hauteur.
-    window.addEventListener("resize", placeTrail, { signal });
-  });
+    window.addEventListener("resize", placeTrail);
+  })();
 </script>
 
 <script>
-  import { enhance } from "../../lib/enhance";
   /**
    * Menu repliable sous 48rem. Ses liens sont une seconde liste, propre au
    * panneau : voir le balisage, plus haut.
    */
-  enhance((signal) => {
+  (() => {
     const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
     const menu = document.getElementById("nav-menu");
 
@@ -892,19 +820,16 @@ const switches = [
         iconClose?.classList.toggle("hidden", !open);
       };
 
-      // `{ signal }` même sur un élément : le header est persisté, ses nœuds
-      // survivent à la navigation et les écouteurs s'y accumuleraient.
       toggle.addEventListener(
         "click",
         () => {
           setOpen(!menu.hasAttribute("data-open"));
         },
-        { signal },
       );
 
       // Une ancre ne recharge pas la page : sans ça le menu resterait ouvert.
       for (const link of menu.querySelectorAll("a")) {
-        link.addEventListener("click", () => setOpen(false), { signal });
+        link.addEventListener("click", () => setOpen(false));
       }
 
       document.addEventListener(
@@ -915,7 +840,6 @@ const switches = [
             toggle.focus();
           }
         },
-        { signal },
       );
 
       // Repasser en grand écran laisserait sinon l'état « ouvert » derrière soi.
@@ -925,14 +849,12 @@ const switches = [
         (event) => {
           if (event.matches) setOpen(false);
         },
-        { signal },
       );
     }
-  });
+  })();
 </script>
 
 <script>
-  import { enhance } from "../../lib/enhance";
   import { activeSectionIndex, readingLine } from "../../lib/nav";
   /**
    * Surligne le lien de la dernière section dont le haut a franchi une ligne de
@@ -957,7 +879,7 @@ const switches = [
    * Chaque section a deux liens, un par liste (barre large et menu replié) : les
    * deux s'allument ensemble, et le menu s'ouvre déjà sur la bonne section.
    */
-  enhance((signal) => {
+  (() => {
     const links = [
       ...document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
     ];
@@ -1002,14 +924,13 @@ const switches = [
       };
 
       update();
-      window.addEventListener("scroll", update, { passive: true, signal });
-      window.addEventListener("resize", update, { signal });
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
     }
-  });
+  })();
 </script>
 
 <script>
-  import { enhance } from "../../lib/enhance";
   import { readingPosition } from "../../lib/lang-switch";
   import { wireGlyphToggle } from "../../lib/glyph";
   import { wireShineToggle } from "../../lib/shine";
@@ -1023,15 +944,15 @@ const switches = [
    * src/lib/shine.ts et src/lib/glyph.ts, où ils sont testés. Les réglages sont
    * posés avant le premier rendu par le script en ligne de BaseLayout.
    */
-  enhance((signal) => {
+  (() => {
     const theme = [...document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")];
     const shine = [...document.querySelectorAll<HTMLButtonElement>("[data-shine-toggle]")];
     const glyph = [...document.querySelectorAll<HTMLButtonElement>("[data-glyph-toggle]")];
 
-    wireThemeToggle(theme, document.documentElement, () => localStorage, signal, changerDeTheme);
-    wireShineToggle(shine, document.documentElement, () => localStorage, signal);
-    wireGlyphToggle(glyph, document.documentElement, () => localStorage, signal);
-  });
+    wireThemeToggle(theme, document.documentElement, () => localStorage, changerDeTheme);
+    wireShineToggle(shine, document.documentElement, () => localStorage);
+    wireGlyphToggle(glyph, document.documentElement, () => localStorage);
+  })();
 
   /**
    * Cale le panneau sous l'engrenage, bord droit contre bord droit.
@@ -1041,7 +962,7 @@ const switches = [
    * changer de taille. Le panneau le suit donc image par image, tant qu'il est
    * ouvert, et seulement alors.
    */
-  enhance((signal) => {
+  (() => {
     const gear = document.querySelector<HTMLElement>("[data-settings-toggle]");
     const panel = document.getElementById("settings-panel");
 
@@ -1085,7 +1006,6 @@ const switches = [
         expand(open);
         if (open) place();
       },
-      { signal },
     );
 
     // Sous 48rem, l'engrenage disparaît : le panneau ne resterait pas accroché à rien.
@@ -1094,13 +1014,11 @@ const switches = [
       (event) => {
         if (!event.matches && panel.matches(":popover-open")) panel.hidePopover();
       },
-      { signal },
     );
 
-    signal.addEventListener("abort", stop);
     expand(panel.matches(":popover-open"));
     if (panel.matches(":popover-open")) place();
-  });
+  })();
 
   /*
    * Changer de langue sans perdre sa place : voir src/lib/lang-switch.ts.
@@ -1110,7 +1028,7 @@ const switches = [
    * rendu. Notée avec son adresse : un clic qui n'aboutit pas (lien ouvert
    * dans un autre onglet) ne déplace pas la prochaine page visitée.
    */
-  enhance((signal) => {
+  (() => {
     const link = document.querySelector<HTMLAnchorElement>("[data-lang-switch]");
     if (!link) return;
 
@@ -1130,7 +1048,6 @@ const switches = [
           // Stockage refusé : la page d'arrivée s'ouvre en haut, comme un lien ordinaire.
         }
       },
-      { signal },
     );
-  });
+  })();
 </script>

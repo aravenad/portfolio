@@ -2,25 +2,13 @@ import type { Skill } from "../types";
 import { withFrenchSpacing } from "../lib/typography";
 
 /*
- * Langages et outils affichés en tuiles à côté du texte.
+ * Langages et outils en tuiles. `color`, la couleur de la marque, allume le
+ * logo au survol : elle doit tenir 3:1 sur la tuile (WCAG 1.4.11, vérifié par
+ * les tests), d'où quelques couleurs adaptées. `colorLight` remplace celles qui
+ * disparaîtraient en thème clair.
  *
- * `color` : couleur officielle de la marque, appliquée au logo au survol.
- * Plusieurs marques ont un hex officiel noir ou très sombre, illisible sur le
- * fond de la tuile : leur couleur est adaptée pour rester visible, ce qui est
- * signalé au cas par cas.
- *
- * Le seuil est celui de la WCAG 1.4.11 pour un objet graphique — 3:1 sur le
- * fond de la tuile, mesuré à #141415 — et il est vérifié par les tests. Une
- * couleur en dessous n'allume pas le logo au survol : elle l'efface.
- *
- * En thème clair, les logos gardent ces mêmes couleurs vives. Seule une marque
- * dont la couleur disparaîtrait sur la tuile claire en porte une autre,
- * `colorLight` : c'est le cas du blanc de GitHub et de Symfony, du jaune de
- * JavaScript et de Linux, du cyan de Tailwind CSS et du bleu clair de Flutter.
- *
- * Vingt tuiles, soit cinq rangées pleines sur la grille de quatre colonnes,
- * groupées par rangée : web, web et serveur, applications, données et système,
- * outils. Une tuile en plus ou en moins laisse une rangée à trous.
+ * Vingt tuiles, cinq rangées pleines de quatre : en ajouter ou en retirer une
+ * laisse une rangée à trous.
  */
 export const technicalSkills: Skill[] = [
   { label: "HTML", icon: "simple-icons:html5", color: "#E34F26" },

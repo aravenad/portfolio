@@ -66,8 +66,7 @@ const schema = breadcrumbSchema(
 
 {/*
   Le même fil, tel que la barre l'affiche une fois celui-ci défilé sous elle
-  (voir Header.astro). Le header persiste d'une page à l'autre et ne se rend
-  donc qu'une fois : c'est à chaque page de lui fournir son fil, qu'il recopie.
+  (voir Header.astro), qui le recopie.
 
   L'accueil n'y figure pas : le nom du site, juste avant, en tient lieu. Ni
   `<nav>` ni `aria-current` : le fil de la page reste le seul que les lecteurs

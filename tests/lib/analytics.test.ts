@@ -1,39 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  COUNT_DOMAIN,
-  COUNT_ENDPOINT,
-  SKIP_KEY,
-  countUrl,
-  externalReferrer,
-  isCounted,
-  saveCounted,
-  shouldCount,
-  type SkipStore,
-} from "../../src/lib/analytics";
+import { COUNT_DOMAIN, COUNT_ENDPOINT, countUrl, externalReferrer, shouldCount } from "../../src/lib/analytics";
 import { site } from "../../src/data/site";
 
-/** Un stockage en mémoire, à la place de `localStorage`. */
-function memoryStore(initial: Record<string, string> = {}): SkipStore & { data: Record<string, string> } {
-  const data = { ...initial };
-  return {
-    data,
-    getItem: (key) => data[key] ?? null,
-    setItem: (key, value) => {
-      data[key] = value;
-    },
-    removeItem: (key) => {
-      delete data[key];
-    },
-  };
-}
-
-/** Un stockage refusé, comme en navigation privée stricte. */
-const refused = (): SkipStore => {
-  throw new Error("SecurityError");
-};
-
-const visit = { hostname: COUNT_DOMAIN, domain: COUNT_DOMAIN, skip: null };
+const visit = { hostname: COUNT_DOMAIN, optedOut: false };
 
 describe("compteur d'audience", () => {
   it("compte sur le domaine du site, celui des mentions légales", () => {
@@ -50,7 +20,7 @@ describe("compteur d'audience", () => {
   });
 
   it("respecte le refus, Do Not Track et Global Privacy Control", () => {
-    expect(shouldCount({ ...visit, skip: "t" })).toBe(false);
+    expect(shouldCount({ ...visit, optedOut: true })).toBe(false);
     expect(shouldCount({ ...visit, doNotTrack: "1" })).toBe(false);
     expect(shouldCount({ ...visit, globalPrivacyControl: true })).toBe(false);
     // Do Not Track à « 0 » ou absent ne refuse rien.
@@ -84,13 +54,7 @@ describe("provenance", () => {
 describe("adresse de la page vue", () => {
   it("porte la page, son titre, la provenance et la largeur d'écran", () => {
     const url = new URL(
-      countUrl(COUNT_ENDPOINT, {
-        path: "/projects/",
-        title: "Projets & cie",
-        referrer: "https://example.com/",
-        width: 1440,
-        random: "0.42",
-      }),
+      countUrl({ path: "/projects/", title: "Projets & cie", referrer: "https://example.com/", width: 1440 }),
     );
 
     expect(`${url.origin}${url.pathname}`).toBe(COUNT_ENDPOINT);
@@ -99,32 +63,7 @@ describe("adresse de la page vue", () => {
       t: "Projets & cie",
       r: "https://example.com/",
       s: "1440",
-      rnd: "0.42",
+      rnd: url.searchParams.get("rnd"),
     });
-  });
-});
-
-describe("refus d'être compté", () => {
-  it("compte par défaut, et plus après un refus", () => {
-    const store = memoryStore();
-    expect(isCounted(() => store)).toBe(true);
-
-    expect(saveCounted(() => store, false)).toBe(false);
-    expect(store.data[SKIP_KEY]).toBe("t");
-    expect(isCounted(() => store)).toBe(false);
-
-    expect(saveCounted(() => store, true)).toBe(true);
-    expect(store.data).not.toHaveProperty(SKIP_KEY);
-    expect(isCounted(() => store)).toBe(true);
-  });
-
-  it("garde la clé de GoatCounter, posée aussi depuis son tableau de bord", () => {
-    expect(SKIP_KEY).toBe("skipgc");
-    expect(isCounted(() => memoryStore({ skipgc: "t" }))).toBe(false);
-  });
-
-  it("reste sur « compté » quand le stockage refuse", () => {
-    expect(isCounted(refused)).toBe(true);
-    expect(saveCounted(refused, false)).toBe(true);
   });
 });

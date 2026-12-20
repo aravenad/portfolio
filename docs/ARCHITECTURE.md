@@ -14,9 +14,9 @@ justifie : ce document n'en donne que la carte.
   vivent dans `src/data/` et `src/content/`. Les modifier ne demande pas de
   toucher aux composants.
 - **Le moins de JavaScript possible.** La trame de glyphes du fond et
-  quelques comportements : environ 26 Ko pour tout le site,
-  13 Ko compressé (`npm run budget` donne le chiffre à jour). Sans JavaScript,
-  tout le contenu reste lisible et tous les liens fonctionnent.
+  quelques comportements : environ 17 Ko de fichiers pour tout le site, 8 Ko
+  compressé, plus de petits scripts en ligne (`npm run budget` donne le
+  chiffre à jour). Sans JavaScript, tout le contenu reste lisible et tous les liens fonctionnent.
 - **Toute décision est testable hors navigateur.** Les scripts des composants
   mesurent le DOM et appliquent un résultat ; la règle qui décide est dans
   `src/lib/`, en TypeScript pur, et testée.
@@ -135,9 +135,8 @@ La version anglaise a les mêmes routes, préfixées par `/en` :
 **Navigation.** Chaque page est un vrai document, sans routeur : le
 navigateur enchaîne les pages dans un fondu natif (`@view-transition`, déclaré
 en ligne dans `BaseLayout.astro` ; sans ce support, comme dans Firefox, la
-page change simplement). Le `<script>` d'un composant s'exécute donc une fois par page ;
-il passe par `enhance()` (`src/lib/enhance.ts`), qui fournit l'`AbortSignal`
-qu'attendent les fonctions de câblage de `src/lib/`. Un script en ligne du
+page change simplement). Le `<script>` d'un composant s'exécute donc une fois
+par page, sans écouteur à détacher. Un script en ligne du
 `<head>` note si l'on vient d'une autre page du site (`data-from-site`) : le
 header et le footer ne rejouent alors pas leur entrée.
 
@@ -161,7 +160,8 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 page, BaseLayout demande lui-même l'image de 1 pixel de son API `/count`
 (adresse, titre, provenance externe sans ses paramètres, largeur d'écran). Rien ne part hors de
 `damien-aravena.fr` (dev, aperçu, tests), sous Do Not Track ou Global Privacy
-Control, ni après un refus (`localStorage`, clé `skipgc`, celle de GoatCounter).
+Control, ni après un refus, posé par l'interrupteur des mentions légales
+(`localStorage`, clé `skipgc`, celle de GoatCounter).
 Le code du compte est dans `COUNT_ENDPOINT` (`src/lib/analytics.ts`).
 Les mentions légales en donnent ce que demande l'article 13 du RGPD : base
 légale, destinataire, hébergement dans l'UE, conservation de 25 mois au plus.
@@ -171,9 +171,9 @@ permettant aucun en-tête HTTP (donc pas de `frame-ancestors`). BaseLayout n'en
 pose que la base ; une fois le site construit, l'intégration
 `contentSecurityPolicy` d'`astro.config.mjs` la remplace dans chaque page par
 la politique complète (`src/lib/csp.ts`) : tout vient du site, les scripts en
-ligne sont autorisés un par un par leur empreinte SHA-256, et les images
-acceptent en plus le pixel de GoatCounter. La même politique pour tout le site,
-qui réunit les empreintes de toutes les pages. Les styles
+ligne de toutes les pages sont autorisés par leur empreinte SHA-256, et les
+images acceptent en plus le pixel de GoatCounter. (La CSP intégrée d'Astro ne
+hache pas les scripts `is:inline`.) Les styles
 gardent `'unsafe-inline'`, que des centaines d'attributs `style` réclament.
 `astro dev` n'a que la base : Vite y injecte ses propres scripts.
 `e2e/build.spec.ts` contrôle la directive des scripts dans le HTML produit.
@@ -228,8 +228,8 @@ titre de l'accueil entre mot par mot, du flou au net (`.blur-word`), en CSS
 seul ; le reste du gabarit monte en fondu (`.page-enter`).
 
 **Trame de glyphes.** `ui/GlyphField.astro` recompose la matière en glyphes
-ASCII (rampe ` ·:+×xX#`, tramage de Bayer 4×4, IBM Plex Mono) sur un canvas
-persistant d'une page à l'autre. Elle lit une copie réduite de la matière
+ASCII (rampe ` ·:+×xX#`, tramage de Bayer 4×4, IBM Plex Mono) sur un canvas.
+Elle lit une copie réduite de la matière
 (`chrome-glyph.webp`, 480 px, 51 Ko, préchargée) : la photo pleine taille de
 `body::before` n'est dessinée, donc téléchargée, que sans script (`html` sans
 `data-glyph`).
@@ -320,11 +320,11 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 | **Ajouter une section à l'accueil** | Un composant dans `sections/` basé sur `ui/Section.astro` avec un `id`, ses textes dans `ui.ts`, placé dans `components/pages/Home.astro`. Pour un lien dans la barre : l'ajouter dans `navLinks` et `navLinksEn` (`src/data/site.ts`), dans l'ordre des sections, avec l'`id` dans `sections`. |
 | **Ajouter une page** | Son contenu dans `components/pages/`, enveloppé dans `BaseLayout`, liens via `localizedUrl()` ; puis un fichier qui le rend dans `src/pages/` et un dans `src/pages/en/`. Ajouter un test dans `tests/pages/`. |
 | **Ajouter une langue** | L'ajouter à `languages` (`src/lib/i18n.ts`), lui donner un dictionnaire dans `ui.ts`, ses contenus (`…De`…), une collection dans `content.config.ts`, et ses fichiers dans `src/pages/<code>/`. Le sélecteur du header, prévu pour deux langues, devient alors une liste. |
-| **Ajouter un comportement JS** | Placer la règle dans `src/lib/` et la tester avec Vitest. La relier au composant via `enhance((signal) => …)`. Pour une interaction critique, compléter le parcours correspondant dans `e2e/`. |
+| **Ajouter un comportement JS** | Placer la règle dans `src/lib/` et la tester avec Vitest. L'appeler depuis le `<script>` du composant. Pour une interaction critique, compléter le parcours correspondant dans `e2e/`. |
 | **Changer une couleur** | `--color-accent` dans `@theme` (`global.css`) pour le sombre, et dans le bloc `:root[data-theme="light"]` pour le clair, qui redéfinit aussi l'échelle `zinc`. Les autres teintes du sombre sont les gris `zinc` de Tailwind, sauf `zinc-500`, redéfini dans `@theme` ; un gris de texte sous 4,5:1 fait échouer les tests. |
 | **Refaire l'image d'aperçu** | Modifier `tools/og.html`, la rendre (commande ci-dessous) sous un **nouveau nom** (`og-v7.jpg`), puis pointer `ogImage` dessus dans `BaseLayout` et supprimer l'ancien fichier. LinkedIn garde en cache l'aperçu d'une URL : seul un nouveau nom le fait changer. |
 | **Retoucher le fondu du fond** | Modifier `tools/chrome-fade/chrome-fade.svg`, puis `node tools/chrome-fade/render.mjs` (détails dans son README). |
-| **Charger une ressource d'un autre site** | Ajouter son origine à la directive qui la concerne dans `sitePolicy()` (`src/lib/csp.ts`), avec son test. Un script en ligne n'a besoin de rien : le build calcule son empreinte. |
+| **Charger une ressource d'un autre site** | Ajouter son origine à la directive qui la concerne dans `sitePolicy()` (`src/lib/csp.ts`). Un script en ligne n'a besoin de rien : le build calcule son empreinte. |
 | **Changer de domaine** | Mettre à jour `site` dans `astro.config.mjs`, `SITE_ORIGIN` dans `tests/helpers/render.ts` et l’origine de `e2e/build.spec.ts`, le domaine personnalisé dans les réglages Pages du dépôt, puis les DNS chez le registraire (Infomaniak). Pour revenir sur `aravenad.github.io/portfolio`, remettre aussi `base: '/portfolio'` et le préfixe `/portfolio/` dans `e2e/` et `playwright.config.ts`. |
 
 ### Illustrations et logos

@@ -6,28 +6,14 @@ const datesFr = internshipDates("fr");
 const datesEn = internshipDates("en");
 
 /**
- * Logos : `icon` pour les marques présentes dans simple-icons, sinon `initials`.
- * Pour un vrai logo (entreprise, université, lycée), déposer le fichier dans
- * `public/logos/` et renseigner `logo: "/logos/mon-fichier.svg"`.
+ * Logos : `icon` pour une marque de simple-icons, sinon `initials`, ou un
+ * fichier de `public/logos/` (`logo: "/logos/x.svg"`).
  *
- * Format des périodes, à respecter pour toute nouvelle entrée :
- *
- * - « Mois AAAA » pour une date unique, « Mois AAAA – mois AAAA » pour un
- *   intervalle. Toujours au mois, y compris les diplômes : une précision qui
- *   varie d'une ligne à l'autre se lit comme une négligence.
- * - Tiret demi-cadratin (–, U+2013) entouré d'espaces normales : c'est là que
- *   la ligne doit se couper si elle est trop longue. Jamais de trait d'union.
- * - Espace insécable (U+00A0) entre le mois et l'année, pour qu'un « 2026 » ne
- *   se retrouve jamais seul sur une deuxième ligne. Elle ne se voit pas dans
- *   l'éditeur : copier celle d'une entrée existante.
- * - Capitale au premier mois seulement : il ouvre le libellé. Les suivants
- *   restent en minuscule, comme le veut le français.
- * - L'année n'est répétée que si elle change : « Mai – juin 2026 », mais
- *   « Septembre 2025 – janvier 2026 ».
- *
- * ⚠️ La capitalisation ne se voit pas à l'écran : CareerItem rend les périodes
- * en `uppercase`. Elle n'en compte pas moins — c'est la donnée, et elle
- * redeviendrait visible le jour où ce style changerait.
+ * Périodes : « Mois AAAA » ou « Mois AAAA – mois AAAA », toujours au mois. Tiret
+ * demi-cadratin entouré d'espaces, espace insécable entre mois et année (copier
+ * celle d'une entrée existante), capitale au premier mois seulement, année
+ * répétée seulement si elle change (« Mai – juin 2026 »). CareerItem les rend
+ * en capitales, mais la donnée reste écrite correctement.
  */
 export const experiences: CareerEntry[] = withFrenchSpacing([
   {

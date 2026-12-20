@@ -519,7 +519,6 @@ export function wireGlyphToggle(
   buttons: readonly MotionButton[],
   root: MotionRoot,
   getStore: () => MotionStore,
-  signal: AbortSignal,
 ): void {
-  wireMotionToggle(buttons, root, GLYPH_KEY, getStore, signal);
+  wireMotionToggle(buttons, root, GLYPH_KEY, getStore);
 }

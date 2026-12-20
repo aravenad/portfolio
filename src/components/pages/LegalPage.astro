@@ -147,28 +147,20 @@ const link = "text-zinc-200 underline decoration-zinc-600 underline-offset-4 tra
 </BaseLayout>
 
 <script>
-  /*
-   * L'interrupteur de la mesure d'audience : activé tant que le visiteur n'a
-   * pas refusé. Le refus se garde sous la clé de GoatCounter (`skipgc`), que
-   * le compteur de BaseLayout lit avant chaque page vue.
-   */
-  import { enhance } from "../../lib/enhance";
-  import { isCounted, saveCounted } from "../../lib/analytics";
+  // L'interrupteur de la mesure d'audience : activé tant que le visiteur n'a pas refusé.
+  import { hasOptedOut, setOptedOut } from "../../lib/analytics";
 
-  enhance((signal) => {
+  (() => {
     const box = document.querySelector<HTMLElement>("[data-count-box]");
     const button = box?.querySelector<HTMLButtonElement>("[data-count-toggle]");
     if (!box || !button) return;
 
-    const store = () => localStorage;
-    const show = (counted: boolean) => button.setAttribute("aria-pressed", String(counted));
-
-    show(isCounted(store));
+    const show = () => button.setAttribute("aria-pressed", String(!hasOptedOut()));
+    show();
     box.hidden = false;
-    button.addEventListener(
-      "click",
-      () => show(saveCounted(store, button.getAttribute("aria-pressed") !== "true")),
-      { signal },
-    );
-  });
+    button.addEventListener("click", () => {
+      setOptedOut(!hasOptedOut());
+      show();
+    });
+  })();
 </script>

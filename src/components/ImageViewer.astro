@@ -105,10 +105,9 @@ const t = useTranslations(getLang(Astro.url.pathname));
 </style>
 
 <script>
-  import { enhance } from "../lib/enhance";
   import { enhanceFigures, wireViewer } from "../lib/viewer";
 
-  enhance((signal) => {
+  (() => {
     const dialog = document.querySelector<HTMLDialogElement>("[data-viewer]");
     const images = document.querySelectorAll<HTMLImageElement>(".prose figure > img");
     if (!dialog || images.length === 0) return;
@@ -121,7 +120,6 @@ const t = useTranslations(getLang(Astro.url.pathname));
         close: dialog.querySelector<HTMLButtonElement>("[data-viewer-close]")!,
       },
       enhanceFigures(images, dialog.dataset.viewerOpen ?? ""),
-      signal,
     );
-  });
+  })();
 </script>

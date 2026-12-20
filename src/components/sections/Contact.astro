@@ -16,17 +16,10 @@ const t = useTranslations(lang);
 const cv = publicCv(lang);
 
 /*
- * Deux actions, puis deux profils. L'e-mail et le CV gardent des boutons à
- * libellé (l'e-mail suivi du bouton qui copie l'adresse, pour qui n'a pas de
- * client mail) : ce sont eux qu'un recruteur vient chercher. LinkedIn et GitHub
- * passent en icônes, que tout le monde reconnaît : quatre boutons à libellé
- * alourdissaient la ligne. Leur nom reste dans `aria-label`, et dans `title`
- * pour qui survole.
- *
- * Comme les tuiles de compétences, leur logo est tramé en glyphes et prend la
- * couleur de sa marque au survol. En sombre, le bleu du mode sombre de LinkedIn
- * et le blanc de GitHub : en glyphes, le bleu officiel éteignait le « in ». En
- * clair, leurs couleurs officielles (comme GitHub dans data/skills.ts).
+ * L'e-mail et le CV gardent des boutons à libellé, ce qu'un recruteur vient
+ * chercher ; LinkedIn et GitHub passent en icônes, nommées par `aria-label`.
+ * En sombre, le bleu du mode sombre de LinkedIn : en glyphes, l'officiel
+ * éteignait le « in ».
  */
 const profiles = [
   {

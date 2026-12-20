@@ -89,8 +89,7 @@ describe("wireDemo", () => {
       status: root.querySelector("[data-demo-status]") as HTMLElement,
     };
     const win = new EventTarget();
-    const controller = new AbortController();
-    wireDemo(parts, win as Window, controller.signal, options);
+    wireDemo(parts, win as Window, options);
 
     // linkedom n'a pas de `MouseEvent` : son `Event` porte les champs que le câblage lit.
     const click = (init: MouseEventInit = {}) => {
@@ -114,7 +113,7 @@ describe("wireDemo", () => {
       return iframe;
     };
 
-    return { ...parts, controller, click, end, frame, post, open };
+    return { ...parts, click, end, frame, post, open };
   }
 
   beforeEach(() => {
@@ -234,16 +233,6 @@ describe("wireDemo", () => {
     demo.open();
     demo.post({ v: 1, type: "ab:ready" }, {});
     demo.post({ v: 1, type: "inconnu" });
-    expect(demo.root.dataset.state).toBe("loading");
-  });
-
-  it("oublie le délai et les messages quand on quitte la page", () => {
-    const demo = setup();
-    demo.open();
-    demo.controller.abort();
-    vi.advanceTimersByTime(DEMO_READY_TIMEOUT);
-    demo.post({ v: 1, type: "ab:ready" });
-
     expect(demo.root.dataset.state).toBe("loading");
   });
 });

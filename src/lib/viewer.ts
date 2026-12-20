@@ -42,13 +42,10 @@ export interface ViewerParts {
  * Câble la visionneuse : chaque bouton y montre son image, en grand, avec la
  * légende de sa figure. Le bouton de fermeture, Échap ou un clic à côté de
  * l'image la referment.
- *
- * ⚠️ Tous les écouteurs portent le `signal` d'`enhance`.
  */
 export function wireViewer(
   { dialog, image, caption, close }: ViewerParts,
   triggers: HTMLButtonElement[],
-  signal: AbortSignal,
 ): void {
   for (const trigger of triggers) {
     trigger.addEventListener(
@@ -65,11 +62,10 @@ export function wireViewer(
         caption.textContent = trigger.closest("figure")?.querySelector("figcaption")?.textContent ?? "";
         dialog.showModal();
       },
-      { signal },
     );
   }
 
-  close.addEventListener("click", () => dialog.close(), { signal });
+  close.addEventListener("click", () => dialog.close());
 
   // Un clic hors de l'image et de la légende : sur le voile ou le vide autour.
   dialog.addEventListener(
@@ -78,6 +74,5 @@ export function wireViewer(
       const target = event.target as Element;
       if (target !== image && !caption.contains(target)) dialog.close();
     },
-    { signal },
   );
 }

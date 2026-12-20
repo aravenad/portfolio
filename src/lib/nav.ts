@@ -13,19 +13,9 @@ export function normalizePath(path: string): string {
 }
 
 /**
- * Valeur d'`aria-current` d'un lien de navigation, ou `undefined`.
- *
- * « page » pour la page elle-même. « true » — « l'élément courant d'un
- * ensemble », sans en préciser la nature — pour la rubrique dont on consulte
- * une sous-page : la fiche d'un projet, ou la deuxième page de la liste. Sans
- * cela, « Projets » s'éteignait dès qu'on ouvrait un projet.
- *
- * Les liens à ancre ne peuvent jamais être des parents : « /#skills » suivi
- * d'une barre ne préfixe aucun chemin.
- *
- * Le rendu serveur l'appelle pour le premier écran, le script du header après
- * chaque navigation client — le header persiste, son `aria-current` resterait
- * sinon figé sur la page d'arrivée.
+ * Valeur d'`aria-current` d'un lien de navigation : « page » pour la page
+ * elle-même, « true » pour la rubrique d'une sous-page (la fiche d'un projet
+ * allume « Projets »). Un lien à ancre n'est jamais parent.
  */
 export function ariaCurrentFor(
   href: string,

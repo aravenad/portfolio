@@ -34,7 +34,7 @@ function wire(initial?: string) {
   const root = { dataset: initial ? { theme: initial } : {} } as { dataset: DOMStringMap };
   const store = fakeStore();
 
-  wireThemeToggle([button] as never, root, () => store, new AbortController().signal);
+  wireThemeToggle([button] as never, root, () => store);
 
   return { button, root, store };
 }
@@ -91,23 +91,12 @@ describe("wireThemeToggle", () => {
     expect(store.values.get("theme")).toBe("dark");
   });
 
-  it("pose son écouteur avec le signal de la page", () => {
-    // Sans le signal, l'écouteur survivrait à la navigation et s'accumulerait.
-    const button = fakeButton();
-    const spy = vi.spyOn(button, "addEventListener");
-    const { signal } = new AbortController();
-
-    wireThemeToggle([button] as never, { dataset: {} } as never, () => fakeStore(), signal);
-
-    expect(spy).toHaveBeenCalledWith("click", expect.any(Function), { signal });
-  });
-
   it("garde le panneau et le menu replié d'accord", () => {
     const panel = fakeButton();
     const menu = fakeButton();
     const root = { dataset: {} } as { dataset: DOMStringMap };
 
-    wireThemeToggle([panel, menu] as never, root, () => fakeStore(), new AbortController().signal);
+    wireThemeToggle([panel, menu] as never, root, () => fakeStore());
     menu.click();
 
     expect(root.dataset.theme).toBe("light");
@@ -122,7 +111,7 @@ describe("wireThemeToggle, avec une transition", () => {
     const root = { dataset: {} } as { dataset: DOMStringMap };
     const seen: (string | undefined)[] = [];
 
-    wireThemeToggle([button] as never, root, () => fakeStore(), new AbortController().signal, (update) => {
+    wireThemeToggle([button] as never, root, () => fakeStore(), (update) => {
       seen.push(root.dataset.theme);
       update();
       seen.push(root.dataset.theme);
@@ -142,7 +131,6 @@ describe("wireThemeToggle, avec une transition", () => {
       [panel, menu],
       { dataset: {} } as never,
       () => fakeStore(),
-      new AbortController().signal,
       (update, button) => {
         from.push(button);
         update();

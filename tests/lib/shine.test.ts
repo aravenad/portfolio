@@ -28,7 +28,7 @@ function wire(initial?: string) {
   const root = { dataset: initial ? { shine: initial } : {} } as { dataset: DOMStringMap };
   const store = fakeStore();
 
-  wireShineToggle([button] as never, root, () => store, new AbortController().signal);
+  wireShineToggle([button] as never, root, () => store);
 
   return { button, root, store };
 }
@@ -98,7 +98,7 @@ describe("wireShineToggle", () => {
     const menu = fakeButton();
     const root = { dataset: { shine: "on" } } as { dataset: DOMStringMap };
 
-    wireShineToggle([panel, menu] as never, root, () => fakeStore(), new AbortController().signal);
+    wireShineToggle([panel, menu] as never, root, () => fakeStore());
     menu.click();
 
     expect(root.dataset.shine).toBe("off");

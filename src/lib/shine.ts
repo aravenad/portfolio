@@ -66,7 +66,6 @@ export function wireMotionToggle(
   root: MotionRoot,
   setting: MotionSetting,
   getStore: () => MotionStore,
-  signal: AbortSignal,
 ): void {
   const current = (): Shine => (root.dataset[setting] === "off" ? "off" : "on");
 
@@ -85,7 +84,6 @@ export function wireMotionToggle(
         apply(next);
         saveMotion(getStore, setting, next);
       },
-      { signal },
     );
   }
 }
@@ -95,7 +93,6 @@ export function wireShineToggle(
   buttons: readonly MotionButton[],
   root: MotionRoot,
   getStore: () => MotionStore,
-  signal: AbortSignal,
 ): void {
-  wireMotionToggle(buttons, root, SHINE_KEY, getStore, signal);
+  wireMotionToggle(buttons, root, SHINE_KEY, getStore);
 }
