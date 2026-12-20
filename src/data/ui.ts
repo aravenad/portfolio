@@ -56,7 +56,6 @@ const fr = {
     settings: "Réglages d'affichage",
     settingsTitle: "Affichage",
     lightTheme: "Thème clair",
-    animateTitles: "Animer les titres",
     animateBackground: "Animer le fond",
     /**
      * Lien vers l'autre langue : texte court, nom complet pour les lecteurs
@@ -250,7 +249,7 @@ const fr = {
       title: "Données personnelles",
       paragraphs: [
         "Ce site ne dépose aucun cookie et ne charge aucun script tiers : polices et images sont servies par le site lui-même.",
-        "Votre navigateur garde quelques réglages, qui n'en sortent jamais : vos choix du thème, de l'animation des titres et de celle du fond, votre refus d'être compté si vous l'avez exprimé, ainsi que votre progression et vos réglages dans la démo d'Arrow Block si vous y jouez (stockage local), pour les retrouver à la visite suivante. Quand vous changez de langue, votre position dans la page y est aussi notée le temps d'arriver sur l'autre version, puis effacée.",
+        "Votre navigateur garde quelques réglages, qui n'en sortent jamais : vos choix du thème et de l'animation du fond, votre refus d'être compté si vous l'avez exprimé, ainsi que votre progression et vos réglages dans la démo d'Arrow Block si vous y jouez (stockage local), pour les retrouver à la visite suivante. Quand vous changez de langue, votre position dans la page y est aussi notée le temps d'arriver sur l'autre version, puis effacée.",
         "Les e-mails envoyés à l'éditeur ne servent qu'à vous répondre et sont supprimés une fois l'échange terminé.",
         "Le responsable de ces traitements est l'éditeur. Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, de limitation et d'opposition (articles 15 à 21 du RGPD) en lui écrivant à la même adresse, et adresser une réclamation à la CNIL (cnil.fr).",
       ],
@@ -316,9 +315,9 @@ const fr = {
     display: {
       title: "Réglages d'affichage",
       settings:
-        "Le bouton en forme d'engrenage, en haut de chaque page, propose le thème clair et l'arrêt des animations : le reflet des titres et la trame du fond. Sur un écran étroit, ces réglages se trouvent en bas du menu.",
+        "Le bouton en forme d'engrenage, en haut de chaque page, propose le thème clair et l'arrêt de l'animation de la trame du fond. Sur un écran étroit, ces réglages se trouvent en bas du menu.",
       motion:
-        "Si votre système demande de réduire les animations, le site s'en passe : apparitions, défilements doux, reflet des titres et trame du fond compris.",
+        "Si votre système demande de réduire les animations, le site s'en passe : apparitions, défilements doux et trame du fond compris.",
     },
     contact: {
       title: "Retour d'information et contact",
@@ -388,7 +387,6 @@ const en = {
     settings: "Display settings",
     settingsTitle: "Display",
     lightTheme: "Light theme",
-    animateTitles: "Animate titles",
     animateBackground: "Animate background",
     otherLang: { short: "FR", label: "FR, version française" },
   },
@@ -568,7 +566,7 @@ const en = {
       title: "Personal data",
       paragraphs: [
         "This site sets no cookies and loads no third-party scripts: fonts and images are served by the site itself.",
-        "Your browser keeps a few settings, which never leave it: your choices of theme, title animation and background animation, your refusal to be counted if you gave it, plus your progress and settings in the Arrow Block demo if you play it (local storage), so they are there on your next visit. When you switch languages, your place on the page is also noted there just long enough to reach the other version, then erased.",
+        "Your browser keeps a few settings, which never leave it: your choices of theme and background animation, your refusal to be counted if you gave it, plus your progress and settings in the Arrow Block demo if you play it (local storage), so they are there on your next visit. When you switch languages, your place on the page is also noted there just long enough to reach the other version, then erased.",
         "Emails sent to the publisher are only used to reply to you and are deleted once the exchange is over.",
         "The controller of this processing is the publisher. You can exercise your rights of access, rectification, erasure, restriction and objection (articles 15 to 21 of the GDPR) by writing to him at the same address, and lodge a complaint with the CNIL, the French data protection authority (cnil.fr).",
       ],
@@ -629,9 +627,9 @@ const en = {
     display: {
       title: "Display settings",
       settings:
-        "The gear button at the top of every page offers a light theme and a way to stop the animations: the title shine and the background pattern. On a narrow screen, these settings sit at the bottom of the menu.",
+        "The gear button at the top of every page offers a light theme and a way to stop the background pattern animation. On a narrow screen, these settings sit at the bottom of the menu.",
       motion:
-        "If your system asks for reduced motion, the site does without it: reveal effects, smooth scrolling, the title shine and the background pattern included.",
+        "If your system asks for reduced motion, the site does without it: reveal effects, smooth scrolling and the background pattern included.",
     },
     contact: {
       title: "Feedback and contact",

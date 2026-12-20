@@ -3,25 +3,18 @@
  * La matière du fond, recomposée en glyphes (src/lib/glyph.ts), et le moteur
  * qui trame aussi les couvertures de projet.
  *
- * Trois surfaces, une même boucle à 12 images par seconde :
+ * Le fond, en haut de chaque page, anime un reflet qui traverse la matière, à
+ * 12 images par seconde, jusqu'à ce que l'interrupteur « Animer le fond »
+ * (`<html data-glyph>`) le fige. Les autres surfaces sont figées :
  *
- * - le fond, en haut de chaque page, anime en continu un reflet qui traverse
- *   la matière ;
- * - ses échos plus bas dans la page et dans le halo du pied de page
- *   (`[data-glyph-echo]`, GlyphEchoes.astro) font de même ;
- * - chaque couverture de carte (`[data-glyph-cover]`, ProjectCover.astro) est
- *   figée, et s'anime le temps du survol ou du focus de sa carte ;
- * - chaque logo (`[data-glyph-logo]`, GlyphLogo.astro : compétences, profils
- *   du contact) aussi, au survol de son hôte `[data-glyph-hote]`, dont il prend
- *   les couleurs de marque. Sa source n'est pas la matière mais son propre SVG,
- *   rendu à un pixel par cellule ;
- * - chaque bouton (`[data-glyph-bouton]`, Button.astro) cache un fragment de
- *   la matière, qui n'apparaît qu'au survol ou au focus, balayé d'un reflet
- *   deux fois plus vif que celui des couvertures.
+ * - les couvertures de carte (`[data-glyph-cover]`, ProjectCover.astro) ;
+ * - les logos (`[data-glyph-logo]`, GlyphLogo.astro), tramés depuis leur SVG,
+ *   qui prennent les couleurs de leur marque au survol de leur hôte
+ *   `[data-glyph-hote]` ;
+ * - les boutons (`[data-glyph-bouton]`, Button.astro), dont le fragment de
+ *   matière n'apparaît qu'au survol ou au focus.
  *
- * Tout s'arrête avec l'interrupteur « Animer le fond » (`<html data-glyph>`) :
- * chaque surface repasse alors sur une image figée. Une surface hors de
- * l'écran, ou un onglet caché, ne coûte rien.
+ * Une surface hors de l'écran, ou un onglet caché, ne coûte rien.
  *
  * La trame lit une copie réduite de la matière (chrome-glyph.webp, 480 px de
  * large, une cinquantaine de Ko) : un pixel par cellule lui suffit. La photo
@@ -42,7 +35,6 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
 
 <script>
   import {
-    BALAYAGE,
     type Cadre,
     NIVEAUX_BOUTON,
     NIVEAUX_MATIERE,
@@ -83,10 +75,8 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     source: () => Promise<HTMLImageElement | null>;
     cadre: (largeur: number, hauteur: number) => Cadre;
     niveaux: Niveaux;
-    /** S'anime-t-elle en ce moment, réglage mis à part ? */
-    anime: () => boolean;
-    /** Son horloge, en secondes. */
-    temps: (maintenant: number) => number;
+    /** S'anime-t-elle, réglage permettant ? Le fond seul. */
+    anime: boolean;
     /** Un logo : sa source est lue entière, et il a les couleurs de sa marque. */
     logo?: {
       couleurs: () => string[];
@@ -127,6 +117,8 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
   const police = document.fonts?.load(`500 16px ${POLICE}`).catch(() => []) ?? Promise.resolve([]);
 
   const animationVoulue = () => root.dataset.glyph === "on";
+  /** L'horloge du reflet, en secondes. */
+  const temps = (maintenant: number) => (maintenant - debut) / 1000;
 
   /** Les couleurs de la palette, lues une fois par thème. */
   let palette: string[] | undefined;
@@ -306,11 +298,11 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
    */
   async function premierePeinture(toile: Toile, depart: number) {
     const etat = toile.etat!;
-    const enMouvement = animationVoulue() && toile.anime();
+    const enMouvement = animationVoulue() && toile.anime;
     const marque = toile.logo?.marque() ?? false;
-    const temps = enMouvement ? toile.temps(performance.now()) : null;
-    if ("encre" in etat.champ) trameLogo(etat.champ, etat.codes, temps, marque);
-    else trame(etat.champ, etat.codes, temps, toile.niveaux);
+    const instant = enMouvement ? temps(performance.now()) : null;
+    if ("encre" in etat.champ) trameLogo(etat.champ, etat.codes, marque);
+    else trame(etat.champ, etat.codes, instant, toile.niveaux);
     etat.fige = !enMouvement;
     etat.marque = marque;
 
@@ -347,15 +339,14 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     const etat = toile.etat;
     if (!etat || etat.enCours) return;
 
-    const anime = animationVoulue() && toile.anime();
-    // Un logo change de couleurs au survol, même quand rien ne s'anime.
+    const anime = animationVoulue() && toile.anime;
+    // Un logo change de couleurs au survol.
     const marque = toile.logo?.marque() ?? false;
     // Figée, une surface n'est peinte qu'une fois.
     if (!anime && etat.fige && marque === etat.marque) return;
 
-    const temps = anime ? toile.temps(maintenant) : null;
-    if ("encre" in etat.champ) trameLogo(etat.champ, etat.codes, temps, marque);
-    else trame(etat.champ, etat.codes, temps, toile.niveaux);
+    if ("encre" in etat.champ) trameLogo(etat.champ, etat.codes, marque);
+    else trame(etat.champ, etat.codes, anime ? temps(maintenant) : null, toile.niveaux);
     peindre(etat.contexte, etat.tuiles, etat.codes, etat.avant, etat.colonnes, etat.pixels);
     etat.fige = !anime;
     etat.marque = marque;
@@ -444,59 +435,24 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
       source: () => chargerMatiere(src),
       cadre: (largeur, hauteur) =>
         cadrageFond(largeur, hauteur, parseFloat(getComputedStyle(root).fontSize) || 16),
-      anime: () => true,
-      temps: (maintenant) => (maintenant - debut) / 1000,
+      anime: true,
       visible: true,
     };
   }
 
-  /*
-   * Survolée, une surface lance un reflet plus vif que celui du fond (trois
-   * fois par défaut). Quittée, elle le laisse finir sa traversée avant de se
-   * figer : un reflet coupé net au milieu se verrait comme un saut.
-   */
-  function refletAuSurvol(cible: HTMLElement, acceleration = 3) {
-    let depart: number | undefined;
-    let sortie = false;
-    let survolee = false;
-    const temps = (maintenant: number) => ((maintenant - (depart ?? maintenant)) / 1000) * acceleration;
-
-    const entrer = () => {
-      depart ??= performance.now();
-      sortie = false;
-      survolee = true;
-    };
-    const sortir = () => {
-      sortie = true;
-      survolee = false;
-    };
-
-    for (const type of ["pointerenter", "focusin"]) cible.addEventListener(type, entrer);
-    for (const type of ["pointerleave", "focusout"]) cible.addEventListener(type, sortir);
-
-    return {
-      anime: () => {
-        if (depart === undefined) return false;
-        // Le reflet est sorti de la surface : elle peut se figer.
-        if (sortie && (temps(performance.now()) % BALAYAGE) / BALAYAGE > 0.95) {
-          depart = undefined;
-          sortie = false;
-          return false;
-        }
-        return true;
-      },
-      temps,
-      survolee: () => survolee,
-    };
+  /** Suit le survol ou le focus d'un hôte de logo. */
+  function survol(cible: HTMLElement) {
+    let dessus = false;
+    for (const type of ["pointerenter", "focusin"]) cible.addEventListener(type, () => (dessus = true));
+    for (const type of ["pointerleave", "focusout"]) cible.addEventListener(type, () => (dessus = false));
+    return () => dessus;
   }
 
   function surfaceDeCouverture(canvas: HTMLCanvasElement, src: string): Toile {
     const couverture = canvas.parentElement!;
-    const carte = couverture.closest<HTMLElement>(".group") ?? couverture;
     const style = getComputedStyle(couverture);
     const x = fraction(style.getPropertyValue("--cover-x"));
     const y = fraction(style.getPropertyValue("--cover-y"));
-    const { anime, temps } = refletAuSurvol(carte);
 
     return {
       canvas,
@@ -504,19 +460,13 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
       niveaux: NIVEAUX_MATIERE,
       source: () => chargerMatiere(src),
       cadre: (largeur, hauteur) => cadrageCouverture(largeur, hauteur, x, y),
-      anime,
-      temps,
+      anime: false,
       visible: true,
     };
   }
 
-  /*
-   * Un bouton : la matière, comme une couverture, mais en cellules plus fines
-   * et cadrée d'un bouton à l'autre sur un autre pli. Son reflet traverse en
-   * une seconde et demie : un survol de bouton est bref.
-   */
+  /** Un bouton : la matière en cellules plus fines, sur un autre pli à chaque bouton. */
   function surfaceDeBouton(canvas: HTMLCanvasElement, src: string, rang: number): Toile {
-    const { anime, temps } = refletAuSurvol(canvas.parentElement!, 6);
     const x = (0.2 + rang * 0.37) % 1;
     const y = (0.15 + rang * 0.61) % 1;
 
@@ -526,8 +476,7 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
       niveaux: NIVEAUX_BOUTON,
       source: () => chargerMatiere(src),
       cadre: (largeur, hauteur) => cadrageCouverture(largeur, hauteur, x, y),
-      anime,
-      temps,
+      anime: false,
       visible: true,
     };
   }
@@ -575,7 +524,7 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     if (!hote || !svg) return;
 
     let logo: Promise<HTMLImageElement | null> | undefined;
-    const { anime, temps, survolee } = refletAuSurvol(hote);
+    const survolee = survol(hote);
 
     /*
      * Les couleurs de la marque, comme les règles de survol de SkillTile : la
@@ -597,31 +546,11 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
       niveaux: NIVEAUX_MATIERE,
       source: () => (logo ??= chargerLogo(svg)),
       cadre: () => ({ sx: 0, sy: 0, sw: 0, sh: 0 }),
-      anime,
-      temps,
+      anime: false,
       logo: {
         couleurs: couleursDeMarque,
         marque: () => survolee() && couleursDeMarque().length > 0,
       },
-      visible: true,
-    };
-  }
-
-  function surfaceDEcho(canvas: HTMLCanvasElement, src: string, rang: number): Toile {
-    const echo = canvas.parentElement!;
-    const style = getComputedStyle(echo);
-    const x = fraction(style.getPropertyValue("--echo-x"));
-    const y = fraction(style.getPropertyValue("--echo-y"));
-
-    return {
-      canvas,
-      cellule: 9,
-      niveaux: NIVEAUX_MATIERE,
-      source: () => chargerMatiere(src),
-      cadre: (largeur, hauteur) => cadrageCouverture(largeur, hauteur, x, y),
-      anime: () => true,
-      // Décalés d'un écho à l'autre : les reflets ne passent pas tous ensemble.
-      temps: (maintenant) => (maintenant - debut) / 1000 + rang * 2.3,
       visible: true,
     };
   }
@@ -651,9 +580,6 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     const page = [
       ...[...document.querySelectorAll<HTMLCanvasElement>("[data-glyph-cover]")].map((canvas) =>
         surfaceDeCouverture(canvas, src),
-      ),
-      ...[...document.querySelectorAll<HTMLCanvasElement>("[data-glyph-echo]")].map((canvas, rang) =>
-        surfaceDEcho(canvas, src, rang),
       ),
       ...[...document.querySelectorAll<HTMLCanvasElement>("[data-glyph-logo]")].flatMap(
         (canvas) => surfaceDeLogo(canvas) ?? [],

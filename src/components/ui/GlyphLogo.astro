@@ -15,8 +15,8 @@ const { name, class: iconClass, box } = Astro.props;
 
 {/*
   Un logo tramé en glyphes par le moteur de GlyphField.astro, à partir de son
-  propre SVG. Il s'anime au survol de l'élément `[data-glyph-hote]` qui le
-  contient, et en prend les couleurs de marque (`--skill-color*`, voir
+  propre SVG. Au survol de l'élément `[data-glyph-hote]` qui le contient, il
+  prend les couleurs de marque (`--skill-color*`, voir
   lib/skills.ts).
 */}
 <span class:list={["glyph-logo relative flex shrink-0 items-center justify-center", box]}>

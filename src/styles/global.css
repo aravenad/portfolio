@@ -235,7 +235,6 @@ body[data-home="true"]::before {
 }
 
 .glyph-field canvas,
-.glyph-echo canvas,
 .glyph-cover {
   display: block;
   image-rendering: pixelated;
@@ -250,77 +249,6 @@ body[data-home="true"] .glyph-field {
 }
 
 :root[data-theme="light"] body[data-home="true"] .glyph-field {
-  opacity: 1;
-}
-
-/*
- * Les échos de la trame plus bas dans la page (ui/GlyphEchoes.astro). Le
- * calque couvre tout `body` ; ses taches débordent des bords, d'où
- * `overflow: hidden`, sans quoi la page défilerait de côté.
- */
-.glyph-echoes {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Le long de la page : arrêté au-dessus du pied de page, en fondu. */
-.glyph-echoes-trail {
-  position: absolute;
-  inset: 0 0 26rem;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, black calc(100% - 14rem), transparent);
-}
-
-/*
- * Chaque tache tient entière dans la fenêtre, collée à son bord : son masque
- * s'éteint avant le bord, où un débord la tranchait net. Elle rétrécit avec
- * la marge à côté de la colonne de texte (72rem), pour que son cœur reste
- * près de cette marge plutôt que sous le texte.
- */
-.glyph-echo {
-  position: absolute;
-  top: var(--echo-top);
-  width: clamp(24rem, 100vw - 56rem, 46rem);
-  aspect-ratio: 46 / 34;
-  overflow: hidden;
-  opacity: 0.45;
-  mask-image: radial-gradient(closest-side, black 25%, transparent);
-}
-
-.glyph-echo[data-side="left"] {
-  left: 0;
-}
-
-.glyph-echo[data-side="right"] {
-  right: 0;
-}
-
-/* Le halo du pied de page : mêmes centre et taille que son dégradé sur `body`. */
-.glyph-echo-halo {
-  top: auto;
-  right: calc(12% - 24rem);
-  bottom: -14rem;
-  width: 48rem;
-  height: 28rem;
-  opacity: 0.65;
-  mask-image: radial-gradient(closest-side, black 40%, transparent);
-}
-
-/*
- * Sur un écran étroit, pas de marge à côté du texte : les taches passeraient
- * dessous. Seul le halo du pied de page reste. `display: none` épargne aussi
- * leur peinture (GlyphField.astro ne prépare pas une surface sans taille).
- */
-@media (max-width: 64rem) {
-  .glyph-echoes-trail {
-    display: none;
-  }
-}
-
-:root[data-theme="light"] .glyph-echo {
   opacity: 1;
 }
 
@@ -376,55 +304,12 @@ body::after {
 }
 
 /*
- * Reflet mobile. Transposition en CSS du shimmer de shadcn (`shimmer` dans
- * shadcn/tailwind.css) : un dégradé à UN SEUL reflet, symétrique (encre,
- * demi-teinte, reflet à 50 %, demi-teinte, encre), bien plus large que le mot,
- * dont la position est balayée de gauche à droite. Même angle que l'original
- * (90° + 20°) et même demi-largeur (`3ch + 40px`).
- *
- * Le motif n'est PAS répété (`no-repeat`), contrairement à la première version
- * en tuiles, qui montrait deux bandes à la fois. Aux deux bouts du balayage, le
- * reflet est entièrement hors du mot : on peut donc marquer un repos entre deux
- * passages par un palier dans les keyframes (45 % à 100 %), sans figer de reflet
- * sur la fin du mot. Un passage dure 1,8 s, suivi de 2,2 s de repos.
- *
- * ⚠️ EN BOUCLE, DONC UN INTERRUPTEUR. Le RGAA (13.8) accepte un mouvement de
- * plus de 5 s si le visiteur peut l'arrêter et le relancer sur la page :
- * « Animer les titres », dans le panneau de réglages du header, pose
- * `<html data-shine="off">` (src/lib/shine.ts). Sans choix mémorisé, le reflet
- * suit `prefers-reduced-motion` (script en ligne de BaseLayout). Sans
- * JavaScript, aucun drapeau n'est posé : le titre garde le chrome fixe.
- */
-:root[data-shine="on"] .text-chrome {
-  --shine-spread: calc(3ch + 40px);
-  /* Le reflet assombrit l'encre blanche ; en clair, il éclaircit le graphite. */
-  --shine-peak: var(--color-zinc-400);
-  --shine-half: color-mix(in oklch, var(--shine-peak), var(--color-white) 50%);
-
-  animation: text-chrome-shine 4s linear infinite;
-  background-image: linear-gradient(
-    110deg,
-    var(--color-white) calc(50% - var(--shine-spread)),
-    var(--shine-half) calc(50% - var(--shine-spread) * 0.5),
-    var(--shine-peak) 50%,
-    var(--shine-half) calc(50% + var(--shine-spread) * 0.5),
-    var(--color-white) calc(50% + var(--shine-spread))
-  );
-  background-position: 0 0;
-  background-repeat: no-repeat;
-  background-size: calc(200% + var(--shine-spread) * 2) 100%;
-}
-
-/*
  * En clair, l'encre est graphite et le reflet doit l'éclaircir. Les mêmes stops
  * passaient de 18 % à 40 % de luminance : un écart qui se voit sur un blanc,
  * pas sur une encre sombre. Le reflet monte donc jusqu'à `zinc-600` (57 %), ce
  * qui reste lisible sur le papier pour des corps de cette taille.
- *
- * Chrome fixe seulement : de même poids que la règle du reflet et placée après
- * elle, cette règle écraserait sinon son dégradé animé.
  */
-:root[data-theme="light"]:not([data-shine="on"]) .text-chrome {
+:root[data-theme="light"] .text-chrome {
   background-image: linear-gradient(
     172deg,
     var(--color-white) 0%,
@@ -433,22 +318,6 @@ body::after {
     var(--color-zinc-200) 78%,
     var(--color-zinc-500) 100%
   );
-}
-
-:root[data-theme="light"][data-shine="on"] .text-chrome {
-  --shine-peak: var(--color-zinc-600);
-}
-
-/* Du reflet hors du mot à gauche au reflet hors du mot à droite, puis repos. */
-@keyframes text-chrome-shine {
-  0% {
-    background-position: 100% 0;
-  }
-
-  45%,
-  100% {
-    background-position: 0 0;
-  }
 }
 
 ::selection {
@@ -742,9 +611,7 @@ body::after {
  *
  * Elle remplace `.page-enter` sur le titre, mais pas son budget : à ~0,7 s,
  * l'entrée passait inaperçue. Le dernier mot est net en ~1,6 s ; le premier
- * apparaît tout de suite, ce qui limite l'effet sur le LCP. Le prénom est
- * enveloppé plutôt qu'animé lui-même, pour ne pas écraser l'`animation` de
- * `.text-chrome` : son reflet part avec lui.
+ * apparaît tout de suite, ce qui limite l'effet sur le LCP.
  */
 @media (prefers-reduced-motion: no-preference) {
   .blur-word {

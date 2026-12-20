@@ -39,21 +39,10 @@ const setting = [
  */
 const switches = [
   { attribute: "data-theme-toggle", label: t.header.lightTheme },
-  { attribute: "data-shine-toggle", label: t.header.animateTitles },
   { attribute: "data-glyph-toggle", label: t.header.animateBackground },
 ];
 ---
 
-{/*
-  Deux états, pilotés par `data-scrolled` (script plus bas) :
-
-  - en haut de page, la barre est nue — pas de fond — et le logo et les liens
-    sont écartés vers les bords ;
-  - dès qu'on descend, elle reprend la largeur du contenu et son fond flouté.
-
-  Le rendu serveur est l'état « en haut » : c'est celui de toute page ouverte
-  depuis un lien.
-*/}
 <header class="page-enter page-enter-down sticky top-0 z-50">
   {/*
     Le fond flouté est un calque séparé : un élément portant `backdrop-filter`
@@ -77,7 +66,7 @@ const switches = [
       lettres : le fil s'y pose donc par-dessus le nom, qui s'efface le temps
       qu'il est là. `flex-1` lui donne toute la place jusqu'aux liens.
     */}
-    <div class="header-start relative flex min-w-0 flex-1 items-center">
+    <div class="relative flex min-w-0 flex-1 items-center">
       <a
         href={localizedUrl("/", lang)}
         data-home-link
@@ -100,7 +89,7 @@ const switches = [
       Sous 48rem (en rem pour suivre la taille de police, RGAA 10.4), liens et
       réglages passent dans le menu replié.
     */}
-    <div class="header-end -mr-2 flex shrink-0 items-center gap-1 md:gap-0">
+    <div class="-mr-2 flex shrink-0 items-center gap-1 md:gap-0">
       {/*
         Un filet sépare la navigation des deux réglages : ce sont des
         préférences, pas des destinations.
@@ -117,9 +106,8 @@ const switches = [
                 <a
                   href={localizedUrl(link.href, lang)}
                   data-nav-link
-                  data-sections={link.sections?.join(" ")}
                   aria-current={ariaCurrent(link.href)}
-                  class="block font-medium text-zinc-400 transition hover:text-zinc-100 aria-[current]:text-accent data-[active]:text-accent"
+                  class="block font-medium text-zinc-400 transition hover:text-zinc-100 aria-[current]:text-accent"
                 >
                   <span>{link.label}</span>
                 </a>
@@ -164,7 +152,7 @@ const switches = [
       </button>
 
       {/*
-        Réglages d'affichage, dont le reflet des titres qui tourne en boucle et
+        Réglages d'affichage, dont l'animation du fond qui tourne en boucle et
         doit pouvoir s'arrêter (RGAA 13.8). Un `popover` natif : l'engrenage
         l'ouvre sans script, Échap et un clic à côté le ferment. Placé juste
         après l'engrenage pour l'ordre de tabulation.
@@ -239,9 +227,8 @@ const switches = [
                   <a
                     href={localizedUrl(link.href, lang)}
                     data-nav-link
-                    data-sections={link.sections?.join(" ")}
-                    aria-current={ariaCurrent(link.href)}
-                    class="block rounded-lg px-3 py-2.5 font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-zinc-100 aria-[current]:text-accent data-[active]:text-accent"
+                      aria-current={ariaCurrent(link.href)}
+                    class="block rounded-lg px-3 py-2.5 font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-zinc-100 aria-[current]:text-accent"
                   >
                     <span>{link.label}</span>
                   </a>
@@ -299,123 +286,11 @@ const switches = [
   }
 
   /*
-   * Passage entre les deux états.
-   *
-   * ⚠️ Uniquement de l'opacité et des `transform` : le compositeur les anime
-   * seul, image par image, sans toucher à la mise en page. La première version
-   * animait `max-width` — chaque image relançait la mise en page de la barre
-   * pendant le défilement, et le texte, recalé au pixel, avançait par saccades.
-   *
-   * La barre garde donc toujours sa largeur de contenu (72rem). En haut de
-   * page, le logo et la liste de liens sont seulement décalés vers les bords,
-   * du même écart qu'une barre élargie à 84rem : `--spread`, nul sous 72rem.
-   *
-   * Une seule durée et une seule courbe pour tout — fond, positions, couleur
-   * des liens. La courbe démarre en douceur et ralentit à l'arrivée : une
-   * courbe de sortie (qui parcourt la moitié du trajet dans le premier tiers)
-   * donnait à la barre un départ brusque, perçu comme trop rapide.
-   */
-  header {
-    --bar-duration: 0.8s;
-    --bar-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-
-  .header-backdrop {
-    transition: opacity var(--bar-duration) var(--bar-ease);
-  }
-
-  header:not([data-scrolled]) .header-backdrop {
-    opacity: 0;
-  }
-
-  /*
-   * Grand écran seulement, et pas par confort : un `transform`, même nul, fait
-   * de son élément le bloc conteneur des descendants en `position: fixed`. Posé
-   * sur le groupe de droite en mobile, il enfermerait le panneau déplié du menu
-   * dans la barre.
-   */
-  @media (width >= 72rem) {
-    .header-bar {
-      --spread: calc((min(100vw, 84rem) - 72rem) / 2);
-    }
-
-    .header-end {
-      transition: transform var(--bar-duration) var(--bar-ease);
-    }
-
-    /*
-     * Le groupe du nom, et non le nom seul : le fil d'Ariane qui le suit doit
-     * partir du même endroit. Le survol du nom reste sur le lien lui-même.
-     */
-    .header-start {
-      transition: transform var(--bar-duration) var(--bar-ease);
-    }
-
-    header:not([data-scrolled]) .header-start {
-      transform: translateX(calc(-1 * var(--spread)));
-    }
-
-    header:not([data-scrolled]) .header-end {
-      transform: translateX(var(--spread));
-    }
-  }
-
-  /*
-   * Sans fond, les liens reposent sur la matière : `zinc-100` pour tenir
-   * ~5:1 sur ses reflets les plus clairs (audit RGAA, octobre 2026), `white`
-   * au survol. Grand écran seulement : sous 48rem, ils vivent dans le menu.
-   */
-  @media (width >= 48rem) {
-    :is([data-nav-link], [data-lang-switch], [data-settings-toggle]) {
-      transition:
-        color var(--bar-duration) var(--bar-ease),
-        background-color 0.15s;
-    }
-
-    :is([data-nav-link], [data-lang-switch], [data-settings-toggle]):hover {
-      transition-duration: 0.15s;
-    }
-
-    header:not([data-scrolled])
-      :is([data-nav-link], [data-lang-switch], [data-settings-toggle]):not(
-        :hover,
-        [aria-current],
-        [data-active]
-      ) {
-      color: var(--color-zinc-100);
-    }
-
-    header:not([data-scrolled])
-      :is([data-nav-link], [data-lang-switch], [data-settings-toggle]):hover:not(
-        [aria-current],
-        [data-active]
-      ) {
-      color: var(--color-white);
-    }
-  }
-
-  /*
-   * Fil d'Ariane de la barre (script plus bas). Il entre comme celui de la page,
-   * en cascade : chaque niveau glisse de 4 px vers la droite, à 40 ms
-   * d'intervalle, sur la même courbe à léger dépassement. Il repart d'un bloc,
-   * plus vite : une sortie n'a rien à raconter.
-   *
-   * ⚠️ LE NOM ET LE FIL SE SUCCÈDENT, ILS NE SE CHEVAUCHENT PAS. Le nom change
-   * d'abord (il se réduit au-delà de 1024 px, s'efface en deçà), le fil n'entre
-   * qu'ensuite ; au retour, le fil repart avant que le nom ne revienne. Menés
-   * ensemble, le nom qui rétrécissait tirait le fil de 11 px vers la gauche
-   * pendant qu'il glissait de 4 px vers la droite : le premier chevron avançait,
-   * puis reculait d'un cran avant la fin. Sous 1024 px, l'effacement du nom se
-   * chevauchait avec l'entrée au même endroit. `--trail-wait` est cette attente,
-   * soit la durée du changement du nom comme du départ du fil.
-   *
-   * Caché, il est aussi `visibility: hidden`, et pas seulement transparent : ses
-   * liens sortent de l'ordre de tabulation et de ce que lit un lecteur d'écran.
-   * La visibilité bascule à la fin du fondu de sortie, au début de l'entrée.
-   *
-   * `:global` : les niveaux viennent du `<template>` de Breadcrumb, et ne
-   * portent donc pas l'attribut de portée des styles de ce composant.
+   * Fil d'Ariane de la barre (script plus bas) : ses niveaux entrent en
+   * cascade, après que le nom s'est réduit (ou effacé sous 1024 px) ; au
+   * retour, le fil repart avant que le nom ne revienne. `--trail-wait` est
+   * cette attente. Caché, il est aussi `visibility: hidden`, hors de l'ordre de
+   * tabulation. `:global` : les niveaux viennent du `<template>` de Breadcrumb.
    */
   header {
     --trail-wait: 0.15s;
@@ -431,7 +306,7 @@ const switches = [
       visibility 0s linear var(--trail-wait);
   }
 
-  header[data-scrolled][data-trail] .header-trail :global(.trail-crumb) {
+  header[data-trail] .header-trail :global(.trail-crumb) {
     opacity: 1;
     translate: none;
     visibility: visible;
@@ -474,7 +349,7 @@ const switches = [
         letter-spacing var(--trail-wait) ease-out var(--trail-wait);
     }
 
-    header[data-scrolled][data-trail] [data-home-link] {
+    header[data-trail] [data-home-link] {
       font-size: var(--text-sm);
       font-weight: 400;
       letter-spacing: normal;
@@ -485,7 +360,7 @@ const switches = [
         letter-spacing var(--trail-wait) ease-out;
     }
 
-    header[data-scrolled][data-trail] [data-home-link]:not(:hover) {
+    header[data-trail] [data-home-link]:not(:hover) {
       color: var(--color-zinc-500);
     }
   }
@@ -502,7 +377,7 @@ const switches = [
         visibility 0s linear var(--trail-wait);
     }
 
-    header[data-scrolled][data-trail] [data-home-link] {
+    header[data-trail] [data-home-link] {
       opacity: 0;
       visibility: hidden;
       transition:
@@ -516,25 +391,6 @@ const switches = [
   @media (prefers-reduced-motion: reduce) {
     .header-trail :global(.trail-crumb) {
       translate: none;
-    }
-  }
-
-  /* Premier affichage déjà défilé (rechargement, ancre) : pas d'animation. */
-  header[data-instant] .header-backdrop,
-  header[data-instant] .header-start,
-  header[data-instant] .header-end,
-  header[data-instant] :is([data-nav-link], [data-lang-switch], [data-settings-toggle]),
-  header[data-instant] .header-trail :global(.trail-crumb),
-  header[data-instant] [data-home-link] {
-    transition: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .header-backdrop,
-    .header-start,
-    .header-end,
-    :is([data-nav-link], [data-lang-switch], [data-settings-toggle]) {
-      transition: none;
     }
   }
 
@@ -630,13 +486,11 @@ const switches = [
    * brillait alors sous le vide à droite d'un texte aligné à gauche. Accroché au
    * `<span>`, il reste centré sous le mot dans les deux dispositions.
    */
-  [data-nav-link][aria-current] > span,
-  [data-nav-link][data-active] > span {
+  [data-nav-link][aria-current] > span {
     position: relative;
   }
 
-  [data-nav-link][aria-current] > span::after,
-  [data-nav-link][data-active] > span::after {
+  [data-nav-link][aria-current] > span::after {
     background-image: linear-gradient(
       90deg,
       transparent,
@@ -651,8 +505,7 @@ const switches = [
   }
 
   @media (width >= 48rem) {
-    [data-nav-link][aria-current] > span::after,
-    [data-nav-link][data-active] > span::after {
+    [data-nav-link][aria-current] > span::after {
       bottom: -0.5rem;
     }
   }
@@ -702,96 +555,32 @@ const switches = [
 </script>
 
 <script>
-  import { barReturnThreshold, initialBarScrolled, nextBarScrolled, trailInBar } from "../../lib/nav";
+  import { trailInBar } from "../../lib/nav";
 
-  /**
-   * Bascule la barre entre ses deux états selon le défilement.
-   *
-   * Les deux sens n'ont pas le même seuil :
-   *
-   * - en descendant, la barre prend son fond dès 8 px — ce qui absorbe aussi le
-   *   rebond élastique des navigateurs mobiles, qui la ferait clignoter en haut ;
-   * - en remontant, elle se détend plus tôt, pour que ses 0,8 s de transition se
-   *   jouent pendant la remontée et non une fois arrivé en haut. Au plus 200 px
-   *   avant le haut, et jamais au-delà du premier texte de la page : nue, la
-   *   barre ne doit se poser sur aucun mot. Sur l'accueil, le hero laisse toute
-   *   la marge ; sur les pages projets, le fil d'Ariane la réduit à ~58 px.
-   *
-   * ⚠️ Le premier alignement se fait sans transition : une page rechargée au
-   * milieu, ou ouverte sur une ancre, arrive déjà défilée, et la barre
-   * s'animerait toute seule sous les yeux du lecteur.
+  /*
+   * Fil d'Ariane de la barre : recopié du `<template>` du Breadcrumb de la
+   * page, puis affiché dès que le fil de la page est passé sous la barre
+   * (`trailInBar`, src/lib/nav.ts).
    */
-
-  /** Haut du premier texte de la page, en coordonnées du document. */
-  function firstTextTop(): number {
-    const main = document.querySelector("main");
-    if (!main) return Infinity;
-
-    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-    const range = document.createRange();
-
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      if (!node.textContent?.trim()) continue;
-
-      range.selectNodeContents(node);
-      const rect = range.getBoundingClientRect();
-      if (rect.height > 0) return rect.top + window.scrollY;
-    }
-
-    return Infinity;
-  }
-
   (() => {
     const header = document.querySelector("header");
-
-    if (!header) return;
-
-    const returnAt = barReturnThreshold(firstTextTop());
-    let lastY = window.scrollY;
-
-    const set = (scrolled: boolean) => header.toggleAttribute("data-scrolled", scrolled);
-
-    const update = () => {
-      const y = window.scrollY;
-      set(nextBarScrolled({ scrolled: header.hasAttribute("data-scrolled"), y, lastY, returnAt }));
-      placeTrail();
-      lastY = y;
-    };
-
-    /*
-     * Fil d'Ariane de la barre : recopié du `<template>` du Breadcrumb de la
-     * page, puis affiché dès que le fil de la page est passé sous la barre
-     * (`trailInBar`, src/lib/nav.ts).
-     */
-    const bar = header.querySelector<HTMLElement>(".header-bar");
-    const trail = header.querySelector<HTMLElement>("[data-header-trail]");
+    const bar = header?.querySelector<HTMLElement>(".header-bar");
+    const trail = header?.querySelector<HTMLElement>("[data-header-trail]");
     const crumbs = document.querySelector<HTMLElement>("main [data-breadcrumb]");
     const source = document.querySelector<HTMLTemplateElement>("main template[data-trail-source]");
+    if (!header || !bar || !trail || !crumbs || !source) return;
 
-    const placeTrail = () => {
-      const inBar =
-        crumbs && bar
-          ? trailInBar(crumbs.getBoundingClientRect().bottom, bar.getBoundingClientRect().bottom)
-          : false;
+    trail.replaceChildren(source.content.cloneNode(true));
+    const place = () =>
+      header.toggleAttribute(
+        "data-trail",
+        trailInBar(crumbs.getBoundingClientRect().bottom, bar.getBoundingClientRect().bottom),
+      );
 
-      header.toggleAttribute("data-trail", inBar);
-    };
-
-    if (source) trail?.replaceChildren(source.content.cloneNode(true));
-
-    // Premier alignement sans transition, sur le seul seuil bas. Deux images :
-    // la première applique l'état, la seconde rend la main aux transitions.
-    header.setAttribute("data-instant", "");
-    set(initialBarScrolled(window.scrollY));
-    placeTrail();
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => header.removeAttribute("data-instant"));
-    });
-
-    window.addEventListener("scroll", update, { passive: true });
+    place();
+    window.addEventListener("scroll", place, { passive: true });
     // Un fil qui passe sur deux lignes, ou une barre qui change de hauteur.
-    window.addEventListener("resize", placeTrail);
+    window.addEventListener("resize", place);
   })();
 </script>
 
@@ -855,120 +644,32 @@ const switches = [
 </script>
 
 <script>
-  import { activeSectionIndex, readingLine } from "../../lib/nav";
-  /**
-   * Surligne le lien de la dernière section dont le haut a franchi une ligne de
-   * lecture placée au premier tiers de la fenêtre, sous le header collant.
-   *
-   * « La dernière commencée » plutôt que « celle qui croise la ligne » : entre
-   * deux sections, le lien précédent reste allumé au lieu de s'éteindre.
-   *
-   * Le bas de page est un cas à part : sur un grand écran, la dernière section
-   * peut occuper la moitié de la fenêtre sans que son haut ait franchi la ligne
-   * de lecture. Puisqu'on ne peut pas défiler plus loin, elle est alors forcée.
-   *
-   * Le calcul est géométrique plutôt que basé sur IntersectionObserver : celui-ci
-   * ne délivre rien tant que l'onglet n'est pas peint, et le choix de la section
-   * « la plus visible » est instable quand une section dépasse la hauteur de la
-   * fenêtre.
-   *
-   * Sur une page sans section observable, seul l'`aria-current="page"` rendu par
-   * le serveur reste en place — mais encore faut-il effacer d'abord le
-   * surlignage de la page précédente : voir plus bas.
-   *
-   * Chaque section a deux liens, un par liste (barre large et menu replié) : les
-   * deux s'allument ensemble, et le menu s'ouvre déjà sur la bonne section.
-   */
-  (() => {
-    const links = [
-      ...document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
-    ];
-
-    const linksBySection = new Map<string, HTMLAnchorElement[]>();
-
-    for (const link of links) {
-      for (const id of (link.dataset.sections ?? "").split(" ").filter(Boolean)) {
-        linksBySection.set(id, [...(linksBySection.get(id) ?? []), link]);
-      }
-    }
-
-    const sections = [...linksBySection.keys()]
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
-
-    if (sections.length > 0) {
-      sections.sort((a, b) =>
-        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
-      );
-
-      const update = () => {
-        const atBottom =
-          window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 1;
-
-        const index = activeSectionIndex(
-          sections.map((section) => section.getBoundingClientRect().top),
-          readingLine(window.innerHeight),
-          atBottom,
-        );
-
-        const active = index >= 0 ? (linksBySection.get(sections[index].id) ?? []) : [];
-
-        for (const link of links) {
-          if (active.includes(link)) {
-            link.dataset.active = "";
-          } else {
-            delete link.dataset.active;
-          }
-        }
-      };
-
-      update();
-      window.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-    }
-  })();
-</script>
-
-<script>
   import { readingPosition } from "../../lib/lang-switch";
   import { wireGlyphToggle } from "../../lib/glyph";
-  import { wireShineToggle } from "../../lib/shine";
   import { wireThemeToggle, withViewTransition } from "../../lib/theme";
 
   /** Le thème change dans un fondu de toute la page (voir src/lib/theme.ts). */
   const changerDeTheme = (update: () => void) => withViewTransition(document, update);
 
   /**
-   * Interrupteurs du panneau de réglages et du menu replié : voir src/lib/theme.ts,
-   * src/lib/shine.ts et src/lib/glyph.ts, où ils sont testés. Les réglages sont
+   * Interrupteurs du panneau de réglages et du menu replié : voir src/lib/theme.ts
+   * et src/lib/glyph.ts, où ils sont testés. Les réglages sont
    * posés avant le premier rendu par le script en ligne de BaseLayout.
    */
   (() => {
     const theme = [...document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")];
-    const shine = [...document.querySelectorAll<HTMLButtonElement>("[data-shine-toggle]")];
     const glyph = [...document.querySelectorAll<HTMLButtonElement>("[data-glyph-toggle]")];
 
     wireThemeToggle(theme, document.documentElement, () => localStorage, changerDeTheme);
-    wireShineToggle(shine, document.documentElement, () => localStorage);
     wireGlyphToggle(glyph, document.documentElement, () => localStorage);
   })();
 
-  /**
-   * Cale le panneau sous l'engrenage, bord droit contre bord droit.
-   *
-   * L'engrenage bouge pendant que le panneau est ouvert : la barre se resserre
-   * au défilement (0,8 s de transition au-delà de 72rem), et la fenêtre peut
-   * changer de taille. Le panneau le suit donc image par image, tant qu'il est
-   * ouvert, et seulement alors.
-   */
+  /** Cale le panneau sous l'engrenage, bord droit contre bord droit, à l'ouverture. */
   (() => {
     const gear = document.querySelector<HTMLElement>("[data-settings-toggle]");
     const panel = document.getElementById("settings-panel");
 
     if (!gear || !panel) return;
-
-    let frame = 0;
 
     /*
      * L'état déplié est en principe implicite avec `popovertarget`, mais tous
@@ -978,31 +679,17 @@ const switches = [
      */
     const expand = (open: boolean) => gear.setAttribute("aria-expanded", String(open));
 
-    let top = "";
-    let right = "";
-
     const place = () => {
-      frame = requestAnimationFrame(place);
-      // Pendant un changement de thème, rien ne bouge : inutile de mesurer.
-      if (document.documentElement.hasAttribute("data-theme-switching")) return;
-
       const rect = gear.getBoundingClientRect();
-      const nextTop = `${rect.bottom + 8}px`;
-      const nextRight = `${Math.max(document.documentElement.clientWidth - rect.right, 16)}px`;
-
-      // Réécrire la même position salirait le style pour rien.
-      if (nextTop !== top) panel.style.top = top = nextTop;
-      if (nextRight !== right) panel.style.right = right = nextRight;
+      panel.style.top = `${rect.bottom + 8}px`;
+      panel.style.right = `${Math.max(document.documentElement.clientWidth - rect.right, 16)}px`;
     };
-
-    const stop = () => cancelAnimationFrame(frame);
 
     panel.addEventListener(
       "beforetoggle",
       (event) => {
         const open = (event as ToggleEvent).newState === "open";
 
-        stop();
         expand(open);
         if (open) place();
       },

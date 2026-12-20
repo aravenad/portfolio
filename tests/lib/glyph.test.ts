@@ -76,7 +76,7 @@ describe("trameLogo", () => {
     empreinte(new Uint8ClampedArray(64).map((_, i) => [255 * (1 - accent), 255 * accent, 0, 255][i % 4]), 4, 4);
 
   it("laisse vide ce qui n'a pas d'encre", () => {
-    const sortie = trameLogo(empreinte(new Uint8ClampedArray(64), 4, 4), new Uint8Array(16), BALAYAGE / 2, true);
+    const sortie = trameLogo(empreinte(new Uint8ClampedArray(64), 4, 4), new Uint8Array(16), true);
 
     expect([...sortie].every((valeur) => valeur === 0)).toBe(true);
   });
@@ -89,7 +89,7 @@ describe("trameLogo", () => {
 
   it("prend les couleurs de la marque au survol, accent compris", () => {
     const teintes = (accent: number) =>
-      new Set([...trameLogo(plein(accent), new Uint8Array(16), null, true)].map((v) => Math.floor(v / RAMPE.length)));
+      new Set([...trameLogo(plein(accent), new Uint8Array(16), true)].map((v) => Math.floor(v / RAMPE.length)));
 
     expect(teintes(0)).toEqual(new Set([MARQUE]));
     expect(teintes(1)).toEqual(new Set([MARQUE + 1]));

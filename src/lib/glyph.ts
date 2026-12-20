@@ -14,15 +14,13 @@
  *
  * L'animation tourne en boucle, plus de cinq secondes : le RGAA (13.8) demande
  * qu'on puisse l'arrêter. C'est l'interrupteur « Animer le fond » du panneau de
- * réglages, posé sur `<html data-glyph>` comme le reflet des titres
- * (src/lib/shine.ts), et coupé d'office si le système réduit les animations.
+ * réglages, posé sur `<html data-glyph>`, et coupé d'office si le système
+ * réduit les animations.
  * Arrêtée, la trame reste à l'écran, figée.
  *
  * ⚠️ Le script en ligne de BaseLayout lit `GLYPH_KEY` avant le premier rendu :
  * changer la clé ou les valeurs demande de le modifier aussi.
  */
-
-import { type MotionButton, type MotionRoot, type MotionStore, wireMotionToggle } from "./shine";
 
 /** Les glyphes, du vide au plein : chacun couvre un peu plus d'encre. */
 export const RAMPE = [" ", "·", ":", "+", "×", "x", "X", "#"] as const;
@@ -264,27 +262,23 @@ export const MARQUE = TEINTES.length;
 
 /**
  * Trame un logo dans `sortie` (voir `code`). L'encre est modelée comme du
- * métal, plus claire en haut à gauche, et le reflet n'éclaire qu'elle : autour
- * du logo, la tuile reste vide. Au repos, le logo prend les teintes de la
+ * métal, plus claire en haut à gauche : autour du logo, la tuile reste vide. Au repos, le logo prend les teintes de la
  * palette ; avec `marque`, les couleurs de sa marque (`MARQUE` et la suivante),
  * l'encre ne réglant plus que la densité des glyphes.
  */
 export function trameLogo(
   source: Empreinte,
   sortie: Uint8Array,
-  temps: number | null = null,
   marque = false,
 ): Uint8Array {
   const { colonnes, lignes, encre, accent } = source;
   const marches = RAMPE.length - 1;
-  const lumiere = temps === null ? null : eclats(colonnes, lignes, temps);
 
   for (let y = 0; y < lignes; y++) {
     for (let x = 0; x < colonnes; x++) {
       const i = y * colonnes + x;
       const modele = 1 - 0.18 * (x / colonnes + y / lignes);
-      const eclat = lumiere === null ? 0 : 1.5 * lumiere[i];
-      const t = ton(encre[i] * (modele + eclat), NIVEAUX_LOGO);
+      const t = ton(encre[i] * modele, NIVEAUX_LOGO);
       const seuil = (BAYER4[y & 3][x & 3] + 0.5) / 16;
       const glyphe = clamp(Math.floor(t * marches + seuil), 0, marches);
       const tb = clamp(t + (seuil - 0.5) * 0.16, 0, 1);
@@ -512,13 +506,31 @@ export function fraction(valeur: string, repli = 0.5): number {
 export const GLYPH_KEY = "glyph";
 
 /**
- * Câble les interrupteurs « Animer le fond », comme ceux du reflet des titres :
- * un clic bascule `<html data-glyph>` entre `on` et `off` et mémorise le choix.
+ * Câble les interrupteurs « Animer le fond » (panneau de l'engrenage, menu
+ * replié) : un clic bascule `<html data-glyph>` entre `on` et `off` et
+ * mémorise le choix ; `aria-pressed` dit l'état.
  */
 export function wireGlyphToggle(
-  buttons: readonly MotionButton[],
-  root: MotionRoot,
-  getStore: () => MotionStore,
+  buttons: readonly Pick<HTMLElement, "setAttribute" | "addEventListener">[],
+  root: Pick<HTMLElement, "dataset">,
+  getStore: () => Pick<Storage, "setItem">,
 ): void {
-  wireMotionToggle(buttons, root, GLYPH_KEY, getStore);
+  const apply = (on: boolean) => {
+    root.dataset.glyph = on ? "on" : "off";
+    for (const button of buttons) button.setAttribute("aria-pressed", String(on));
+  };
+
+  apply(root.dataset.glyph !== "off");
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const on = root.dataset.glyph === "off";
+      apply(on);
+      try {
+        getStore().setItem(GLYPH_KEY, on ? "on" : "off");
+      } catch {
+        // Stockage refusé : le choix vaut pour la page en cours.
+      }
+    });
+  }
 }

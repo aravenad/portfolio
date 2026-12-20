@@ -18,13 +18,13 @@ import { gzipSync } from "node:zlib";
  * relever est permis, mais dans un commit qui dit pourquoi.
  */
 export const LIMITS = {
-  // Tout le JavaScript du site, toutes pages confondues (17,3 Ko, 8,2 Ko gzip),
+  // Tout le JavaScript du site, toutes pages confondues (13,8 Ko, 6,6 Ko gzip),
   // hors des petits scripts qu'Astro met en ligne dans la page.
-  js: 20 * 1024,
-  jsGzip: 10 * 1024,
-  // La feuille de style, la même pour toutes les pages (13,0 Ko gzip).
-  cssGzip: 15 * 1024,
-  // La page HTML la plus lourde, l'accueil, scripts en ligne compris (28,5 Ko gzip).
+  js: 16 * 1024,
+  jsGzip: 8 * 1024,
+  // La feuille de style, la même pour toutes les pages (12,3 Ko gzip).
+  cssGzip: 14.5 * 1024,
+  // La page HTML la plus lourde, l'accueil, scripts en ligne compris (28,3 Ko gzip).
   htmlGzip: 33 * 1024,
   // La plus grosse image servie aux visiteurs : la matière du fond (417 Ko,
   // 5,2 Mo avant son passage en WebP q80).
