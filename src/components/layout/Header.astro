@@ -219,6 +219,9 @@ const switches = [
           suffit pas à effacer ce qui passe dessous : mesuré sur Chrome, le titre
           de l'accueil restait net et lisible derrière les liens. Le fond doit
           donc couvrir seul ; le flou n'est qu'un complément là où il s'applique.
+
+          Les liens entrent en cascade à chaque ouverture : sortir de
+          `display: none` relance leur animation, sans script.
         */}
         <div
           id="nav-menu"
@@ -226,8 +229,8 @@ const switches = [
         >
           <ul class="flex flex-col gap-1">
             {
-              links.map((link) => (
-                <li>
+              links.map((link, index) => (
+                <li class="cascade-item" style={`--index: ${index}`}>
                   <a
                     href={localizedUrl(link.href, lang)}
                     data-nav-link
@@ -248,7 +251,8 @@ const switches = [
           <div
             role="group"
             aria-labelledby="menu-settings-title"
-            class="mt-2 border-t border-zinc-900 pt-3 text-zinc-200"
+            class="cascade-item mt-2 border-t border-zinc-900 pt-3 text-zinc-200"
+            style={`--index: ${links.length}`}
           >
             <p id="menu-settings-title" class="px-3 pb-2 text-xs font-medium text-zinc-400">
               {t.header.settingsTitle}

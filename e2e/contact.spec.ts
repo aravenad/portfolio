@@ -28,3 +28,19 @@ for (const [path, name, file] of [
     expect(response.headers()["content-type"]).toContain("pdf");
   });
 }
+
+/*
+ * Les boutons entrent en cascade au défilement, tout en bas de l'accueil. Sur un
+ * très grand écran, ils sont près du bord une fois la page défilée à fond : la
+ * marge de déclenchement ne doit pas les laisser invisibles.
+ */
+test("les boutons apparaissent en bas de page, même sur un très grand écran", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 2560, height: 2160 });
+  await page.goto("");
+
+  const mail = page.locator('#contact a[href^="mailto:"]');
+  await expect(mail).toHaveCSS("opacity", "0");
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await expect(mail).toHaveCSS("opacity", "1");
+});

@@ -10,24 +10,30 @@ import { brandStyle } from "../../lib/skills";
  * Les compétences techniques. Le web, ce que je cherche en stage, tient seul les
  * grandes tuiles ; le reste suit en listes compactes, au logo vectoriel : à
  * cette taille, une trame de glyphes ne se reconnaîtrait pas.
+ *
+ * Tuiles et listes entrent en cascade au défilement. Chaque liste part un cran
+ * après la précédente : vues ensemble, elles se lisent en diagonale.
  */
 const { technical } = useTranslations(getLang(Astro.url.pathname)).skills;
 const heading = "text-sm font-medium text-zinc-300";
 ---
 
 <h3 class={heading}>{technical.main}</h3>
-<ul class="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
-  {mainSkills.map((skill) => <SkillTile skill={skill} />)}
+<ul class="cascade-scroll mt-3 grid grid-cols-4 gap-2 sm:gap-3">
+  {mainSkills.map((skill, index) => <SkillTile skill={skill} index={index} />)}
 </ul>
 
 <div class="mt-8 divide-y divide-zinc-900 border-t border-zinc-900">
   {
-    otherGroups.map((skills, index) => (
+    otherGroups.map((skills, row) => (
       <div class="py-4 sm:grid sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-6">
-        <h3 class={heading}>{technical.groups[index]}</h3>
-        <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-3 sm:mt-0">
-          {skills.map((skill) => (
-            <li class="skill-chip flex items-center gap-2 text-sm text-zinc-400" style={brandStyle(skill)}>
+        <h3 class={heading}>{technical.groups[row]}</h3>
+        <ul class="cascade-scroll mt-3 flex flex-wrap gap-x-5 gap-y-3 sm:mt-0">
+          {skills.map((skill, index) => (
+            <li
+              class="skill-chip cascade-item flex items-center gap-2 text-sm text-zinc-400"
+              style={[`--index: ${row + index}`, brandStyle(skill)].filter(Boolean).join("; ")}
+            >
               {skill.icon && <Icon name={skill.icon} aria-hidden="true" class="size-4 shrink-0" />}
               {skill.label}
             </li>

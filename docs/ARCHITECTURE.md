@@ -233,6 +233,13 @@ dans le dépôt du jeu les reconstruit et les recopie.
 les 3 secondes, le drapeau est retiré et tout redevient visible. Sous
 `prefers-reduced-motion`, rien n'est masqué ni animé.
 
+**Entrée en cascade.** Les rangées de petits éléments glissent de 4 px l'une
+après l'autre (`.cascade-item`, rang dans `--index`) : fil d'Ariane,
+étiquettes et faits d'une fiche, menu mobile à chaque ouverture. Sous un
+`.cascade-scroll` (compétences techniques, boutons du contact), la cascade
+attend que la rangée entre dans la fenêtre, avec le script et le garde-fou de
+`.reveal`. Les blocs qui ont déjà leur entrée (cartes, titres) n'en ont pas.
+
 **Style.** Tailwind v4, sans fichier de configuration : le thème est dans le
 bloc `@theme` de `global.css`. Le fond de page est fait de deux calques sur
 `body` : la matière métallique (`::before`, photo `chrome-original-hq.webp`

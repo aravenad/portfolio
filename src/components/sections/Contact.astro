@@ -70,30 +70,38 @@ const profiles = [
     Sur téléphone, les deux boutons à libellé prennent la largeur, l'un sous
     l'autre, et les icônes restent ensemble sur leur propre ligne : laissées au
     flux, elles se répartissaient au hasard entre deux rangées.
-  */}
-  <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-    {/* L'adresse en clair : sans client mail, le lien `mailto:` n'ouvre rien. */}
-    <Button href={`mailto:${site.email}`}>{site.email}</Button>
 
-    <Button href={cv.href} download={cv.filename} variant="secondary">
+    Ils entrent en cascade au défilement, dans l'ordre où on les lit.
+  */}
+  <div class="cascade-scroll mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+    {/* L'adresse en clair : sans client mail, le lien `mailto:` n'ouvre rien. */}
+    <Button href={`mailto:${site.email}`} class="cascade-item">{site.email}</Button>
+
+    <Button
+      href={cv.href}
+      download={cv.filename}
+      variant="secondary"
+      class="cascade-item"
+      style="--index: 1"
+    >
       {t.contact.cv}
     </Button>
 
     <div class="grid grid-cols-2 gap-3 sm:flex sm:items-center sm:gap-4">
-      <span aria-hidden="true" class="mx-1 hidden h-8 w-px bg-zinc-800 sm:block"></span>
+      <span aria-hidden="true" class="cascade-item mx-1 hidden h-8 w-px bg-zinc-800 sm:block" style="--index: 2"></span>
 
       {
-        profiles.map((profile) => (
+        profiles.map((profile, index) => (
           <a
             href={profile.href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${profile.label} ${t.projects.links.newTab}`}
             title={`${profile.label} ${t.projects.links.newTab}`}
-            style={profile.brand}
+            style={`--index: ${index + 2}; ${profile.brand}`}
             data-glyph-hote
             class:list={[
-              "inline-flex h-12 items-center justify-center gap-2 rounded-lg text-zinc-300 transition hover:text-zinc-100 sm:size-12",
+              "cascade-item inline-flex h-12 items-center justify-center gap-2 rounded-lg text-zinc-300 transition hover:text-zinc-100 sm:size-12",
               outlineButton,
             ]}
           >

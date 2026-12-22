@@ -5,21 +5,23 @@ import type { Skill } from "../../types";
 
 interface Props {
   skill: Skill;
+  /** Son rang dans la grille, pour l'entrée en cascade. */
+  index: number;
 }
 
-const { skill } = Astro.props;
+const { skill, index } = Astro.props;
 
 // Les couleurs de marque ne sont que transportées ici : c'est la règle de survol
 // plus bas qui les allume. Une tuile non survolée reste zinc-100, logo bicolore
 // compris.
-const brand = brandStyle(skill);
+const style = [`--index: ${index}`, brandStyle(skill)].filter(Boolean).join("; ");
 ---
 
 {/* Un élément de la grille des compétences (Skills.astro). */}
 <li
   data-glyph-hote
-  class="skill-tile surface-lit flex aspect-square flex-col items-center justify-center gap-1.5 rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-800/50 to-zinc-900/60 p-2 text-center sm:gap-2 sm:p-3 transition hover:border-zinc-600 hover:from-zinc-800/80 hover:to-zinc-800/60"
-  style={brand}
+  class="skill-tile cascade-item surface-lit flex aspect-square flex-col items-center justify-center gap-1.5 rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-800/50 to-zinc-900/60 p-2 text-center sm:gap-2 sm:p-3 transition hover:border-zinc-600 hover:from-zinc-800/80 hover:to-zinc-800/60"
+  style={style}
 >
   {
     skill.icon ? (
