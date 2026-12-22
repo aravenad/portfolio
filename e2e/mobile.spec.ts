@@ -47,6 +47,8 @@ test("la flèche remonte en haut sans couvrir le bas de la fiche", async ({ page
 
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(arrow).toBeVisible();
+  // La position finale, pas celle du glissement d'apparition.
+  await arrow.evaluate((button) => Promise.all(button.getAnimations().map(({ finished }) => finished)));
   const box = (await arrow.boundingBox())!;
   const neighbors = (await page.getByRole("navigation", { name: "Projets précédent et suivant" }).boundingBox())!;
   const footer = (await page.locator("footer").boundingBox())!;
