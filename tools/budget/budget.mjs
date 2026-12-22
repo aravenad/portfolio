@@ -37,9 +37,9 @@ export const LIMITS = {
   // Les démos jouables, tous fichiers confondus (1061 Ko). Chargées à la
   // demande, mais d'un seul bloc : le moteur de la démo pèse 824 Ko à lui seul.
   demos: 1250 * 1024,
-  // Le plus lourd des CV publics, le français (59 Ko ; l'anglais, 58 Ko), une
-  // fois son bandeau passé en JPEG par tools/cv-pdf/compress.mjs. Un export
-  // oublié, au bandeau resté en PNG (720 Ko à lui seul), dépasse le plafond.
+  // Le plus lourd des CV publics, le français (69 Ko, comme l'anglais), une
+  // fois sa structure compressée. Un export brut (85 Ko), ou avec une image
+  // restée en PNG, dépasse le plafond.
   pdf: 70 * 1024,
 };
 

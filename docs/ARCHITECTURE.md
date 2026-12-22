@@ -445,8 +445,13 @@ dans `public/cv-damien-aravena-bravo-public.pdf` et
 `public/cv-damien-aravena-bravo-public-en.pdf` : un nouveau CV public, c'est ce
 fichier à remplacer, sous le même nom. Les tests vérifient que les deux existent.
 
-Chrome intègre le bandeau chromé du CV en PNG, sans perte : 720 Ko à lui seul.
-Un export passe donc par `cv-pdf/` avant d'entrer dans `public/` :
+Les sources du CV actuel sont dans `candidatures/cv-public/` : `pdf.cjs` génère
+les deux PDF, puis `alleger.py` compresse leur structure (85 Ko à 69 Ko) sans
+toucher au texte ni aux polices. Ce CV n'a pas d'image.
+
+Chrome intègre une image en PNG, sans perte : l'ancien bandeau chromé pesait
+720 Ko à lui seul. Un export avec image passe donc par `cv-pdf/` avant d'entrer
+dans `public/` :
 
 ```sh
 node tools/cv-pdf/compress.mjs export.pdf public/cv-damien-aravena-bravo-public.pdf
