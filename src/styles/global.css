@@ -583,6 +583,39 @@ body::after {
   }
 }
 
+/*
+ * Entrée en cascade des rangées de petits éléments (étiquettes, tuiles,
+ * boutons, liens), transposée de Breadcrumb (smoothui.dev) : chacun arrive
+ * décalé de 4 px vers la gauche, 40 ms après le précédent (`--index`, plafonné
+ * pour qu'une longue rangée ne traîne pas). La courbe, à léger dépassement,
+ * tient lieu du ressort `bounce: 0.1` de l'original. Le fil de la barre
+ * (Header.astro) suit le même dessin, en transitions, car il repart aussi.
+ *
+ * `.cascade-item` seul joue dès l'affichage. Sous un `.cascade-scroll`, il
+ * attend en pause sur sa première image que la rangée entre dans la fenêtre.
+ *
+ * ⚠️ La pause, et non une `opacity: 0` : les tuiles et les boutons ont déjà
+ * une transition d'opacité, qui se jouerait en même temps que l'animation. Elle
+ * dépend de `[data-reveal-armed]`, comme `.reveal` : sans script, rien ne
+ * reste invisible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .cascade-item {
+    animation: cascade-in 0.25s cubic-bezier(0.34, 1.12, 0.64, 1) backwards;
+    animation-delay: calc(min(var(--index, 0), 8) * 40ms);
+  }
+
+  [data-reveal-armed] .cascade-scroll:not([data-revealed]) .cascade-item {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes cascade-in {
+  from {
+    opacity: 0;
+    translate: -4px 0;
+  }
+}
 
 /*
  * Entrée du gabarit à l'ouverture : le header descend, le hero et le pied de
@@ -662,12 +695,14 @@ body::after {
  * - d'une autre page du site : le header et le pied de page, déjà vus, ne
  *   rejouent pas leur entrée. Elle appartient à l'ouverture du site ;
  * - par le lien de langue : on lit la même chose dans l'autre langue, et la
- *   page arrive sans aucune animation d'entrée.
+ *   page arrive sans aucune animation d'entrée. Le menu mobile, hors de
+ *   `main`, garde la sienne : elle suit son ouverture, pas celle de la page.
  */
 :root[data-from-site] .page-enter-down,
 :root[data-from-site] footer.page-enter,
 :root[data-lang-switching] .page-enter,
-:root[data-lang-switching] .blur-word {
+:root[data-lang-switching] .blur-word,
+:root[data-lang-switching] main .cascade-item {
   animation: none;
 }
 

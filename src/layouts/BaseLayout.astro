@@ -316,6 +316,7 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
         if (!root.hasAttribute("data-reveal-armed")) return;
 
         const blocks = document.querySelectorAll<HTMLElement>(".reveal");
+        const cascades = document.querySelectorAll<HTMLElement>(".cascade-scroll");
 
         // Sans IntersectionObserver, mieux vaut tout montrer que rien.
         if (!("IntersectionObserver" in window)) {
@@ -351,20 +352,31 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
           );
         }
 
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
+        /** Révèle chaque élément, une seule fois, à `margin` du bas de la fenêtre. */
+        const revealOnScroll = (elements: Iterable<HTMLElement>, margin: string) => {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
 
-              (entry.target as HTMLElement).setAttribute("data-revealed", "");
-              observer.unobserve(entry.target);
-            }
-          },
-          // Le bloc se révèle une fois franchement entré, pas au ras du bord.
-          { rootMargin: "0px 0px -15% 0px" },
-        );
+                entry.target.setAttribute("data-revealed", "");
+                observer.unobserve(entry.target);
+              }
+            },
+            { rootMargin: `0px 0px -${margin} 0px` },
+          );
 
-        for (const block of blocks) observer.observe(block);
+          for (const element of elements) observer.observe(element);
+        };
+
+        // Le bloc se révèle une fois franchement entré, pas au ras du bord.
+        revealOnScroll(blocks, "15%");
+        /*
+         * ⚠️ Une marge fixe pour les cascades : les boutons du contact sont tout
+         * en bas de l'accueil, et 15 % d'un très grand écran dépassent ce qui
+         * les suit. Ils resteraient invisibles, la page défilée à fond.
+         */
+        revealOnScroll(cascades, "64px");
 
         // Signale au garde-fou que la relève est assurée.
         root.setAttribute("data-reveal-ready", "");
