@@ -18,11 +18,14 @@ const { name, class: iconClass, box } = Astro.props;
   propre SVG. Au survol de l'élément `[data-glyph-hote]` qui le contient, il
   prend les couleurs de marque (`--skill-color*`, voir
   lib/skills.ts).
+
+  Sur téléphone, le SVG reste affiché : dans une tuile de 48 px, la trame n'a que
+  12 cellules de côté, et un logo au trait (React, Laravel) ne s'y lisait plus.
 */}
 <span class:list={["glyph-logo relative flex shrink-0 items-center justify-center", box]}>
   <Icon name={name} aria-hidden="true" class={iconClass} />
   {/* `size-full` : sans taille posée, un canvas mesure 300 px tant que la trame ne l'a pas dimensionné. */}
-  <canvas data-glyph-logo aria-hidden="true" class="absolute inset-0 size-full"></canvas>
+  <canvas data-glyph-logo aria-hidden="true" class="absolute inset-0 hidden size-full sm:block"></canvas>
 </span>
 
 <style>
@@ -31,7 +34,9 @@ const { name, class: iconClass, box } = Astro.props;
    * plus grand que lui : à 4 px la cellule, il faut 10 à 16 cellules de côté
    * pour qu'un logo se reconnaisse encore (40 px au contact, 64 px en tuile).
    */
-  :global(:root[data-glyph]) .glyph-logo > svg {
-    opacity: 0;
+  @media (width >= 40rem) {
+    :global(:root[data-glyph]) .glyph-logo > svg {
+      opacity: 0;
+    }
   }
 </style>

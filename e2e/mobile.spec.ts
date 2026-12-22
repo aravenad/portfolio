@@ -39,3 +39,21 @@ test("la liste mène à une fiche et à son sommaire", async ({ page }) => {
   await expect(details).not.toHaveAttribute("open");
   await expect(page.locator(target)).toBeInViewport();
 });
+
+test("la flèche remonte en haut sans couvrir le bas de la fiche", async ({ page }) => {
+  await page.goto("projects/dauphineo/");
+  const arrow = page.getByRole("button", { name: "Revenir en haut de la page" });
+  await expect(arrow).toBeHidden();
+
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(arrow).toBeVisible();
+  const box = (await arrow.boundingBox())!;
+  const neighbors = (await page.getByRole("navigation", { name: "Projets précédent et suivant" }).boundingBox())!;
+  const footer = (await page.locator("footer").boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(neighbors.y + neighbors.height);
+  expect(box.y + box.height).toBeLessThanOrEqual(footer.y);
+
+  await arrow.tap();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(arrow).toBeHidden();
+});

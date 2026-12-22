@@ -48,7 +48,10 @@ const schema = breadcrumbSchema(
           {index > 0 && <Chevron />}
 
           {crumb.href ? (
-            <a href={localizedUrl(crumb.href, lang)} class="transition hover:text-zinc-200">
+            <a
+              href={localizedUrl(crumb.href, lang)}
+              class="relative transition after:absolute after:inset-x-0 after:-inset-y-3 hover:text-zinc-200"
+            >
               {crumb.label}
             </a>
           ) : (

@@ -244,6 +244,8 @@ import chromeGlyph from "../../assets/chrome-glyph.webp";
     const boite = toile.canvas.parentElement!;
     const { width, height } = boite.getBoundingClientRect();
     if (width === 0 || height === 0) return;
+    // Un logo garde son SVG sur téléphone : son canvas y est masqué.
+    if (toile.logo && getComputedStyle(toile.canvas).display === "none") return;
 
     const ratio = window.devicePixelRatio || 1;
     const pixels = Math.max(1, Math.round(toile.cellule * ratio));

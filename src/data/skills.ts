@@ -48,7 +48,8 @@ export const technicalSkills: Skill[] = [
   // Le cyan officiel tomberait à 1,2:1 sur la tuile claire : en thème clair, le
   // bleu que react.dev emploie pour ses liens, assombri d'autant qu'il faut.
   { label: "React", icon: "simple-icons:react", color: "#61DAFB", colorLight: "#087EA4" },
-  { label: "Laravel", icon: "simple-icons:laravel", color: "#FF2D20" },
+  // Un cube en fil de fer : sans `lineArt`, sa trame restait pâle à côté des autres.
+  { label: "Laravel", icon: "simple-icons:laravel", color: "#FF2D20", lineArt: true },
   // Même correction que CSS pour le bleu ISO C++ (#00599C), à 2,6:1.
   { label: "C++", icon: "simple-icons:cplusplus", color: "#4083B5" },
   // Logo local (src/icons/java.svg) : simple-icons ne publie pas de logo Java,

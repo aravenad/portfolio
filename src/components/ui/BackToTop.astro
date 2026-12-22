@@ -1,0 +1,31 @@
+---
+import Arrow from "./Arrow.astro";
+import { useTranslations } from "../../data/ui";
+import { getLang } from "../../lib/i18n";
+
+const t = useTranslations(getLang(Astro.url.pathname));
+---
+
+{/*
+  Sur téléphone seulement : au-delà, la barre et le sommaire suffisent. Porté
+  par un bloc `sticky` de hauteur nulle, posé juste avant le pied de page, le
+  bouton s'arrête au-dessus de lui et ne couvre jamais ses liens. En fin de
+  page, il tient dans la marge basse du contenu.
+*/}
+<div class="pointer-events-none sticky bottom-0 z-40 h-0 sm:hidden">
+  <button
+    type="button"
+    data-back-to-top
+    aria-label={t.backToTop}
+    class="pointer-events-auto invisible absolute right-4 bottom-4 flex size-11 translate-y-2 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900/90 text-zinc-300 opacity-0 backdrop-blur transition hover:text-zinc-100 data-[visible]:visible data-[visible]:translate-y-0 data-[visible]:opacity-100"
+  >
+    <Arrow direction="up" />
+  </button>
+</div>
+
+<script>
+  import { wireBackToTop } from "../../lib/back-to-top";
+
+  const button = document.querySelector<HTMLButtonElement>("[data-back-to-top]");
+  if (button) wireBackToTop(button, window);
+</script>

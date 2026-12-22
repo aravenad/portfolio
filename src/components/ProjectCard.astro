@@ -5,8 +5,7 @@ import Badge from "./ui/Badge.astro";
 import Card from "./ui/Card.astro";
 import { useTranslations } from "../data/ui";
 import { getLang } from "../lib/i18n";
-import { getProjectHref, projectYears, type Project } from "../lib/projects";
-import { url } from "../lib/url";
+import { getProjectHref, projectImage, projectYears, type Project } from "../lib/projects";
 
 interface Props {
   project: Project;
@@ -21,14 +20,14 @@ interface Props {
 
 const { project, showTags = true, headingLevel = 3 } = Astro.props;
 const Heading = `h${headingLevel}` as const;
-const { title, summary, teaser, tags, kind, status, cover, screenshot, demo, team } = project.data;
+const { title, summary, teaser, tags, kind, status, cover, demo, team } = project.data;
 const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 // Le statut suit le type, au-dessus du titre. L'accent adouci ne garde son
 // contraste que sur fond sombre (9,3:1) ; sur le papier du thème clair, il
 // tombait à 3,8:1, sous les 4,5:1 d'un texte de 12 px. L'accent plein y fait 5,7:1.
 const statusClass = status === "en-cours" ? "text-accent/80 light:text-accent" : "text-zinc-500";
-const image = screenshot?.src ?? (demo && `${url(demo.src)}poster.webp`);
+const image = projectImage(project);
 const facts = [projectYears(project.data, t.projects.reworked), team].filter(Boolean);
 /** Les premières étiquettes suffisent sur une carte ; la fiche les a toutes. */
 const mainTags = tags.slice(0, 4);

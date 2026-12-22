@@ -229,6 +229,7 @@ const fr = {
     projects: "Projets",
   },
 
+  backToTop: "Revenir en haut de la page",
   pagination: {
     previous: "Précédent",
     next: "Suivant",
@@ -559,6 +560,7 @@ const en = {
     projects: "Projects",
   },
 
+  backToTop: "Back to top",
   pagination: {
     previous: "Previous",
     next: "Next",

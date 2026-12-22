@@ -1,0 +1,63 @@
+---
+import ProjectCover from "./ProjectCover.astro";
+import Arrow from "./ui/Arrow.astro";
+import Card from "./ui/Card.astro";
+import { useTranslations } from "../data/ui";
+import { getLang, localizedUrl } from "../lib/i18n";
+import { getProjectHref, projectImage, type Project } from "../lib/projects";
+
+interface Props {
+  previous?: Project;
+  next?: Project;
+}
+
+const { previous, next } = Astro.props;
+const lang = getLang(Astro.url.pathname);
+const t = useTranslations(lang);
+
+const neighbors = [
+  { project: previous, label: t.pagination.previous, isNext: false },
+  { project: next, label: t.pagination.next, isNext: true },
+].flatMap(({ project, ...rest }) => (project ? [{ project, ...rest }] : []));
+---
+
+{/*
+  Le bas d'une fiche : ses deux voisines, chacune en carte entière à toucher,
+  avec sa vignette, puis le retour à la liste. Empilées sur téléphone, côte à
+  côte au-delà, où la suivante se cale à droite même seule.
+*/}
+<nav class="mt-16 border-t border-zinc-900 pt-8 sm:mt-20 sm:pt-10" aria-label={t.projects.neighbors}>
+  <ul class="grid gap-3 sm:grid-cols-2 sm:gap-4">
+    {
+      neighbors.map(({ project, label, isNext }) => (
+        <li class:list={[isNext && "sm:col-start-2"]}>
+          <Card
+            href={getProjectHref(project, lang)}
+            class:list={["flex h-full min-h-20 overflow-hidden", isNext && "sm:flex-row-reverse sm:text-right"]}
+          >
+            <ProjectCover
+              cover={project.data.cover}
+              image={projectImage(project)}
+              class={isNext ? "w-24 shrink-0 border-r sm:border-r-0 sm:border-l" : "w-24 shrink-0 border-r"}
+            />
+            <span class="flex min-w-0 flex-1 flex-col justify-center gap-1 px-4 py-3">
+              <span class:list={["flex items-center gap-2 text-xs text-zinc-400", isNext && "sm:justify-end"]}>
+                {!isNext && <Arrow direction="left" class="transition group-hover:-translate-x-1 group-hover:text-accent" />}
+                {label}
+                {isNext && <Arrow class="transition group-hover:translate-x-1 group-hover:text-accent" />}
+              </span>
+              <span class="font-medium text-zinc-100">{project.data.title}</span>
+            </span>
+          </Card>
+        </li>
+      ))
+    }
+  </ul>
+
+  <a
+    href={localizedUrl("/projects", lang)}
+    class="mt-3 inline-flex min-h-11 items-center text-sm text-zinc-400 transition hover:text-zinc-100"
+  >
+    {t.sitemap.allProjects}
+  </a>
+</nav>

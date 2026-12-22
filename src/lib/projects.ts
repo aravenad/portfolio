@@ -12,6 +12,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
 import { defaultLang, localizedUrl, type Lang } from "./i18n";
+import { url } from "./url";
 
 /** Une fiche, quelle que soit sa langue : les deux collections ont le même schéma. */
 export type Project = CollectionEntry<"projects"> | CollectionEntry<"projectsEn">;
@@ -19,6 +20,11 @@ export type Project = CollectionEntry<"projects"> | CollectionEntry<"projectsEn"
 /** URL d'une fiche. */
 export function getProjectHref(project: Project, lang: Lang = defaultLang): string {
   return localizedUrl(`/projects/${project.id}`, lang);
+}
+
+/** L'image d'une carte : la capture de la fiche, ou l'image d'attente de sa démo. */
+export function projectImage({ data: { screenshot, demo } }: Project) {
+  return screenshot?.src ?? (demo && `${url(demo.src)}poster.webp`);
 }
 
 /** Tous les projets, triés par `order` croissant, fiches à venir comprises. */

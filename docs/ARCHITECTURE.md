@@ -53,7 +53,7 @@ src/content/projects/*.md ─┴─> src/lib/projects.ts ─> sections/ ─> com
 | :--- | :--- | :--- |
 | `/` | `Home.astro` | Hero, à propos, projets mis en avant, compétences ×2, parcours, contact |
 | `/projects` | `ProjectsListPage.astro` | Tous les projets, les principaux en plus grand |
-| `/projects/<fichier>` | `ProjectDetail.astro` | Une fiche, son sommaire, les projets voisins |
+| `/projects/<fichier>` | `ProjectDetail.astro` | Une fiche, son sommaire, les projets voisins (`ProjectNeighbors.astro`) |
 
 La version anglaise a les mêmes routes, préfixées par `/en` :
 `/en/`, `/en/projects/<fichier>`…
@@ -158,6 +158,7 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 | :--- | :--- | :--- |
 | Menu mobile, lien de la page courante, fil d'Ariane dans la barre | `layout/Header.astro` | `lib/nav.ts` |
 | Sommaire des fiches et curseur de lecture | `ui/TableOfContents.astro` | `lib/toc.ts` |
+| Retour en haut, sur téléphone seulement, après deux écrans | `ui/BackToTop.astro` | `lib/back-to-top.ts`, `e2e/mobile.spec.ts` |
 | Bouton de thème, changement en fondu | `layout/Header.astro` | `lib/theme.ts` |
 | Position de lecture gardée en changeant de langue | `layout/Header.astro`, `layouts/BaseLayout.astro` | `lib/lang-switch.ts`, `e2e/language.spec.ts` |
 | Apparition au défilement | `layouts/BaseLayout.astro` | `e2e/header.spec.ts` |
@@ -253,8 +254,9 @@ Elle lit une copie réduite de la matière
 `data-glyph`).
 Le même moteur trame, figées, les couvertures de projet. Il trame aussi des logos (`ui/GlyphLogo.astro`) : ceux des tuiles de
 compétences et les profils LinkedIn et GitHub du contact. La source est leur
-propre SVG, rendu à un pixel par cellule de 4 px (16 × 16 en tuile, 12 × 12 sur
-téléphone, 10 × 10 au contact, où le téléphone prend le logo vectoriel à côté du nom). Ils sont dans la palette au repos, et au survol de leur hôte
+propre SVG, rendu à un pixel par cellule de 4 px (16 × 16 en tuile, 10 × 10 au
+contact). Sur téléphone, le logo vectoriel reste affiché : à 12 cellules de côté, un
+logo au trait (React, Laravel) était illisible. Les logos tramés sont dans la palette au repos, et au survol de leur hôte
 (`[data-glyph-hote]`) ils prennent les couleurs de marque `--skill-color*`
 (`lib/skills.ts`). Le SVG reste dans la page, effacé.
 Enfin, chaque `ui/Button.astro` cache un fragment de la matière (cellules de

@@ -17,10 +17,10 @@ const entries = getTocEntries(headings);
 const t = useTranslations(getLang(Astro.url.pathname));
 
 /*
- * Le titre est aligné sur les entrées de premier niveau, en retrait du bord du
- * bloc comme elles.
+ * Dans la colonne de droite, le titre est aligné sur les entrées de premier
+ * niveau, en retrait du bord. Sur téléphone, il tient le bord du texte.
  */
-const title = "pl-4 text-sm font-semibold text-zinc-100";
+const title = "text-sm lg:pl-4 font-semibold text-zinc-100";
 ---
 
 {
