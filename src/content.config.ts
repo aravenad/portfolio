@@ -49,8 +49,8 @@ const schema = ({ image }: SchemaContext) => z.object({
   /** Motif de la couverture sur la carte, identique dans les deux langues. */
   cover: z.enum(COVERS).optional(),
   /**
-   * La capture qui montre le mieux le projet : elle ouvre la fiche, légendée,
-   * et remplace le motif sur la carte. `alt` la décrit, `caption` s'affiche.
+   * La capture qui montre le mieux le projet : elle ouvre la fiche, légendée.
+   * La carte garde son motif. `alt` la décrit, `caption` s'affiche.
    */
   screenshot: z.object({ src: image(), alt: text(), caption: text() }).optional(),
   /**

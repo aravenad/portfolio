@@ -86,6 +86,15 @@ describe("measure", () => {
     expect(measure(dist).pdf).toEqual({ file: "cv-public-en.pdf", bytes: 600 });
   });
 
+  it("compte les dossiers de projet à part des CV", () => {
+    write("cv-public.pdf", Buffer.alloc(400));
+    write("dossiers/projet.pdf", Buffer.alloc(900));
+
+    const measures = measure(dist);
+    expect(measures.pdf).toEqual({ file: "cv-public.pdf", bytes: 400 });
+    expect(measures.dossier).toEqual({ file: join("dossiers", "projet.pdf"), bytes: 900 });
+  });
+
   it("mesure zéro sur un site vide", () => {
     mkdirSync(join(dist, "_astro"));
     expect(measure(dist)).toEqual({
@@ -97,6 +106,7 @@ describe("measure", () => {
       card: { file: "", bytes: 0 },
       demos: 0,
       pdf: { file: "", bytes: 0 },
+      dossier: { file: "", bytes: 0 },
     });
   });
 });
@@ -111,6 +121,7 @@ describe("check", () => {
     card: { file: "og-v6.jpg", bytes: 90 },
     demos: 1000,
     pdf: { file: "cv.pdf", bytes: 200 },
+    dossier: { file: "dossiers/projet.pdf", bytes: 300 },
   };
   const limits = { js: 100, jsGzip: 60, cssGzip: 20, htmlGzip: 40, image: 400 };
 

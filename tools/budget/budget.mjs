@@ -41,6 +41,10 @@ export const LIMITS = {
   // fois sa structure compressée. Un export brut (85 Ko), ou avec une image
   // restée en PNG, dépasse le plafond.
   pdf: 70 * 1024,
+  // Le plus lourd des dossiers de projet (4,4 Mo, 65 pages de schémas et de
+  // maquettes), téléchargé seulement à la demande. L'export brut (9,5 Mo)
+  // dépasse le plafond.
+  dossier: 5.2 * 1024 * 1024,
 };
 
 /** Les images que les pages affichent ; les JPEG sont les cartes d'aperçu, lues par LinkedIn. */
@@ -77,7 +81,10 @@ export function measure(dist) {
   const css = assets.filter((path) => path.endsWith(".css"));
   const sum = (paths, size) => paths.reduce((total, path) => total + size(path), 0);
   const raw = (path) => statSync(path).size;
-  const inDemos = (path) => relative(dist, path).split(/[\\/]/)[0] === "demos";
+  const inFolder = (name) => (path) => relative(dist, path).split(/[\\/]/)[0] === name;
+  const inDemos = inFolder("demos");
+  const inDossiers = inFolder("dossiers");
+  const pdfs = all.filter((path) => path.toLowerCase().endsWith(".pdf"));
 
   return {
     js: sum(js, raw),
@@ -87,7 +94,8 @@ export function measure(dist) {
     image: largest(assets.filter((path) => VISITOR_IMAGE.test(path)), raw, dist),
     card: largest(all.filter((path) => CARD.test(path) && !inDemos(path)), raw, dist),
     demos: sum(all.filter(inDemos), raw),
-    pdf: largest(all.filter((path) => path.toLowerCase().endsWith(".pdf")), raw, dist),
+    pdf: largest(pdfs.filter((path) => !inDossiers(path)), raw, dist),
+    dossier: largest(pdfs.filter(inDossiers), raw, dist),
   };
 }
 
@@ -110,6 +118,7 @@ const LABELS = {
   card: "Image d'aperçu",
   demos: "Démos jouables",
   pdf: "CV en PDF, le plus lourd",
+  dossier: "Dossier de projet en PDF, le plus lourd",
 };
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1).replace(".", ",")} Ko`;

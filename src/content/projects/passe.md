@@ -10,6 +10,10 @@ year: 2026
 order: 2
 cover: phone
 featured: true
+screenshot:
+  src: "../../assets/projects/passe/maquettes.webp"
+  alt: "Trois écrans de téléphone. L'accueil : une recherche, puis les tuiles Santé, Alimentaire, Autres aides et Carte. Le pôle Alimentation : les distributions du jour. Le formulaire pour publier une distribution."
+  caption: "Maquettes de l'équipe : l'accueil sans compte, les distributions et leur publication par une association."
 role:
   - "Je suis chef de projet. Je planifie les étapes de deux semaines d'un cycle en V et je suis les tâches sur Jira en Kanban. Je mène les points d'avancement et je fais le lien avec les coachs."
   - "J'ai cadré le projet. J'ai classé le périmètre avec la méthode MoSCoW et tenu le registre des contraintes et des risques. J'ai prévu une version réduite de chaque cas d'utilisation."
@@ -20,7 +24,7 @@ ac: ["AC21.01", "AC21.02", "AC25.02", "AC25.03", "AC25.04", "AC26.02", "AC26.03"
 learned:
   - "Cadrer un produit à partir d'un pitch : problème, utilisateurs visés, priorités et risques."
   - "Coter des risques selon leur impact et leur probabilité, et prévoir une version de repli pour chaque cas d'utilisation."
-  - "Piloter un cycle en V, où chaque étape de conception prépare les tests qui la vérifieront."
+  - "Adapter la méthode au calendrier : passer de Scrum à un cycle en V, où chaque étape de conception prépare ses tests."
   - "Organiser une équipe en Kanban : points courts, relecture par un pair et définition du terminé."
 ---
 
@@ -58,9 +62,14 @@ les services officiels et ne les remplace pas.
 
 ## Réalisation
 
+Les dossiers des deux premières phases sont en ligne. Les noms de l'équipe et des
+enseignants y sont masqués, comme les profils de personnalité de mes
+coéquipiers.
+
 ### Phase 1 : cadrage et besoins
 
-Nous avons rendu cette phase le 20 novembre 2026.
+Cette phase a duré du 20 octobre au 20 novembre 2026. Lire le [dossier de la
+phase 1](/dossiers/passe-phase-1.pdf) (PDF, 22 pages, 0,7 Mo).
 
 Deux enquêtes nationales orientent la conception. Un étudiant sur trois a déjà
 sauté des repas faute d'argent. Moins de trois étudiants en détresse sur dix
@@ -68,30 +77,55 @@ ont consulté. Nous avons comparé cinq solutions existantes. Aucune ne réunit
 le filtrage selon le profil, une carte, la santé, l'alimentation et la
 publication par les associations locales.
 
-Nous avons classé le périmètre avec la méthode MoSCoW. Nous avons coté chaque
-risque selon son impact et sa probabilité. Après traitement, aucun ne dépasse
-une criticité de 4 sur 9. Chaque cas d'utilisation a une version réduite, à
-livrer si le temps manque.
+À partir de quatre personas, nous avons défini 27 besoins et 15 cas
+d'utilisation. La méthode MoSCoW en retient 14 besoins indispensables, répartis
+dans huit cas d'utilisation. Chaque cas a une version réduite, à livrer si le
+temps manque.
 
-Nous avons tiré les récits utilisateur et les cas d'utilisation de cinq
-personas. Huit cas d'utilisation sont indispensables. Les exigences non
-fonctionnelles sont mesurables :
+Nous avons coté 21 risques selon leur impact et leur probabilité. Dix étaient
+critiques. Après traitement, aucun ne dépasse une criticité de 4 sur 9.
+
+Les exigences sont mesurables :
 
 - un service trouvé en moins de deux minutes ;
-- le niveau AA des WCAG 2.2 ;
-- un affichage en moins de 2,5 s en 4G.
+- une note d'au moins 70 sur 100 au questionnaire SUS, qui mesure la facilité
+  d'usage ;
+- un contraste de 4,5:1 et des boutons de 44 px, selon les WCAG 2.2 ;
+- un accueil affiché en moins de 2,5 s en 4G.
 
 ### Phase 2 : conception
 
-Nous avons rendu cette phase le 18 décembre 2026. Le modèle de données donne
-un script testé sur PostgreSQL 17. Des diagrammes de séquence, un diagramme de
-classes et des processus en BPMN décrivent trois parcours. Ce sont
-l'inscription, la publication d'un événement et la demande de compte d'une
-association.
+Cette phase a duré du 23 novembre au 18 décembre 2026. Lire le [dossier de la
+phase 2](/dossiers/passe-phase-2.pdf) (PDF, 65 pages, 4,4 Mo).
 
-Nous avons dessiné les maquettes pour téléphone et pour ordinateur. Nous les
-avons évaluées avec les critères de Bastien et Scapin. Un plan de tests relie
-chaque besoin indispensable à un résultat observable.
+- **Données** : le modèle compte 17 entités. Nous avons testé son script de
+  création sur PostgreSQL 17.
+- **Modèles** : nous avons décrit l'inscription, la publication d'un événement
+  et la demande de compte d'une association. Le diagramme de classes a révélé
+  quatre écarts entre nos modèles. Nous les avons tranchés avant de coder.
+- **Maquettes** : elles couvrent six parcours, avec 72 écrans de téléphone et
+  68 d'ordinateur. Notre revue, avec les critères de Bastien et Scapin, a
+  relevé seize défauts à corriger ou à arbitrer.
+- **Vie privée** : le compte demande une adresse, un mot de passe, l'âge minimum
+  et l'accord aux conditions. Chaque autre usage a sa propre case, décochée.
+  Aucune question ne porte sur l'état psychologique.
+- **Tests** : treize scénarios couvrent les 14 besoins indispensables. Nous les
+  jouerons en janvier.
+- **Utilisateurs** : un cinquième persona, l'administratrice, complète les
+  quatre premiers.
+
+### Ce que nous avons changé en route
+
+- **La méthode** : nous avions commencé avec Scrum. Nous sommes passés à un
+  cycle en V. Il convient mieux à trois rendus fixes et à des besoins arrêtés
+  dès la première phase.
+- **L'environnement** : les sessions de l'IUT n'ont pas Docker. Tout le monde
+  utilise donc les mêmes versions de PHP et de PostgreSQL.
+- **Le contenu** : nous visions 30 fiches réelles. Nous en livrerons 10 à 20,
+  chacune relue contre sa source.
+- **La langue** : l'absence de version anglaise est le défaut le plus grave de
+  notre revue. Nous l'acceptons pour cette version, avec des textes en français
+  simple.
 
 ### Architecture et choix techniques
 
@@ -101,33 +135,41 @@ avons donc choisi des outils proches de ces acquis :
 - **Symfony 7.4 et Twig** rendent les pages côté serveur. Elles restent
   légères sur un téléphone modeste.
 - **PostgreSQL 17** garde les données.
-- **Leaflet et OpenStreetMap** affichent la carte.
+- **Leaflet et OpenStreetMap** affichent la carte, sans clé payante.
 - **EasyAdmin** sert le back-office.
 
-L'application tournera sur deux machines virtuelles de l'IUT2. La première
-accueille la recette et la démonstration. Seule la démonstration est publique,
-en HTTPS. La seconde accueille la base. Elle n'accepte que les connexions de
+L'application tournera sur deux machines virtuelles de l'IUT2. Elle ne sera pas
+ouverte sur Internet. La première machine accueille la recette et la
+démonstration, servie en HTTPS. La seconde accueille la base. Elle n'accepte que les connexions de
 la première, en TLS. Nous n'avons pas de serveur de courriel : les messages
-partent par l'API de Brevo. GitLab CI déploie la recette après les tests.
+partiront par l'API de Brevo. GitLab CI déploiera la recette après les tests.
+
+Nous avons déjà créé un premier projet Symfony sur une session de l'IUT. Il
+n'est pas encore relié à la base.
 
 ### Organisation
 
-L'équipe compte cinq étudiants du parcours RA et deux du parcours DACS. Elle
-suit un cycle en V : chaque étape de conception prépare les tests qui la
-vérifieront. Une étape dure deux semaines et se termine par une revue avec les
-coachs.
+L'équipe compte cinq étudiants du parcours RA et deux du parcours DACS. Chacun
+est garant d'un domaine et a un suppléant. Une étape dure deux semaines et se
+termine par une revue avec les coachs.
 
 Nous suivons les tâches sur Jira en Kanban. Une tâche est terminée quand un
-pair l'a relue et qu'elle est fusionnée sur Git.
+pair l'a relue et qu'elle est fusionnée sur Git. Nous ne planifions que 80 % de
+notre temps, pour absorber les imprévus.
+
+La conception détaillée était l'étape la plus chargée : 36 points, pour une
+capacité de 22 à 33. Si une partie de ce travail déborde sur janvier, nous
+livrerons les versions réduites prévues dès la première phase.
 
 ## À venir
 
-- **Phase 3**, du 4 au 22 janvier 2027 : nous développerons les fonctions
-  indispensables, en commençant par la consultation sans compte. Nous
-  saisirons 10 à 20 fiches réelles et sourcées. Nous ferons ensuite les tests
-  de bout en bout et d'accessibilité.
-- **Tests avec utilisateurs**, les 19 et 20 janvier : douze étudiants
-  essaieront l'application, dont cinq à voix haute. Ils rempliront le
-  questionnaire SUS. La soutenance finale et la démonstration suivront.
+- **Développement**, du 4 au 15 janvier 2027 : nous commencerons par la
+  consultation sans compte. Viendront ensuite les comptes, l'espace des
+  associations et l'administration.
+- **Tests avec utilisateurs**, les 19 et 20 janvier : douze étudiants feront
+  six tâches sur téléphone, dont cinq étudiants à voix haute. Ils rempliront le
+  questionnaire SUS.
+- **Validation et soutenance**, du 18 au 22 janvier : nous vérifierons chaque
+  parcours, l'accessibilité et la sécurité. La démonstration suivra.
 
 J'ajouterai ici des captures de l'application et un bilan.

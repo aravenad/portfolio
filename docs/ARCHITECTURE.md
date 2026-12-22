@@ -347,7 +347,7 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 Pour une capture légendée, placer le WebP dans `src/assets/projects/<nom>/`.
 Dans la fiche, écrire l'image seule sur sa ligne, avec une description et
 un titre. La fiche anglaise se trouve un niveau plus bas, donc son chemin
-commence par `../../../assets/`. Pour en faire la couverture du projet, la
+commence par `../../../assets/`. Pour ouvrir la fiche avec elle, la
 déclarer plutôt dans l'en-tête, avec `screenshot` (`src`, `alt`, `caption`).
 
 ```md
@@ -428,8 +428,8 @@ request vers `main`, ou à la main (onglet Actions, « Run workflow »).
 
 **Budget de performance.** `budget/budget.mjs` mesure `dist/` : JavaScript
 total (brut et gzip), CSS gzip, page HTML la plus lourde, plus grosse image
-servie aux pages, image d'aperçu du site (`og-v6.jpg`), poids total des démos (`demos/`) et plus lourd des CV
-en PDF. Chaque poste a un plafond,
+servie aux pages, image d'aperçu du site (`og-v6.jpg`), poids total des démos (`demos/`), plus lourd des CV
+en PDF et plus lourd des dossiers de projet (`dossiers/`). Chaque poste a un plafond,
 15 à 20 % au-dessus de sa taille au moment où il est fixé ; un dépassement fait
 échouer le job `build`, donc le déploiement. Relever un plafond se fait dans
 un commit qui dit pourquoi.
@@ -461,3 +461,8 @@ Le script réencode les images en JPEG et laisse le reste octet pour octet
 (texte, polices, liens). Ghostscript ferait la même économie mais réécrit les
 polices, et cassait les ligatures de l'export anglais au copier. Le budget
 plafonne le plus lourd des deux PDF : un export oublié le fait échouer.
+
+Les dossiers de PASSE (`public/dossiers/`) sont des versions publiques : les noms
+des coéquipiers et des enseignants, les profils Belbin des coéquipiers et le lien
+Figma ont été retirés du texte, pas seulement couverts, et les images recompressées. Ne jamais y copier l'original,
+ni ajouter au dépôt la liste des noms à masquer.
