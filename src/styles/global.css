@@ -929,7 +929,7 @@ html {
   font-weight: 500;
 }
 
-.prose .pn-detail > div > * + * {
+.prose .pn-detail > div > div > * + * {
   margin-top: 1.25em;
 }
 

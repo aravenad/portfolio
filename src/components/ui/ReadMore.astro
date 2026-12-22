@@ -16,6 +16,9 @@ const { label = t.readMore, class: className } = Astro.props;
   La suite d'un texte, repliée : un `<details>` natif, qui s'ouvre sans script
   et que la recherche du navigateur déplie d'elle-même. Rien n'est retiré de la
   page, seulement mis de côté pour qui veut lire en diagonale.
+
+  Il se déplie et se replie en CSS seul. Un navigateur qui ne connaît pas
+  `::details-content` l'ouvre d'un coup, comme avant.
 */}
 <details class:list={["read-more group", className]}>
   <summary
@@ -25,7 +28,7 @@ const { label = t.readMore, class: className } = Astro.props;
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
-      class="size-4 transition-transform group-open:rotate-180"
+      class="size-4 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
       fill="none"
       stroke="currentColor"
       stroke-width="1.5"
@@ -33,13 +36,46 @@ const { label = t.readMore, class: className } = Astro.props;
       <path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
   </summary>
-  <div class="mt-2">
-    <slot />
+  {/* L'écart est dans le bloc intérieur : sur la rangée, il l'empêcherait d'atteindre zéro. */}
+  <div class="read-more-body">
+    <div class="mt-2">
+      <slot />
+    </div>
   </div>
 </details>
 
 <style>
   .read-more > summary::-webkit-details-marker {
     display: none;
+  }
+
+  /*
+   * La hauteur passe par une rangée de grille, de `0fr` à `1fr` : Firefox
+   * n'anime pas vers `height: auto`. ⚠️ `content-visibility` doit figurer dans
+   * la transition, sans quoi le texte disparaît d'un coup à la fermeture.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .read-more::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease-out,
+        content-visibility 0.35s allow-discrete;
+    }
+
+    .read-more[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    /* La marge de coupe laisse voir le contour de focus d'un lien au bord. */
+    .read-more-body {
+      min-width: 0;
+      min-height: 0;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+    }
   }
 </style>

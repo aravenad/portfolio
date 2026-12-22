@@ -243,8 +243,8 @@ seul ; le reste du gabarit monte en fondu (`.page-enter`).
 
 **Textes longs repliés.** Sur l'accueil, À propos et les deux sections de
 compétences n'ouvrent qu'un chapeau (`lead` dans `ui.ts`) ; la suite passe dans
-un repli (`ui/ReadMore.astro`, un `<details>` natif : sans script, et la
-recherche du navigateur le déplie). De même pour le détail des postes d'une
+un repli (`ui/ReadMore.astro`, un `<details>` natif : sans script, animé en
+CSS, et la recherche du navigateur le déplie). De même pour le détail des postes d'une
 entrée du parcours et celui des apprentissages d'une fiche.
 
 **Trame de glyphes.** `ui/GlyphField.astro` recompose la matière en glyphes
