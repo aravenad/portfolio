@@ -1,24 +1,17 @@
 ---
-import type { ImageMetadata } from "astro";
-import { Image } from "astro:assets";
 import type { Cover } from "../types";
 
 interface Props {
   cover?: Cover;
-  /** Une image du projet, à la place du motif. */
-  image?: ImageMetadata | string;
   class?: string;
 }
 
-const { cover, image, class: className } = Astro.props;
+const { cover, class: className } = Astro.props;
 
 /*
- * La couverture d'une carte projet. Une image du projet s'il y en a une : la
- * capture de sa fiche, ou l'image d'attente de sa démo. Ses couleurs sont
- * retenues au repos et reviennent au survol (`.cover-image`, global.css), comme
- * celles des logos.
- *
- * Sinon, la matière métallique du haut de page (`.project-cover` dans
+ * La couverture d'une carte projet, la même pour toutes : une capture ne
+ * paraît que sur la fiche, pour que les cartes gardent un seul style. C'est la
+ * matière métallique du haut de page (`.project-cover` dans
  * global.css), cadrée différemment pour chaque motif et tramée en glyphes
  * (ui/GlyphField.astro), sous un dessin au trait qui dit de quoi parle le
  * projet : un diagramme de classes, un schéma de base, un téléphone…
@@ -44,32 +37,17 @@ const framing: Record<Cover, string> = {
   map: "--cover-x: 90%; --cover-y: 24%",
   phone: "--cover-x: 28%; --cover-y: 58%",
 };
-
-// Au format de la carte (8:5), la capture tient entière. La vignette du
-// téléphone, étroite, en garde le côté gauche, où est le logo du site ; l'image
-// d'attente d'une démo, elle, se cadre sur son sujet.
-const picture = [
-  "cover-image absolute inset-0 size-full object-cover",
-  typeof image === "string" ? "object-[50%_55%]" : "object-left",
-];
 ---
 
 <div
   aria-hidden="true"
-  class:list={[!image && "project-cover", "relative overflow-hidden border-zinc-800", className]}
-  style={cover && !image ? framing[cover] : undefined}
+  class:list={["project-cover relative overflow-hidden border-zinc-800", className]}
+  style={cover ? framing[cover] : undefined}
 >
-  {
-    typeof image === "string" ? (
-      <img src={image} alt="" loading="lazy" decoding="async" class:list={picture} />
-    ) : (
-      image && <Image src={image} alt="" widths={[400, 800]} sizes="(width < 40rem) 7rem, 36rem" class:list={picture} />
-    )
-  }
   {/* La matière tramée en glyphes, peinte par GlyphField.astro. */}
-  {!image && <canvas data-glyph-cover class="glyph-cover" />}
+  <canvas data-glyph-cover class="glyph-cover" />
   {
-    cover && !image && (
+    cover && (
       <svg
         viewBox="0 0 320 180"
         fill="none"

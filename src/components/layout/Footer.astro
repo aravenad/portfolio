@@ -38,8 +38,12 @@ const pageLink = "inline-flex min-h-11 items-center whitespace-nowrap transition
       </span>
     </p>
 
-    {/* Elle va à la ligne si le texte est agrandi (WCAG 1.4.4) : sinon toute la page défile en largeur. */}
-    <ul class="flex flex-wrap items-center gap-x-6">
+    {/*
+      Elle va à la ligne si le texte est agrandi (WCAG 1.4.4) : sinon toute la
+      page défile en largeur. Sur téléphone, elle laisse la droite à la flèche
+      de retour en haut (ui/BackToTop.astro).
+    */}
+    <ul class="flex flex-wrap items-center gap-x-6 max-sm:pr-14">
       {
         localized(lang, { fr: socialLinks, en: socialLinksEn }).map((link) => (
           <li>

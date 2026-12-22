@@ -62,10 +62,10 @@ La version anglaise a les mêmes routes, préfixées par `/en` :
   accueil, projets précédent et suivant.
 - **L'accueil** montre les trois premiers projets `featured: true`, ou les trois
   premiers tout court s'il n'y en a aucun.
-- **Chaque carte projet a une couverture** (`ProjectCover.astro`) : la capture
-  de la fiche (`screenshot`) ou l'image d'attente de sa démo, presque
-  monochrome au repos, en couleurs au survol. Sans image, un cadrage de la
-  matière du haut de page, sous un motif au trait choisi par `cover`.
+- **Chaque carte projet a une couverture** (`ProjectCover.astro`) : un cadrage
+  de la matière du haut de page, sous un motif au trait choisi par `cover`. Les
+  captures (`screenshot`) ne paraissent que sur les fiches, pour que toutes les
+  cartes gardent le même style.
 - **La liste met en avant ses premières cartes**, à deux par rangée au lieu de
   trois. `wideCount` (`src/lib/projects.ts`) en choisit le nombre pour que la
   dernière rangée soit toujours pleine.
@@ -158,7 +158,7 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 | :--- | :--- | :--- |
 | Menu mobile, lien de la page courante, fil d'Ariane dans la barre | `layout/Header.astro` | `lib/nav.ts` |
 | Sommaire des fiches et curseur de lecture | `ui/TableOfContents.astro` | `lib/toc.ts` |
-| Retour en haut, sur téléphone seulement, après deux écrans | `ui/BackToTop.astro` | `lib/back-to-top.ts`, `e2e/mobile.spec.ts` |
+| Retour en haut, sur téléphone seulement, après deux écrans, jusque dans le pied de page | `ui/BackToTop.astro` | `lib/back-to-top.ts`, `e2e/mobile.spec.ts` |
 | Bouton de thème, changement en fondu | `layout/Header.astro` | `lib/theme.ts` |
 | Position de lecture gardée en changeant de langue | `layout/Header.astro`, `layouts/BaseLayout.astro` | `lib/lang-switch.ts`, `e2e/language.spec.ts` |
 | Apparition au défilement | `layouts/BaseLayout.astro` | `e2e/header.spec.ts` |

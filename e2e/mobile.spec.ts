@@ -40,7 +40,7 @@ test("la liste mène à une fiche et à son sommaire", async ({ page }) => {
   await expect(page.locator(target)).toBeInViewport();
 });
 
-test("la flèche remonte en haut sans couvrir le bas de la fiche", async ({ page }) => {
+test("la flèche descend dans le pied de page sans couvrir ses liens, et remonte en haut", async ({ page }) => {
   await page.goto("projects/dauphineo/");
   const arrow = page.getByRole("button", { name: "Revenir en haut de la page" });
   await expect(arrow).toBeHidden();
@@ -50,10 +50,14 @@ test("la flèche remonte en haut sans couvrir le bas de la fiche", async ({ page
   // La position finale, pas celle du glissement d'apparition.
   await arrow.evaluate((button) => Promise.all(button.getAnimations().map(({ finished }) => finished)));
   const box = (await arrow.boundingBox())!;
-  const neighbors = (await page.getByRole("navigation", { name: "Projets précédent et suivant" }).boundingBox())!;
   const footer = (await page.locator("footer").boundingBox())!;
-  expect(box.y).toBeGreaterThanOrEqual(neighbors.y + neighbors.height);
-  expect(box.y + box.height).toBeLessThanOrEqual(footer.y);
+  expect(box.y).toBeGreaterThanOrEqual(footer.y);
+  expect(box.y + box.height).toBeLessThanOrEqual(footer.y + footer.height);
+  for (const link of await page.locator("footer a").all()) {
+    const { x, y, width, height } = (await link.boundingBox())!;
+    const apart = x + width <= box.x || y + height <= box.y || y >= box.y + box.height;
+    expect(apart, await link.innerText()).toBe(true);
+  }
 
   await arrow.tap();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);

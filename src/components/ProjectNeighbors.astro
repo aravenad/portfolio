@@ -4,7 +4,7 @@ import Arrow from "./ui/Arrow.astro";
 import Card from "./ui/Card.astro";
 import { useTranslations } from "../data/ui";
 import { getLang, localizedUrl } from "../lib/i18n";
-import { getProjectHref, projectImage, type Project } from "../lib/projects";
+import { getProjectHref, type Project } from "../lib/projects";
 
 interface Props {
   previous?: Project;
@@ -37,7 +37,6 @@ const neighbors = [
           >
             <ProjectCover
               cover={project.data.cover}
-              image={projectImage(project)}
               class={isNext ? "w-24 shrink-0 border-r sm:border-r-0 sm:border-l" : "w-24 shrink-0 border-r"}
             />
             <span class="flex min-w-0 flex-1 flex-col justify-center gap-1 px-4 py-3">

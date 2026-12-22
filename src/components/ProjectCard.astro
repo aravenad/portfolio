@@ -5,7 +5,7 @@ import Badge from "./ui/Badge.astro";
 import Card from "./ui/Card.astro";
 import { useTranslations } from "../data/ui";
 import { getLang } from "../lib/i18n";
-import { getProjectHref, projectImage, projectYears, type Project } from "../lib/projects";
+import { getProjectHref, projectYears, type Project } from "../lib/projects";
 
 interface Props {
   project: Project;
@@ -27,7 +27,6 @@ const t = useTranslations(lang);
 // contraste que sur fond sombre (9,3:1) ; sur le papier du thème clair, il
 // tombait à 3,8:1, sous les 4,5:1 d'un texte de 12 px. L'accent plein y fait 5,7:1.
 const statusClass = status === "en-cours" ? "text-accent/80 light:text-accent" : "text-zinc-500";
-const image = projectImage(project);
 // « 2024, repris en 2026, en équipe de 7 » : une seule phrase, une majuscule.
 const facts = [projectYears(project.data, t.projects.reworked), team]
   .filter((fact) => fact !== undefined)
@@ -47,7 +46,6 @@ const mainTags = tags.slice(0, 4);
 >
   <ProjectCover
     cover={cover}
-    image={image}
     class="w-[min(7rem,33%)] shrink-0 border-r sm:aspect-[8/5] sm:w-auto sm:border-r-0 sm:border-b"
   />
 
