@@ -11,6 +11,12 @@ export function isExternal(href: unknown): href is string {
   return typeof href === "string" && /^https?:\/\//i.test(href);
 }
 
+/** Un PDF du portfolio, comme les dossiers de PASSE (public/dossiers/). */
+export function isPdf(href: unknown): href is string {
+  return typeof href === "string" && /^\/[^?#]*\.pdf(?:[?#]|$)/i.test(href);
+}
+
+/** La même flèche que sous l'audit d'accessibilité : même taille, même élan au survol du lien (`group`). */
 const arrow: Element = {
   type: "element",
   tagName: "svg",
@@ -22,13 +28,22 @@ const arrow: Element = {
     strokeLinecap: "round",
     strokeLinejoin: "round",
     ariaHidden: "true",
-    className: ["ml-0.5", "inline-block", "size-[0.8em]", "-rotate-45", "align-baseline"],
+    className: [
+      "ml-1",
+      "inline-block",
+      "size-4",
+      "-rotate-45",
+      "align-[-0.15em]",
+      "transition",
+      "group-hover:translate-x-0.5",
+      "group-hover:-translate-y-0.5",
+    ],
   },
   children: [{ type: "element", tagName: "path", properties: { d: ARROW_PATH }, children: [] }],
 };
 
 /**
- * Les liens vers un autre site, dans le corps des fiches, s'ouvrent dans un
+ * Les liens vers un autre site ou un PDF, dans le corps des fiches, s'ouvrent dans un
  * nouvel onglet, comme les boutons du site et du dépôt sous l'en-tête : le
  * lecteur y passe pour revenir à la fiche, qui doit rester où il l'a laissée.
  *
@@ -45,10 +60,12 @@ export const satteriExternalLinks: HastPluginDefinition = {
   element: {
     filter: ["a"],
     visit(node, ctx) {
-      if (!isExternal(node.properties?.href)) return;
+      const href = node.properties?.href;
+      if (!isExternal(href) && !isPdf(href)) return;
 
       const lang = ctx.fileURL?.pathname.includes("/projects/en/") ? "en" : "fr";
 
+      ctx.setProperty(node, "className", ["group"]);
       ctx.setProperty(node, "target", "_blank");
       ctx.setProperty(node, "rel", "noopener noreferrer");
 

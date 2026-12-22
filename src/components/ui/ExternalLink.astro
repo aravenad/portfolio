@@ -1,0 +1,32 @@
+---
+import Arrow from "./Arrow.astro";
+import { useTranslations } from "../../data/ui";
+import { getLang } from "../../lib/i18n";
+
+/**
+ * Un lien vers un autre site, hors du corps des fiches, où le rendu Markdown
+ * fait de même (src/lib/external-links.ts) : nouvel onglet, annoncé aux
+ * lecteurs d'écran, et flèche oblique. Le dernier mot et la flèche forment un
+ * bloc insécable, pour qu'elle ne passe pas seule à la ligne.
+ *
+ * Les pages du portfolio, les adresses e-mail et le CV, qui se télécharge,
+ * restent dans le même onglet, sans flèche.
+ */
+interface Props {
+  href: string;
+  label: string;
+  class?: string;
+}
+
+const { href, label, class: className } = Astro.props;
+const t = useTranslations(getLang(Astro.url.pathname));
+const [, head = "", word = ""] = /^(.*?)(\S*)$/s.exec(label) ?? [];
+---
+
+<a {href} target="_blank" rel="noopener noreferrer" class:list={[className, "group"]}
+  >{head}<span class="whitespace-nowrap"
+    >{word}<Arrow
+      class="ml-1 inline-block -rotate-45 align-[-0.15em] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    /></span
+  ><span class="sr-only">{` ${t.projects.links.newTab}`}</span></a
+>

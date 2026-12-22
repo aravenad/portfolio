@@ -320,7 +320,6 @@ const fr = {
       notApplicable: (count: number) =>
         `${count} critères non applicables, faute de contenu concerné (formulaires, tableaux, vidéos…).`,
       report: "Lire le rapport d'audit complet sur Ara",
-      newTab: "(nouvel onglet)",
     },
     audit: {
       title: "Établissement de cette déclaration",
@@ -645,7 +644,6 @@ const en = {
       notApplicable: (count: number) =>
         `${count} criteria not applicable, as the site has no such content (forms, tables, videos…).`,
       report: "Read the full audit report on Ara (in French)",
-      newTab: "(opens in a new tab)",
     },
     audit: {
       title: "About this statement",

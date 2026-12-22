@@ -1,7 +1,7 @@
 ---
-import Arrow from "../ui/Arrow.astro";
 import Breadcrumb from "../ui/Breadcrumb.astro";
 import Container from "../ui/Container.astro";
+import ExternalLink from "../ui/ExternalLink.astro";
 import TableOfContents from "../ui/TableOfContents.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { site } from "../../data/site";
@@ -80,12 +80,7 @@ const link = "text-zinc-200 underline decoration-zinc-600 underline-offset-4 tra
                 <li>{a11y.results.notApplicable(audit.notApplicable)}</li>
               </ul>
               <p>
-                {/* Comme les liens externes des fiches : nouvel onglet, annoncé, et flèche oblique. */}
-                <a href={audit.report} target="_blank" rel="noopener noreferrer" class:list={[link, "group"]}>
-                  {a11y.results.report}
-                  <span class="sr-only">{` ${a11y.results.newTab}`}</span>
-                  <Arrow class="ml-1 inline-block -rotate-45 align-[-0.15em] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+                <ExternalLink href={audit.report} label={a11y.results.report} class={link} />
               </p>
             </div>
           </section>

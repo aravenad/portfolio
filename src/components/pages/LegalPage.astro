@@ -1,6 +1,7 @@
 ---
 import Breadcrumb from "../ui/Breadcrumb.astro";
 import Container from "../ui/Container.astro";
+import ExternalLink from "../ui/ExternalLink.astro";
 import SettingSwitch from "../ui/SettingSwitch.astro";
 import TableOfContents from "../ui/TableOfContents.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -83,7 +84,7 @@ const link = "text-zinc-200 underline decoration-zinc-600 underline-offset-4 tra
             <h2 id="legal-host" class={heading}>{legal.host.title}</h2>
             <address class:list={[body, "not-italic"]}>
               <p>
-                <a href={site.host.url} rel="noreferrer" class={link}>{site.host.name}</a><br />
+                <ExternalLink href={site.host.url} label={site.host.name} class={link} /><br />
                 {site.host.street}<br />
                 {site.host.city}<br />
                 {legal.host.country}
@@ -96,7 +97,7 @@ const link = "text-zinc-200 underline decoration-zinc-600 underline-offset-4 tra
             <div class={body}>
               <p>{legal.domain.text(site.registrar.domain)}</p>
               <address class="not-italic">
-                <a href={site.registrar.url} rel="noreferrer" class={link}>{site.registrar.name}</a><br />
+                <ExternalLink href={site.registrar.url} label={site.registrar.name} class={link} /><br />
                 {site.registrar.street}<br />
                 {site.registrar.city}<br />
                 {legal.domain.country}
@@ -110,7 +111,7 @@ const link = "text-zinc-200 underline decoration-zinc-600 underline-offset-4 tra
               {legal.privacy.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
               <p>
                 {legal.privacy.hostLogs}{" "}
-                <a href={site.host.privacy(lang)} rel="noreferrer" class={link}>{legal.privacy.hostPolicy}</a>.
+                <ExternalLink href={site.host.privacy(lang)} label={legal.privacy.hostPolicy} class={link} />.
               </p>
             </div>
           </section>
@@ -121,7 +122,7 @@ const link = "text-zinc-200 underline decoration-zinc-600 underline-offset-4 tra
               {legal.privacy.analytics.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
               <p>
                 {legal.privacy.analytics.refusal}{" "}
-                <a href={site.analytics.privacy} rel="noreferrer" class={link}>{legal.privacy.analytics.policy}</a>.
+                <ExternalLink href={site.analytics.privacy} label={legal.privacy.analytics.policy} class={link} />.
               </p>
               {/*
                 Caché sans JavaScript : rien n'est alors compté, et l'interrupteur

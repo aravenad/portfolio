@@ -21,7 +21,9 @@ const cv = publicCv(lang);
 /*
  * L'e-mail et le CV gardent des boutons à libellé, ce qu'un recruteur vient
  * chercher ; LinkedIn et GitHub passent en icônes, nommées par `aria-label`,
- * sauf sur téléphone, où leur nom s'écrit à côté.
+ * sauf sur téléphone, où leur nom s'écrit à côté. Comme tout lien externe,
+ * ils ouvrent un nouvel onglet, annoncé dans leur nom ; la flèche ne paraît
+ * qu'à côté du nom écrit, faute de place dans l'icône seule.
  * En sombre, le bleu du mode sombre de LinkedIn : en glyphes, l'officiel
  * éteignait le « in ».
  */
@@ -84,9 +86,10 @@ const profiles = [
         profiles.map((profile) => (
           <a
             href={profile.href}
-            rel="noreferrer"
-            aria-label={profile.label}
-            title={profile.label}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${profile.label} ${t.projects.links.newTab}`}
+            title={`${profile.label} ${t.projects.links.newTab}`}
             style={profile.brand}
             data-glyph-hote
             class:list={[
@@ -101,6 +104,7 @@ const profiles = [
             */}
             <Icon name={profile.icon} aria-hidden="true" class="size-4 sm:hidden" />
             <span class="text-sm font-medium sm:hidden">{profile.name}</span>
+            <Arrow class="-rotate-45 sm:hidden" />
             <span class="hidden sm:contents">
               <GlyphLogo name={profile.icon} box="size-10" class="size-5" />
             </span>

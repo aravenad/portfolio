@@ -69,7 +69,7 @@ export default defineConfig({
 
   // Espace insécable devant « ; : ? ! » dans le corps des fiches, comme dans
   // les données (src/lib/typography.ts) : un signe ne part plus seul à la ligne.
-  // Les liens vers un autre site s'y ouvrent dans un nouvel onglet, flèche à
+  // Les liens vers un autre site ou un PDF s'y ouvrent dans un nouvel onglet, flèche à
   // l'appui (src/lib/external-links.ts). Une image seule et titrée devient une
   // figure légendée (src/lib/figures.ts).
   markdown: {

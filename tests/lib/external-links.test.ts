@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isExternal, satteriExternalLinks } from "../../src/lib/external-links";
+import { isExternal, isPdf, satteriExternalLinks } from "../../src/lib/external-links";
 
 describe("isExternal", () => {
   it("reconnaît un lien vers un autre site", () => {
@@ -13,6 +13,20 @@ describe("isExternal", () => {
     expect(isExternal("/projects/stage-2027")).toBe(false);
     expect(isExternal("mailto:damien.aravena@gmail.com")).toBe(false);
     expect(isExternal(undefined)).toBe(false);
+  });
+});
+
+describe("isPdf", () => {
+  it("reconnaît un PDF du portfolio, page visée comprise", () => {
+    expect(isPdf("/dossiers/passe-phase-1.pdf")).toBe(true);
+    expect(isPdf("/dossiers/passe-phase-1.pdf#page=4")).toBe(true);
+  });
+
+  it("laisse les pages et les ancres", () => {
+    expect(isPdf("/projects/passe/")).toBe(false);
+    expect(isPdf("/projects/passe/#dossier.pdf")).toBe(false);
+    expect(isPdf("#dossier.pdf")).toBe(false);
+    expect(isPdf(undefined)).toBe(false);
   });
 });
 
@@ -51,9 +65,16 @@ describe("satteriExternalLinks", () => {
 
   it("ouvre un lien externe dans un nouvel onglet, sans lui laisser la main sur la fiche", () => {
     expect(visit("https://github.com/aravenad/musigma").attributes).toEqual({
+      className: ["group"],
       target: "_blank",
       rel: "noopener noreferrer",
     });
+  });
+
+  it("ouvre aussi un PDF du portfolio dans un nouvel onglet, avec le même signal", () => {
+    const pdf = visit("/dossiers/passe-phase-1.pdf");
+    expect(pdf.attributes.target).toBe("_blank");
+    expect(pdf.text).toContain(" (nouvel onglet)");
   });
 
   it("lui ajoute la flèche des boutons et le libellé masqué, dans la langue de la fiche", () => {

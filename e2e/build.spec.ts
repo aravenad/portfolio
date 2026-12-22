@@ -36,6 +36,7 @@ test("les pages publiées ont leur traduction, leurs métadonnées et des liens 
   }
 
   const broken: string[] = [];
+  const wrongTab: string[] = [];
   for (const [path, doc] of pages) {
     if (path === "/en/404/") continue;
     const en = path.startsWith("/en/");
@@ -59,6 +60,18 @@ test("les pages publiées ont leur traduction, leurs métadonnées et des liens 
 
     for (const link of doc.querySelectorAll("a[href]")) {
       const url = new URL(link.getAttribute("href")!, origin + path);
+
+      // Un autre site ou un PDF à lire ouvre un nouvel onglet, annoncé et fléché ;
+      // une page du portfolio, un e-mail ou un CV à télécharger, non.
+      const leaves = url.protocol.startsWith("http") && (url.origin !== origin
+        || (url.pathname.endsWith(".pdf") && !link.hasAttribute("download")));
+      const signs = [
+        link.getAttribute("target") === "_blank",
+        /nouvel onglet|new tab/.test(link.getAttribute("aria-label") ?? link.textContent ?? ""),
+        link.querySelector('svg[class*="-rotate-45"]') !== null,
+      ];
+      if (signs.some((sign) => sign !== leaves)) wrongTab.push(path + " → " + url.href);
+
       if (url.origin !== origin) continue;
       if (url.pathname.startsWith("/demos/")) {
         if (!existsSync(join("dist", url.pathname, "index.html"))) broken.push(path + " → " + url.href);
@@ -71,4 +84,5 @@ test("les pages publiées ont leur traduction, leurs métadonnées et des liens 
     }
   }
   expect(broken).toEqual([]);
+  expect(wrongTab).toEqual([]);
 });

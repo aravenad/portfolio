@@ -1,10 +1,12 @@
 ---
 import Breadcrumb from "../ui/Breadcrumb.astro";
 import Container from "../ui/Container.astro";
+import ExternalLink from "../ui/ExternalLink.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { navLinks, navLinksEn, socialLinks, socialLinksEn } from "../../data/site";
 import { useTranslations } from "../../data/ui";
 import { publicCv } from "../../lib/cv";
+import { isExternal } from "../../lib/external-links";
 import { getLang, localizedUrl } from "../../lib/i18n";
 import { getProjectHref, getProjects } from "../../lib/projects";
 
@@ -26,7 +28,6 @@ const sections = lang === "en" ? navLinksEn : navLinks;
 const projects = await getProjects(lang);
 const cv = publicCv(lang);
 
-const outbound = (href: string) => (href.startsWith("http") ? "noreferrer" : undefined);
 
 /**
  * Titre de groupe : petit, en capitales espacées. Jamais un lien : rien ne l'en
@@ -91,7 +92,11 @@ const link = "transition hover:text-zinc-100 max-sm:flex max-sm:min-h-11 max-sm:
             {
               (lang === "en" ? socialLinksEn : socialLinks).map((social) => (
                 <li>
-                  <a href={social.href} rel={outbound(social.href)} class={link}>{social.label}</a>
+                  {isExternal(social.href) ? (
+                    <ExternalLink href={social.href} label={social.label} class={link} />
+                  ) : (
+                    <a href={social.href} class={link}>{social.label}</a>
+                  )}
                 </li>
               ))
             }

@@ -1,13 +1,14 @@
 ---
 import Container from "../ui/Container.astro";
+import ExternalLink from "../ui/ExternalLink.astro";
 import { site, socialLinks, socialLinksEn } from "../../data/site";
 import { useTranslations } from "../../data/ui";
+import { isExternal } from "../../lib/external-links";
 import { getLang, localized, localizedUrl } from "../../lib/i18n";
 
 const year = new Date().getFullYear();
 const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
-const outbound = (href: string) => (href.startsWith("http") ? "noreferrer" : undefined);
 // D'un seul tenant : à 320 px, « Mentions légales » se coupait en deux lignes.
 // Le retour à la ligne se fait entre les liens (voir plus bas).
 // Sur téléphone, chaque lien prend 44 px de haut pour le pouce.
@@ -47,9 +48,11 @@ const pageLink = "inline-flex min-h-11 items-center whitespace-nowrap transition
       {
         localized(lang, { fr: socialLinks, en: socialLinksEn }).map((link) => (
           <li>
-            <a href={link.href} rel={outbound(link.href)} class={pageLink}>
-              {link.label}
-            </a>
+            {isExternal(link.href) ? (
+              <ExternalLink href={link.href} label={link.label} class={pageLink} />
+            ) : (
+              <a href={link.href} class={pageLink}>{link.label}</a>
+            )}
           </li>
         ))
       }

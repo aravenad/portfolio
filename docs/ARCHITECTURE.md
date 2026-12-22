@@ -158,6 +158,7 @@ Les parcours principaux sont vérifiés dans `e2e/`.
 | :--- | :--- | :--- |
 | Menu mobile, lien de la page courante, fil d'Ariane dans la barre | `layout/Header.astro` | `lib/nav.ts` |
 | Sommaire des fiches et curseur de lecture | `ui/TableOfContents.astro` | `lib/toc.ts` |
+| Liens vers un autre site ou un PDF : nouvel onglet annoncé, flèche oblique. Les pages du portfolio, les e-mails et le CV restent dans l'onglet | `ui/ExternalLink.astro`, `sections/Contact.astro` | `lib/external-links.ts` (corps des fiches), `e2e/build.spec.ts` |
 | Retour en haut, sur téléphone seulement, après deux écrans, jusque dans le pied de page | `ui/BackToTop.astro` | `lib/back-to-top.ts`, `e2e/mobile.spec.ts` |
 | Bouton de thème, changement en fondu | `layout/Header.astro` | `lib/theme.ts` |
 | Position de lecture gardée en changeant de langue | `layout/Header.astro`, `layouts/BaseLayout.astro` | `lib/lang-switch.ts`, `e2e/language.spec.ts` |
