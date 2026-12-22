@@ -92,7 +92,7 @@ const fr = {
     ],
     paragraphs: [
       "La prépa m'a appris à tenir une forte charge de travail et à être rigoureux. Elle m'a aussi montré ce que l'entraide apporte à une équipe. Passer d'un enseignement très théorique à la pratique m'a demandé un effort.",
-      "J'aime mener un projet du besoin jusqu'à l'application qui fonctionne. Pour Arrow Block, je suis parti des règles du jeu et de ses douze mondes. Le jeu a maintenant une démo en ligne et une application Android.",
+      "J'aime mener un projet du besoin jusqu'à l'application qui fonctionne. Pour Arrow Block, je suis parti des règles du jeu et de ses dix-huit mondes. Le jeu a maintenant une démo en ligne et une application Android.",
       "En dehors de l'informatique, j'aime la musique, les jeux vidéo et les documentaires, surtout d'investigation. Je suis aussi l'actualité des nouvelles technologies.",
     ],
     facts: [
@@ -120,7 +120,7 @@ const fr = {
       groups: ["Applications", "Données et système", "Outils"],
       paragraphs: [
         "Pour le web, j'utilise HTML, CSS, JavaScript, TypeScript, PHP et Symfony. J'ai utilisé React et Laravel pour Dauphinéo. J'ai construit ce portfolio avec Astro et Tailwind CSS.",
-        "J'ai créé des applications en Java avec JavaFX, en Python et en C++. J'ai créé un jeu 3D, d'abord pour le web avec three.js, puis pour Android avec Flutter. J'écris du SQL, surtout sous PostgreSQL, et j'analyse les résultats avec R.",
+        "J'ai créé des applications en Java avec JavaFX, en Python et en C++. J'ai créé un jeu 3D, pour le web et pour Android, avec son propre moteur WebGL. J'écris du SQL, surtout sous PostgreSQL, et j'analyse les résultats avec R.",
         "Je travaille sous Linux. J'ai installé des postes de développement et des serveurs Debian avec Apache, PostgreSQL et PHP. Je teste mon code avec JUnit et je lance les tests avec GitHub Actions. J'utilise Git et GitHub pour suivre les versions et travailler à plusieurs.",
         "Je développe aussi avec Claude, une IA de code. Je cadre chaque tâche, je relis ce qu'elle produit et je fais les choix techniques. J'ai créé Arrow Block de cette façon.",
       ],
@@ -430,7 +430,7 @@ const en = {
     ],
     paragraphs: [
       "The preparatory classes taught me to handle a heavy workload and to be rigorous. They also showed me what helping one another brings to a team. Moving from very theoretical teaching to practice took some effort.",
-      "I like to take a project from the need to an application that works. For Arrow Block, I started from the rules of the game and its twelve worlds. The game now has an online demo and an Android app.",
+      "I like to take a project from the need to an application that works. For Arrow Block, I started from the rules of the game and its eighteen worlds. The game now has an online demo and an Android app.",
       "Outside computing, I like music, video games and documentaries, especially investigative ones. I also follow the news about new technologies.",
     ],
     facts: [
@@ -457,7 +457,7 @@ const en = {
       groups: ["Applications", "Data and systems", "Tools"],
       paragraphs: [
         "For the web, I use HTML, CSS, JavaScript, TypeScript, PHP and Symfony. I used React and Laravel for Dauphinéo. I built this portfolio with Astro and Tailwind CSS.",
-        "I have built applications in Java with JavaFX, in Python and in C++. I built a 3D game, first for the web with three.js, then for Android with Flutter. I write SQL, mostly with PostgreSQL, and I analyze the results with R.",
+        "I have built applications in Java with JavaFX, in Python and in C++. I built a 3D game, for the web and Android, with its own WebGL engine. I write SQL, mostly with PostgreSQL, and I analyze the results with R.",
         "I work on Linux. I have set up development workstations and Debian servers with Apache, PostgreSQL and PHP. I test my code with JUnit and run the tests with GitHub Actions. I use Git and GitHub to track versions and work with others.",
         "I also develop with Claude, an AI coding assistant. I frame each task, review what it produces and make the technical choices. I built Arrow Block this way.",
       ],
