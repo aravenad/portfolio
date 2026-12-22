@@ -39,7 +39,8 @@ export type Competence = (typeof COMPETENCES)[number];
  * Motifs dessinés sur la couverture d'une carte projet (ProjectCover.astro) :
  * diagramme de classes, barres d'un tri, fenêtre de navigateur, schéma
  * entités-associations, courbe, serveur en réseau, terminal, calendrier,
- * cube en 3D dont sort un petit cube fléché, carte dépliée avec un itinéraire.
+ * cube en 3D dont sort un petit cube fléché, carte dépliée avec un itinéraire,
+ * téléphone affichant des fiches et un lieu.
  */
 export const COVERS = [
   "uml",
@@ -52,6 +53,7 @@ export const COVERS = [
   "calendar",
   "cube",
   "map",
+  "phone",
 ] as const;
 
 export type Cover = (typeof COVERS)[number];
@@ -59,6 +61,8 @@ export type Cover = (typeof COVERS)[number];
 export interface NavLink {
   label: string;
   href: string;
+  /** La page du lien ailleurs que sur l'accueil, où `href` vise une section. */
+  page?: string;
 }
 
 export interface SocialLink {
@@ -80,6 +84,8 @@ export interface Skill {
   lineArt?: boolean;
   /** Précision affichée à côté du libellé dans la variante liste. */
   detail?: string;
+  /** Le projet qui la prouve, dans `src/content/projects/` (variante liste). */
+  project?: string;
   /** Couleur de marque appliquée au logo au survol. */
   color?: string;
   /**
@@ -106,8 +112,8 @@ export interface CareerRole {
 }
 
 export interface CareerEntry {
-  /** Intitulé du poste ou du diplôme. Omis quand `roles` est renseigné. */
-  title?: string;
+  /** Intitulé du poste ou du diplôme. */
+  title: string;
   organization: string;
   location?: string;
   /** Période affichée telle quelle, par exemple « Depuis septembre 2023 ». */
@@ -121,8 +127,6 @@ export interface CareerEntry {
   icon?: string;
   /** Repli affiché quand aucun logo n'est disponible. */
   initials?: string;
-  /** Entrée pas encore commencée : marquée « À venir » dans le parcours. */
-  upcoming?: boolean;
   /** Identifiant de la fiche projet liée, dans `src/content/projects/`. */
   project?: string;
 }

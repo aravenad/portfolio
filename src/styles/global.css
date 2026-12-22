@@ -103,6 +103,8 @@
 body {
   position: relative;
   isolation: isolate;
+  /* Texte agrandi à 200 % sur téléphone : un mot trop long se coupe au lieu de déborder. */
+  overflow-wrap: break-word;
   background-image:
     radial-gradient(
       64rem 34rem at 50% -10rem,
@@ -158,6 +160,7 @@ body::before {
   position: absolute;
   inset: 0 0 auto;
   height: var(--matiere-hauteur);
+  max-height: 100%;
   z-index: -1;
   pointer-events: none;
   background-image: url("../assets/chrome-original-hq.webp");
@@ -221,6 +224,7 @@ body[data-home="true"]::before {
   position: absolute;
   inset: 0 0 auto;
   height: var(--matiere-hauteur);
+  max-height: 100%;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -245,7 +249,7 @@ body[data-home="true"] .glyph-field {
 }
 
 :root[data-theme="light"] .glyph-field {
-  opacity: 0.85;
+  opacity: 0.4;
 }
 
 :root[data-theme="light"] body[data-home="true"] .glyph-field {
@@ -465,6 +469,23 @@ body::after {
 
 :root[data-theme="light"] .group:hover .project-cover::before {
   opacity: 0.4;
+}
+
+/*
+ * L'image d'un projet, sur sa carte ou dans le hero. Presque monochrome au
+ * repos, pour tenir avec le reste de la page ; en couleurs au survol.
+ */
+.cover-image {
+  filter: saturate(0.55) brightness(0.85);
+  transition: filter 0.3s;
+}
+
+:root[data-theme="light"] .cover-image {
+  filter: saturate(0.7);
+}
+
+.group:is(:hover, :focus-visible) .cover-image {
+  filter: none;
 }
 
 /* Avec un script, la trame remplace la photo, avec le même fondu. */
@@ -734,14 +755,19 @@ html {
 }
 
 /*
- * Sur téléphone, le premier titre de la fiche suit de près le sommaire replié :
- * sa marge de chapitre (2,5em) s'ajoutait à l'écart déjà posé, et repoussait
- * « Contexte » d'un vide de plus.
+ * Le premier élément de la fiche s'aligne sur le haut du sommaire : sa marge de
+ * chapitre (2,5em) s'ajoutait à l'écart déjà posé.
  */
-@media (width < 64rem) {
-  .prose > :first-child {
-    margin-top: 0;
-  }
+.prose > :first-child {
+  margin-top: 0;
+}
+
+/*
+ * Des lignes d'environ 75 signes. Les captures, elles, gardent toute la largeur
+ * de la colonne.
+ */
+.prose > :not(figure) {
+  max-width: 41rem;
 }
 
 /*
@@ -901,6 +927,10 @@ html {
 .prose .pn-level strong {
   color: var(--color-zinc-300);
   font-weight: 500;
+}
+
+.prose .pn-detail > div > * + * {
+  margin-top: 1.25em;
 }
 
 .prose .pn-level + .pn-ac {

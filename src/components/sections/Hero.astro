@@ -1,8 +1,10 @@
 ---
+import HeroDemo from "./HeroDemo.astro";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import { useTranslations } from "../../data/ui";
 import { getLang } from "../../lib/i18n";
+import type { Project } from "../../lib/projects";
 
 interface Props {
   /** Texte précédant le prénom mis en couleur. */
@@ -14,17 +16,20 @@ interface Props {
    * pas attendre la section Contact. Absent une fois le stage trouvé.
    */
   availability?: string;
+  /** Le projet à essayer, à droite de l'accroche. Il a une démo. */
+  playable?: Project;
 }
 
-const { intro, name, description, availability } = Astro.props;
+const { intro, name, description, availability, playable } = Astro.props;
 const t = useTranslations(getLang(Astro.url.pathname));
 
 /** Les mots de l'accroche, animés un à un (`.blur-word`), le prénom en dernier. */
 const introWords = intro.split(/\s+/).filter(Boolean);
 ---
 
-<section class="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-24 sm:py-32">
-  <Container>
+<section class="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-16 sm:py-24">
+  <Container class="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div>
     {/*
       Le titre est lu d'un bloc, par une phrase réservée aux lecteurs d'écran :
       les mots découpés pour l'animation leur sont masqués, sans quoi certains
@@ -73,5 +78,8 @@ const introWords = intro.split(/\s+/).filter(Boolean);
       <Button href="#projects">{t.hero.projects}</Button>
       <Button href="#contact" variant="secondary">{t.hero.contact}</Button>
     </div>
+    </div>
+
+    {playable && <HeroDemo project={playable} />}
   </Container>
 </section>

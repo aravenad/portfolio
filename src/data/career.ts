@@ -1,5 +1,5 @@
 import type { CareerEntry } from "../types";
-import { withFrenchSpacing } from "../lib/typography";
+import { withTypography } from "../lib/typography";
 
 /**
  * Logos : `icon` pour une marque de simple-icons, sinon `initials`, ou un
@@ -8,27 +8,16 @@ import { withFrenchSpacing } from "../lib/typography";
  * Périodes : « Mois AAAA » ou « Mois AAAA – mois AAAA », toujours au mois. Tiret
  * demi-cadratin entouré d'espaces, espace insécable entre mois et année (copier
  * celle d'une entrée existante), capitale au premier mois seulement, année
- * répétée seulement si elle change (« Mai – juin 2026 »). CareerItem les rend
- * en capitales, mais la donnée reste écrite correctement.
+ * répétée seulement si elle change (« Mai – juin 2026 »).
  */
-export const experiences: CareerEntry[] = withFrenchSpacing([
+export const experiences: CareerEntry[] = withTypography([
   {
-    title: "Stage de développement",
-    organization: "Entreprise à définir",
-    location: "Grenoble et alentours",
-    period: "Avril – juin 2027",
-    description:
-      "Stage de fin de deuxième année de BUT, de 10 à 12 semaines. Je cherche une entreprise, de préférence en développement web.",
-    icon: "calendar",
-    upcoming: true,
-    project: "stage-2027",
-  },
-  {
+    title: "Technicien informatique, trois postes en un an",
     organization: "Horizon Groupe",
     location: "Villard-Bonnot",
     period: "Juillet 2025 – juin 2026",
     description:
-      "Groupe réunissant Microstore, Iso Rhône-Alpes et Chryséis, spécialisé dans le réemploi et l'infogérance de parcs informatiques.",
+      "Le groupe réunit Microstore, Iso Rhône-Alpes et Chryséis. Il reconditionne et gère les parcs informatiques d'autres entreprises.",
     initials: "HG",
     roles: [
       {
@@ -36,46 +25,34 @@ export const experiences: CareerEntry[] = withFrenchSpacing([
         contract: "CDI",
         period: "Mai – juin 2026",
         description:
-          "Masterisation et préparation du matériel informatique destiné au client Saint-Gobain, au sein du pôle technique. Configuration de matériels Lenovo, Microsoft, Honeywell et Cisco.",
+          "J'ai masterisé et préparé le matériel du client Saint-Gobain. J'ai configuré des appareils Lenovo, Microsoft, Honeywell et Cisco.",
       },
       {
         title: "Technicien diagnostic",
         contract: "CDI",
         period: "Janvier – mai 2026",
         description:
-          "Audit et qualification du parc informatique destiné au réemploi pour différents clients : Capgemini, Saint-Gobain, Nexity.",
+          "J'ai contrôlé et classé le matériel à réemployer pour Capgemini, Saint-Gobain et Nexity.",
       },
       {
         title: "Technicien réception",
         contract: "CDD, puis CDI",
         period: "Juillet 2025 – janvier 2026",
         description:
-          "Gestion du flux entrant de matériel informatique chez Microstore (Green IT) : PC, tablettes, téléphones et accessoires. Suivi des stocks pour l'ensemble des clients. Recruté en CDD pour l'été, avec aussi des tâches administratives, puis en CDI dès septembre 2025.",
+          "J'ai réceptionné les PC, tablettes, téléphones et accessoires chez Microstore. J'ai suivi les stocks de tous les clients. J'ai commencé par un CDD d'été, avec des tâches administratives. Je suis passé en CDI en septembre 2025.",
       },
     ],
   },
   {
-    title: "Stage d'observation",
-    organization: "Mentor Graphics (Siemens)",
-    location: "Meylan",
-    period: "Juin 2018",
-    description:
-      "Découverte des métiers de l'informatique en entreprise, aux côtés d'un salarié.",
+    title: "Stages d'observation",
+    organization: "Laboratoire de linguistique et didactique des langues (UGA) et Mentor Graphics (Siemens)",
+    location: "Grenoble et Meylan",
+    period: "Janvier 2017 et juin 2018",
     icon: "simple-icons:siemens",
-  },
-  {
-    title: "Stage d'observation",
-    organization:
-      "Laboratoire de Linguistique et Didactique des Langues Étrangères et Maternelles (UGA)",
-    location: "Grenoble",
-    period: "Janvier 2017",
-    description:
-      "Découverte d'un laboratoire de recherche, aux côtés des chercheurs.",
-    initials: "UGA",
   },
 ]);
 
-export const education: CareerEntry[] = withFrenchSpacing([
+export const education: CareerEntry[] = withTypography([
   {
     title: "BUT Informatique",
     organization: "IUT2 (Université Grenoble Alpes)",
@@ -110,24 +87,14 @@ export const education: CareerEntry[] = withFrenchSpacing([
  * demi-cadratin entouré d'espaces, année répétée seulement si elle change),
  * mais tous les mois prennent la capitale, comme le veut l'anglais.
  */
-export const experiencesEn: CareerEntry[] = [
+export const experiencesEn: CareerEntry[] = withTypography([
   {
-    title: "Development internship",
-    organization: "Company to be confirmed",
-    location: "Grenoble area",
-    period: "April – June 2027",
-    description:
-      "End-of-second-year internship for my BUT, 10 to 12 weeks long. I am looking for a company, ideally in web development.",
-    icon: "calendar",
-    upcoming: true,
-    project: "stage-2027",
-  },
-  {
+    title: "IT technician, three positions in one year",
     organization: "Horizon Groupe",
     location: "Villard-Bonnot",
     period: "July 2025 – June 2026",
     description:
-      "A group bringing together Microstore, Iso Rhône-Alpes and Chryséis, specializing in the reuse and managed services of IT equipment fleets.",
+      "The group brings together Microstore, Iso Rhône-Alpes and Chryséis. It refurbishes and manages the IT fleets of other companies.",
     initials: "HG",
     roles: [
       {
@@ -135,46 +102,34 @@ export const experiencesEn: CareerEntry[] = [
         contract: "Permanent contract",
         period: "May – June 2026",
         description:
-          "Imaged and prepared IT equipment for the client Saint-Gobain, within the technical department. Configured Lenovo, Microsoft, Honeywell and Cisco hardware.",
+          "I imaged and prepared equipment for the client Saint-Gobain. I configured Lenovo, Microsoft, Honeywell and Cisco hardware.",
       },
       {
         title: "Diagnostic technician",
         contract: "Permanent contract",
         period: "January – May 2026",
         description:
-          "Audited and graded IT equipment for reuse, for several clients: Capgemini, Saint-Gobain, Nexity.",
+          "I checked and graded equipment for reuse, for Capgemini, Saint-Gobain and Nexity.",
       },
       {
         title: "Receiving technician",
         contract: "Fixed-term, then permanent contract",
         period: "July 2025 – January 2026",
         description:
-          "Handled incoming IT equipment at Microstore (Green IT): PCs, tablets, phones and accessories. Tracked stock for all clients. Hired on a fixed-term contract for the summer, with some administrative tasks too, then on a permanent contract from September 2025.",
+          "I received PCs, tablets, phones and accessories at Microstore. I tracked stock for all clients. I started on a summer contract, with some administrative tasks. I moved to a permanent contract in September 2025.",
       },
     ],
   },
   {
-    title: "Observation internship",
-    organization: "Mentor Graphics (Siemens)",
-    location: "Meylan",
-    period: "June 2018",
-    description:
-      "Discovering IT jobs in a company, alongside an employee.",
+    title: "Observation internships",
+    organization: "Linguistics and language teaching laboratory (UGA) and Mentor Graphics (Siemens)",
+    location: "Grenoble and Meylan",
+    period: "January 2017 and June 2018",
     icon: "simple-icons:siemens",
   },
-  {
-    title: "Observation internship",
-    organization:
-      "Laboratory of Linguistics and Didactics of Foreign and Native Languages (UGA)",
-    location: "Grenoble",
-    period: "January 2017",
-    description:
-      "Discovering a research laboratory, alongside its researchers.",
-    initials: "UGA",
-  },
-];
+]);
 
-export const educationEn: CareerEntry[] = [
+export const educationEn: CareerEntry[] = withTypography([
   {
     title: "Bachelor of Technology in Computer Science (BUT)",
     organization: "IUT2 (Université Grenoble Alpes)",
@@ -199,4 +154,4 @@ export const educationEn: CareerEntry[] = [
     description: "Information and digital systems (SIN) specialty, with a “fairly good” grade (mention assez bien).",
     initials: "PN",
   },
-];
+]);

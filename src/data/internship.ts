@@ -1,20 +1,21 @@
 import type { Lang } from "../lib/i18n";
 
 /**
- * Le stage recherché, source unique de ses dates : le hero, la section Contact
- * et le parcours les lisent ici, pour ne plus diverger. La fiche
+ * Le stage recherché, source unique de ses dates : le hero, « À propos » et la
+ * section Contact les lisent ici, pour ne plus diverger. La fiche
  * src/content/projects/stage-2027.md les répète en Markdown : à corriger à la
  * main si elles changent.
  */
 export const internship = {
   /**
    * Passe à `false` le jour où le stage est trouvé : la ligne de disponibilité
-   * du hero disparaît. Les textes de Contact et du parcours restent à réécrire.
+   * du hero et le lien de Contact vers sa fiche disparaissent. Restent à
+   * réécrire le texte de Contact, et une entrée à ajouter au parcours.
    */
   open: true,
   start: "2027-04-19",
   end: "2027-06-25",
-  /** Prolongation possible, au-delà des 10 à 12 semaines. */
+  /** Prolongation possible, de deux semaines au plus (l'IUT demande 8 à 10 semaines). */
   extendedTo: "2027-07-09",
 } as const;
 

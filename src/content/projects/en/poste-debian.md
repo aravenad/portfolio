@@ -1,7 +1,7 @@
 ---
 title: "A Debian development workstation"
-summary: "Complete installation and configuration of a Debian development workstation, from the system to the tools."
-teaser: "Installing and configuring a Debian development machine."
+summary: "I installed and configured a complete development workstation on Debian, from the system to the tools."
+teaser: "A Debian development workstation, set up from system to tools."
 tags: ["Linux", "Debian", "KDE Plasma", "JDK", "Git", "NetBeans"]
 kind: "systems"
 status: "termine"
@@ -15,9 +15,8 @@ ac: ["AC13.02", "AC13.03"]
 
 ## Context
 
-An individual project in my computer science degree: installing and
-configuring a Debian workstation for software development, from the operating
-system to the development tools.
+This individual BUT project was to prepare a Debian workstation for software
+development. I installed and configured the system, then the tools.
 
 ## Goals
 
@@ -29,24 +28,23 @@ system to the development tools.
 
 ### System installation
 
-A Debian image checked with `sha512sum`, a virtual machine created, then the
-installation: accounts, partitioning, essential packages and the KDE/Plasma
-desktop.
+I checked the Debian image with `sha512sum` and created a virtual machine. I
+then installed the system: accounts, partitioning, essential packages and the
+KDE/Plasma desktop.
 
 ### System improvements
 
-`apt` configured for updates and `sudo` for administration; `snapd` and
-`flatpak` broaden the software sources, then unneeded packages are removed.
+I configured `apt` for updates and `sudo` for administration. I added `snapd`
+and `flatpak` to get access to more software. I removed the unneeded packages.
 
 ### Development tools
 
-The JDK and Git installed through `apt`, each one checked; NetBeans installed
-with three methods, archive, snap and flatpak, to compare them, with symbolic
-links to make the tools easier to use.
+I installed the JDK and Git with `apt`, then checked each one. I installed
+NetBeans in three ways to compare them: archive, snap and flatpak. I created
+symbolic links to start the tools more easily.
 
 ## Results
 
-The workstation is operational, with KDE/Plasma, the JDK, Git and NetBeans.
-The project taught me to install a Linux system, manage packages and configure
-development tools. The next step would be to automate these installations with
-a script.
+The workstation works, with KDE/Plasma, the JDK, Git and NetBeans. I learned
+to install a Linux system, manage its packages and configure development
+tools. The next step would be to automate these installations with a script.

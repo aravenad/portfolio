@@ -5,7 +5,8 @@ import Badge from "./ui/Badge.astro";
 import Card from "./ui/Card.astro";
 import { useTranslations } from "../data/ui";
 import { getLang } from "../lib/i18n";
-import { getProjectHref, type Project } from "../lib/projects";
+import { getProjectHref, projectYears, type Project } from "../lib/projects";
+import { url } from "../lib/url";
 
 interface Props {
   project: Project;
@@ -20,22 +21,23 @@ interface Props {
 
 const { project, showTags = true, headingLevel = 3 } = Astro.props;
 const Heading = `h${headingLevel}` as const;
-const { title, summary, teaser, tags, kind, status, cover } = project.data;
+const { title, summary, teaser, tags, kind, status, cover, screenshot, demo, team } = project.data;
 const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
-// Le statut se lit en pied de carte en grand, sur la ligne du type sur
-// téléphone : la même couleur aux deux endroits. L'accent adouci ne garde
-// son contraste que sur fond sombre (9,3:1) ; sur le papier du thème clair, il
+// Le statut suit le type, au-dessus du titre. L'accent adouci ne garde son
+// contraste que sur fond sombre (9,3:1) ; sur le papier du thème clair, il
 // tombait à 3,8:1, sous les 4,5:1 d'un texte de 12 px. L'accent plein y fait 5,7:1.
 const statusClass = status === "en-cours" ? "text-accent/80 light:text-accent" : "text-zinc-500";
+const image = screenshot?.src ?? (demo && `${url(demo.src)}poster.webp`);
+const facts = [projectYears(project.data, t.projects.reworked), team].filter(Boolean);
+/** Les premières étiquettes suffisent sur une carte ; la fiche les a toutes. */
+const mainTags = tags.slice(0, 4);
 ---
 
 {/*
   Sur téléphone, la carte passe en ligne : vignette à gauche, titre et résumé à
-  droite, sans étiquettes ni pied. Empilées en grand, six cartes faisaient plus
+  droite, sans étiquettes. Empilées en grand, six cartes faisaient plus
   de trois écrans ; la fiche du projet garde tout le détail.
-  Le type et le statut y restent, sur une ligne au-dessus du titre : sans eux,
-  un projet en cours ne se distinguait plus d'un projet terminé.
 */}
 <Card
   href={getProjectHref(project, lang)}
@@ -43,22 +45,29 @@ const statusClass = status === "en-cours" ? "text-accent/80 light:text-accent" :
 >
   <ProjectCover
     cover={cover}
-    class="w-28 shrink-0 border-r sm:aspect-[16/9] sm:w-auto sm:border-r-0 sm:border-b"
+    image={image}
+    class="w-[min(7rem,33%)] shrink-0 border-r sm:aspect-[8/5] sm:w-auto sm:border-r-0 sm:border-b"
   />
 
   <div class="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
     {/*
-      Le type du projet, au-dessus du titre ; sur téléphone, suivi du statut.
-      Une espace insécable tient le point au type : si la ligne ne tient pas
-      (« Application de bureau » à 360 px), elle se coupe après lui, et le
-      statut ne commence pas sa ligne par un point.
+      Le type et le statut du projet, au-dessus du titre. Une espace insécable
+      tient le point au type : si la ligne ne tient pas (« Application de
+      bureau » à 360 px), elle se coupe après lui.
     */}
-    <p class="mb-1 text-xs text-zinc-500 sm:mb-2">
-      {t.projects.kinds[kind]}
-      <span class="sm:hidden">
-        {"\u00A0"}<span aria-hidden="true">·</span>{" "}
+    <p class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-zinc-500 sm:mb-2">
+      <span>
+        {t.projects.kinds[kind]}{"\u00A0"}<span aria-hidden="true">·</span>{" "}
         <span class={statusClass} data-card-status>{t.projects.status[status]}</span>
       </span>
+      {demo && (
+        <span class="-my-0.5 flex items-center gap-1.5 rounded-full bg-zinc-100 px-2 py-0.5 font-medium text-zinc-950">
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="size-2.5 fill-current">
+            <path d="M4 2.5v11a.5.5 0 0 0 .76.43l9-5.5a.5.5 0 0 0 0-.86l-9-5.5A.5.5 0 0 0 4 2.5z" />
+          </svg>
+          {t.projects.demo.badge}
+        </span>
+      )}
     </p>
 
     <Heading class="font-medium text-zinc-100 transition group-hover:text-white">
@@ -77,9 +86,9 @@ const statusClass = status === "en-cours" ? "text-accent/80 light:text-accent" :
     </p>
 
     {
-      showTags && tags.length > 0 && (
+      showTags && mainTags.length > 0 && (
         <ul class="mt-4 hidden flex-wrap gap-2 sm:flex">
-          {tags.map((tag) => (
+          {mainTags.map((tag) => (
             <li>
               <Badge>{tag}</Badge>
             </li>
@@ -88,17 +97,17 @@ const statusClass = status === "en-cours" ? "text-accent/80 light:text-accent" :
       )
     }
 
-    <div class="mt-auto hidden items-center justify-between gap-4 pt-6 sm:flex">
-      <span
-        class="flex items-center gap-2 text-sm text-zinc-500 transition group-hover:text-accent"
-      >
-        {t.projects.discover}
-        <Arrow class="transition group-hover:translate-x-1" />
+    {/* L'année et l'équipe ; la flèche suffit à dire que la carte entière est un lien. */}
+    <p class="mt-auto flex items-center justify-between gap-4 pt-2 text-xs text-zinc-500 sm:pt-6">
+      <span>
+        {facts.map((fact, index) => (
+          <>
+            {index > 0 && "· "}
+            <span class="inline-block">{fact}</span>{" "}
+          </>
+        ))}
       </span>
-
-      <span class:list={["shrink-0 text-xs", statusClass]}>
-        {t.projects.status[status]}
-      </span>
-    </div>
+      <Arrow class="hidden shrink-0 text-zinc-400 transition group-hover:translate-x-1 group-hover:text-accent sm:block" />
+    </p>
   </div>
 </Card>

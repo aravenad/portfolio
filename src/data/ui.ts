@@ -1,6 +1,6 @@
 import type { Lang } from "../lib/i18n";
 import type { Competence, ProjectKind, ProjectStatus } from "../types";
-import { withFrenchSpacing } from "../lib/typography";
+import { withTypography } from "../lib/typography";
 import { internship, internshipDates } from "./internship";
 import { site } from "./site";
 
@@ -70,7 +70,7 @@ const fr = {
   hero: {
     intro: "Bonjour, moi c'est",
     description:
-      "Étudiant en BUT Informatique à Grenoble, je me spécialise dans le développement web. Je pilote une équipe de sept sur PASSE et développe Arrow Block, un jeu de réflexion en 3D.",
+      "Étudiant en BUT Informatique à Grenoble, je me spécialise dans le développement web. Je dirige une équipe de sept sur PASSE, une application qui guide les étudiants vers les aides de santé et d'alimentation. Je développe aussi Arrow Block, un jeu de réflexion en 3D.",
     /**
      * Le stage recherché, sous l'accroche. Les dates viennent de
      * src/data/internship.ts ; la phrase disparaît quand `internship.open`
@@ -79,17 +79,21 @@ const fr = {
     availability: `Je cherche un stage de développement du ${datesFr.start} au ${datesFr.end}, à Grenoble ou dans ses environs.`,
     projects: "Voir mes projets",
     contact: "Me contacter",
+    /** Le projet à essayer, à côté de l'accroche (HeroDemo.astro). */
+    demo: "Jouer à la démo",
   },
 
   about: {
     title: "À propos",
     /** Ce qui reste ouvert ; `paragraphs` passent dans « En savoir plus ». */
-    lead: "Après un bac STI2D et trois ans de prépa TSI, j'ai rejoint le BUT Informatique à Grenoble : une formation par la pratique, exigeante après un enseignement très théorique, que j'ai appréciée dès la première année.",
+    lead: [
+      "J'ai obtenu un bac STI2D, puis j'ai suivi trois ans de prépa TSI. J'étudie maintenant en BUT Informatique à Grenoble. J'y apprends par la pratique, et cela me plaît depuis la première année.",
+      "En 2025-2026, j'ai pris une année de césure pour découvrir le monde du travail. J'ai rejoint Microstore (Horizon Groupe), une entreprise du Green IT qui gère et reconditionne les parcs informatiques de grandes entreprises. J'ai occupé trois postes au pôle technique, de la réception du matériel à la préparation d'environ 800 machines par mois.",
+    ],
     paragraphs: [
-      "Après un bac STI2D, j'ai passé trois ans en classe préparatoire TSI à Chambéry. J'y ai appris à tenir une forte charge de travail dans la durée, à être rigoureux, et à mesurer ce que l'entraide change au travail d'équipe. En rejoignant le BUT Informatique, je suis passé d'un enseignement très théorique à une formation par la pratique : une adaptation exigeante, que j'ai appréciée dès la première année.",
-      "En 2025-2026, j'ai pris une année de césure pour découvrir le monde du travail. J'ai rejoint Microstore (Horizon Groupe), une entreprise du Green IT qui gère et reconditionne les parcs informatiques de grandes entreprises. J'ai occupé trois postes au pôle technique, de la réception du matériel à la préparation logicielle d'environ 800 machines par mois. En parallèle, j'ai continué à développer des projets personnels.",
-      "Ce que je préfère, c'est mener un projet de A à Z, du besoin jusqu'à une application qui fonctionne. Arrow Block en est l'exemple : des règles du jeu et de ses douze mondes jusqu'à une démo jouable en ligne et une application Android.",
-      "En dehors de l'informatique, je partage mon temps entre la musique, les jeux vidéo et les documentaires, surtout d'investigation, et je suis de près l'actualité des nouvelles technologies.",
+      "La prépa m'a appris à tenir une forte charge de travail et à être rigoureux. Elle m'a aussi montré ce que l'entraide apporte à une équipe. Passer d'un enseignement très théorique à la pratique m'a demandé un effort.",
+      "J'aime mener un projet du besoin jusqu'à l'application qui fonctionne. Pour Arrow Block, je suis parti des règles du jeu et de ses douze mondes. Le jeu a maintenant une démo en ligne et une application Android.",
+      "En dehors de l'informatique, j'aime la musique, les jeux vidéo et les documentaires, surtout d'investigation. Je suis aussi l'actualité des nouvelles technologies.",
     ],
     facts: [
       {
@@ -110,48 +114,47 @@ const fr = {
   skills: {
     technical: {
       title: "Compétences techniques",
-      lead: "Le web d'abord, de HTML à Symfony, mais aussi des applications en Java, Python et C++, un jeu 3D en Flutter et des bases de données PostgreSQL.",
-      /** Un intitulé par rangée de tuiles, dans l'ordre de `technicalGroups`. */
-      groups: ["Interfaces", "Programmation web", "Applications", "Données et système", "Outils"],
+      lead: "Je développe surtout pour le web, de HTML à Symfony. J'ai aussi créé des applications en Java, Python et C++, un jeu 3D en Flutter et des bases PostgreSQL.",
+      /** L'intitulé des grandes tuiles, puis ceux des listes de `otherGroups`. */
+      main: "Développement web",
+      groups: ["Applications", "Données et système", "Outils"],
       paragraphs: [
-        "Au fil de mes projets et de ma formation, j'ai pratiqué plusieurs langages et environnements de développement. Côté web, je travaille avec HTML, CSS, JavaScript et TypeScript, ainsi qu'avec PHP et le framework Symfony. Ce portfolio est lui-même construit avec Astro et Tailwind CSS. J'ai développé des applications en Java, avec JavaFX, en Python et en C++, et un jeu 3D, d'abord pour le web avec three.js, puis sur Android en Flutter. Côté données, j'écris du SQL, surtout sous PostgreSQL, et j'analyse les résultats avec R.",
-        "Je travaille sous Linux, où j'ai installé des postes de développement et des serveurs Debian (Apache, PostgreSQL, PHP). Je teste mon code avec JUnit, je l'intègre en continu avec GitHub Actions, et j'utilise Git et GitHub pour le versionnement et le travail à plusieurs.",
-        "Je développe aussi avec une IA de code, Claude : je cadre chaque tâche, je relis et je valide ce qu'elle produit, et je garde la main sur les choix techniques. C'est ainsi que j'ai mené Arrow Block.",
+        "Pour le web, j'utilise HTML, CSS, JavaScript, TypeScript, PHP et Symfony. J'ai utilisé React et Laravel pour Dauphinéo. J'ai construit ce portfolio avec Astro et Tailwind CSS.",
+        "J'ai créé des applications en Java avec JavaFX, en Python et en C++. J'ai créé un jeu 3D, d'abord pour le web avec three.js, puis pour Android avec Flutter. J'écris du SQL, surtout sous PostgreSQL, et j'analyse les résultats avec R.",
+        "Je travaille sous Linux. J'ai installé des postes de développement et des serveurs Debian avec Apache, PostgreSQL et PHP. Je teste mon code avec JUnit et je lance les tests avec GitHub Actions. J'utilise Git et GitHub pour suivre les versions et travailler à plusieurs.",
+        "Je développe aussi avec Claude, une IA de code. Je cadre chaque tâche, je relis ce qu'elle produit et je fais les choix techniques. J'ai créé Arrow Block de cette façon.",
       ],
     },
     soft: {
       title: "Compétences transversales",
-      lead: "J'ai surtout travaillé en équipe, de deux à sept personnes, et mené trois projets comme chef de projet : répartir le travail, tenir les délais, documenter pour que d'autres reprennent le code.",
+      lead: "J'ai travaillé dans des équipes de deux à sept personnes. J'ai dirigé quatre projets. Je répartis le travail, je tiens les délais et je documente le code pour ceux qui le reprennent.",
       paragraphs: [
-        "La plupart de mes projets se sont déroulés en équipe, de deux à sept personnes, et j'en ai mené trois comme chef de projet. J'y ai appris à répartir le travail, à tenir des délais et à documenter mes choix pour que les autres puissent reprendre le code derrière moi.",
-        "Plusieurs d'entre eux m'ont demandé de sortir du code : recueillir un besoin auprès d'un client, vulgariser un sujet technique pour un public qui ne l'est pas, ou rédiger en anglais un guide d'installation suffisamment précis pour être reproduit pas à pas.",
-        "Mon année chez Horizon Groupe m'a appris la rigueur d'un service technique : trois postes en un an, de la réception du matériel à sa préparation pour de grandes entreprises. En 2026, j'ai aussi repris seul trois anciens projets d'équipe : audit du code, tests avant chaque correction, puis finitions.",
+        "Chez Horizon Groupe, j'ai appris la rigueur d'un service technique. J'y ai reçu, contrôlé, puis préparé du matériel pour de grandes entreprises.",
+        "En 2026, j'ai repris seul quatre anciens projets. J'ai examiné le code, corrigé les défauts, puis ajouté ce qui manquait.",
       ],
     },
   },
 
   career: {
     title: "Parcours",
-    description: "Ma formation et les expériences qui m'ont fait découvrir le métier.",
     experience: "Expérience",
     education: "Formation",
-    upcoming: "À venir",
-    seeProject: "Voir la fiche",
+    seeProject: "Voir le projet",
     roles: "Détail des postes",
   },
 
   projects: {
     previewTitle: "Mes projets",
-    previewDescription: "Une sélection de mes projets, menés en cours ou sur mon temps libre.",
     seeAll: "Voir tous les projets",
     listTitle: "Tous mes projets",
     listDescription:
-      "L'ensemble des projets réalisés durant ma formation, en commençant par ceux de mon parcours : la conception et le développement d'applications.",
+      "Mes projets de BUT et mes projets personnels. Ceux de mon parcours, la réalisation d'applications, viennent en premier.",
     listMetaTitle: `Projets | ${site.author}`,
     listMetaDescription:
       "Les projets réalisés par Damien Aravena Bravo en BUT Informatique : développement web, applications Java, bases de données et services réseau.",
-    discover: "Découvrir le projet",
     neighbors: "Projets précédent et suivant",
+    /** L'année d'un ancien projet repris depuis : « 2024, repris en 2026 ». */
+    reworked: (year: number, reworked: number) => `${year}, repris en ${reworked}`,
     links: {
       label: "Liens du projet",
       site: "Voir le site",
@@ -160,6 +163,8 @@ const fr = {
     },
     demo: {
       label: "Démo jouable",
+      /** L'étiquette de la carte d'un projet qui a une démo. */
+      badge: "Jouable",
       play: "Jouer à la démo",
       stop: "Arrêter la démo",
       stopped: "Démo arrêtée.",
@@ -180,6 +185,8 @@ const fr = {
       role: { slug: "mon-role", title: "Mon rôle" },
       competences: { slug: "competences-mobilisees", title: "Compétences mobilisées" },
       learned: { slug: "ce-que-j-ai-appris", title: "Ce que j'ai appris" },
+      /** Le repli des apprentissages critiques, sous la liste des compétences. */
+      competencesDetail: "Voir le détail des apprentissages",
     },
     competences: {
       realiser: "Réaliser un développement d'application",
@@ -209,7 +216,8 @@ const fr = {
   contact: {
     title: "Me contacter",
     description:
-      `Je cherche un stage de 10 à 12 semaines à partir du ${datesFr.start} ${internshipYear}, idéalement à Grenoble. Une question, une opportunité ? Écrivez-moi.`,
+      `Je cherche un stage de 10 semaines, du ${datesFr.start} au ${datesFr.end}, à Grenoble ou dans ses environs. Écrivez-moi.`,
+    internship: "Voir le stage que je cherche",
     cv: "Télécharger mon CV",
     github: "Voir mon GitHub",
     linkedin: "Voir mon LinkedIn",
@@ -297,12 +305,15 @@ const fr = {
       "Ce site doit pouvoir se lire et se parcourir par tout le monde, au clavier comme à la souris, agrandi ou non. Éditeur particulier, Damien Aravena Bravo n'est pas tenu de publier une déclaration d'accessibilité ; il le fait quand même, sur le modèle officiel. Elle s'applique à tout le site damien-aravena.fr.",
     status: {
       title: "État de conformité",
-      text: (rgaa: string) =>
-        `Le site est totalement conforme au référentiel général d'amélioration de l'accessibilité (RGAA), version ${rgaa}.`,
+      text: (rgaa: string, date: string) =>
+        `Le ${date}, toutes les pages auditées étaient conformes au référentiel général d'amélioration de l'accessibilité (RGAA), version ${rgaa}.`,
+      /** Ce que l'audit ne couvre pas : à retirer après le prochain. */
+      since:
+        "Le site a changé depuis. Les pages PASSE, Dauphinéo et Arrow Block, sa démo jouable et la visionneuse de captures n'ont pas encore été auditées. L'accueil a aussi été réorganisé.",
     },
     results: {
       title: "Résultats des tests",
-      text: "L'audit révèle que 100\u00a0% des critères applicables sont respectés :",
+      text: "Sur les pages auditées, 100\u00a0% des critères applicables sont respectés :",
       conform: (count: number) => `${count} critères conformes ;`,
       nonConform: (count: number) => `${count} critère non conforme ;`,
       notApplicable: (count: number) =>
@@ -316,7 +327,7 @@ const fr = {
       method:
         "Il s'agit d'un auto-audit : l'éditeur a évalué son site lui-même, critère par critère, avec Ara, l'outil d'audit de la direction interministérielle du numérique (DINUM).",
       pages:
-        "Pages auditées : l'accueil et chacune de ses sections, la liste des projets, les huit fiches projet, les mentions légales, cette déclaration et le plan du site.",
+        "Pages auditées : l'accueil et chacune de ses sections, la liste des projets, les huit fiches publiées à cette date (sept projets et le stage), les mentions légales, cette déclaration et le plan du site.",
       technologies: "Technologies utilisées : HTML, CSS et JavaScript.",
       environment:
         "Vérifications faites dans Firefox 153 ESR sous Linux, au clavier, à la souris et avec le lecteur d'écran Orca, en thème sombre et en thème clair, sur grand écran et en largeur de téléphone.",
@@ -404,20 +415,23 @@ const en = {
   hero: {
     intro: "Hi, I'm",
     description:
-      "I'm a computer science student in Grenoble, specializing in web development. I lead a team of seven on PASSE and build Arrow Block, a 3D puzzle game.",
+      "I'm a computer science student in Grenoble, specializing in web development. I lead a team of seven on PASSE, an application that guides students to health and food support. I also build Arrow Block, a 3D puzzle game.",
     availability: `I'm looking for a development internship from ${datesEn.start} to ${datesEn.end}, in or around Grenoble.`,
     projects: "See my projects",
     contact: "Contact me",
+    demo: "Play the demo",
   },
 
   about: {
     title: "About",
-    lead: "After a technology baccalaureate (STI2D) and three years of TSI preparatory classes, I joined the BUT in computer science in Grenoble: learning by doing, a demanding shift after very theoretical teaching, and one I enjoyed from the first year.",
+    lead: [
+      "I earned a technology baccalaureate (STI2D), then spent three years in TSI preparatory classes. I now study computer science (BUT) in Grenoble. I learn by doing, and I have enjoyed it since the first year.",
+      "In 2025-2026, I took a gap year to discover the working world. I joined Microstore (Horizon Groupe), a Green IT company that manages and refurbishes the IT fleets of large companies. I held three positions in the technical department, from receiving hardware to preparing about 800 machines a month.",
+    ],
     paragraphs: [
-      "After a technology baccalaureate (STI2D), I spent three years in a TSI preparatory class in Chambéry. It taught me to sustain a heavy workload over time, to be rigorous, and how much helping one another changes teamwork. Moving on to the BUT in computer science took me from very theoretical teaching to learning by doing: a demanding shift, and one I enjoyed from the first year.",
-      "In 2025-2026, I took a gap year to get a first taste of the working world. I joined Microstore (Horizon Groupe), a Green IT company that manages and refurbishes the IT fleets of large companies. I held three positions in the technical department, from receiving hardware to preparing the software of about 800 machines a month. Alongside that, I kept building personal projects.",
-      "What I enjoy most is carrying a project from start to finish, from the need to an application that works. Arrow Block is one example: from the rules of the game and its twelve worlds to a playable online demo and an Android app.",
-      "Outside computing, I spend my time on music, video games and documentaries, especially investigative ones, and I closely follow news about new technologies.",
+      "The preparatory classes taught me to handle a heavy workload and to be rigorous. They also showed me what helping one another brings to a team. Moving from very theoretical teaching to practice took some effort.",
+      "I like to take a project from the need to an application that works. For Arrow Block, I started from the rules of the game and its twelve worlds. The game now has an online demo and an Android app.",
+      "Outside computing, I like music, video games and documentaries, especially investigative ones. I also follow the news about new technologies.",
     ],
     facts: [
       {
@@ -438,47 +452,45 @@ const en = {
   skills: {
     technical: {
       title: "Technical skills",
-      lead: "The web first, from HTML to Symfony, but also applications in Java, Python and C++, a 3D game in Flutter and PostgreSQL databases.",
-      groups: ["Interfaces", "Web programming", "Applications", "Data and systems", "Tools"],
+      lead: "I mostly build for the web, from HTML to Symfony. I have also built applications in Java, Python and C++, a 3D game in Flutter and PostgreSQL databases.",
+      main: "Web development",
+      groups: ["Applications", "Data and systems", "Tools"],
       paragraphs: [
-        "Through my projects and my studies, I have worked with several languages and development environments. On the web side, I use HTML, CSS, JavaScript and TypeScript, as well as PHP with the Symfony framework. This portfolio itself is built with Astro and Tailwind CSS. I have built applications in Java, with JavaFX, in Python and in C++, and a 3D game, first for the web with three.js, then on Android with Flutter. On the data side, I write SQL, mostly with PostgreSQL, and analyze the results with R.",
-        "I work on Linux, where I have set up development workstations and Debian servers (Apache, PostgreSQL, PHP). I test my code with JUnit, integrate it continuously with GitHub Actions, and use Git and GitHub for version control and teamwork.",
-        "I also develop with an AI coding assistant, Claude: I frame each task, review and validate what it produces, and keep control of the technical choices. That is how I built Arrow Block.",
+        "For the web, I use HTML, CSS, JavaScript, TypeScript, PHP and Symfony. I used React and Laravel for Dauphinéo. I built this portfolio with Astro and Tailwind CSS.",
+        "I have built applications in Java with JavaFX, in Python and in C++. I built a 3D game, first for the web with three.js, then for Android with Flutter. I write SQL, mostly with PostgreSQL, and I analyze the results with R.",
+        "I work on Linux. I have set up development workstations and Debian servers with Apache, PostgreSQL and PHP. I test my code with JUnit and run the tests with GitHub Actions. I use Git and GitHub to track versions and work with others.",
+        "I also develop with Claude, an AI coding assistant. I frame each task, review what it produces and make the technical choices. I built Arrow Block this way.",
       ],
     },
     soft: {
       title: "Soft skills",
-      lead: "I have mostly worked in teams of two to seven people, and led three projects as project lead: sharing the work, meeting deadlines, documenting so that others can pick up the code.",
+      lead: "I have worked in teams of two to seven people. I have led four projects. I share out the work, meet deadlines and document the code for those who take it over.",
       paragraphs: [
-        "Most of my projects were team efforts, with two to seven people, and I led three of them as project lead. They taught me to share the work, meet deadlines and document my choices so that others can pick up the code after me.",
-        "Several of them required me to step away from the code: gathering a client's requirements, explaining a technical topic to a non-technical audience, or writing an installation guide in English precise enough to be followed step by step.",
-        "My year at Horizon Groupe taught me the rigor of a technical department: three positions in a year, from receiving hardware to preparing it for large corporate clients. In 2026, I also took over three former team projects on my own: code audit, tests before each fix, then finishing touches.",
+        "At Horizon Groupe, I learned the rigor of a technical department. I received, checked, then prepared hardware for large companies.",
+        "In 2026, I took over four former projects on my own. I reviewed the code, fixed the defects, then added what was missing.",
       ],
     },
   },
 
   career: {
     title: "Background",
-    description: "My education and the experiences that introduced me to the field.",
     experience: "Experience",
     education: "Education",
-    upcoming: "Upcoming",
-    seeProject: "See the project page",
+    seeProject: "See the project",
     roles: "Roles in detail",
   },
 
   projects: {
     previewTitle: "My projects",
-    previewDescription: "A selection of my projects, from coursework and my own time.",
     seeAll: "See all projects",
     listTitle: "All my projects",
     listDescription:
-      "Every project I carried out during my studies, starting with those of my track: designing and developing applications.",
+      "My coursework and my personal projects. Those of my track, application development, come first.",
     listMetaTitle: `Projects | ${site.author}`,
     listMetaDescription:
       "Projects by Damien Aravena Bravo during his computer science degree: web development, Java applications, databases and network services.",
-    discover: "Discover the project",
     neighbors: "Previous and next projects",
+    reworked: (year: number, reworked: number) => `${year}, reworked in ${reworked}`,
     links: {
       label: "Project links",
       site: "Visit the site",
@@ -487,6 +499,7 @@ const en = {
     },
     demo: {
       label: "Playable demo",
+      badge: "Playable",
       play: "Play the demo",
       stop: "Stop the demo",
       stopped: "Demo stopped.",
@@ -503,6 +516,7 @@ const en = {
       role: { slug: "my-role", title: "My role" },
       competences: { slug: "skills-used", title: "Skills used" },
       learned: { slug: "what-i-learned", title: "What I learned" },
+      competencesDetail: "See the learning outcomes in detail",
     },
     competences: {
       realiser: "Develop applications",
@@ -532,7 +546,8 @@ const en = {
   contact: {
     title: "Contact me",
     description:
-      `I am looking for a 10- to 12-week internship starting ${datesEn.start}, ${internshipYear}, ideally in Grenoble. Questions or an opportunity? Get in touch.`,
+      `I am looking for a 10-week internship, from ${datesEn.start} to ${datesEn.end}, in or around Grenoble. Get in touch.`,
+    internship: "See the internship I'm looking for",
     cv: "Download my résumé",
     github: "See my GitHub",
     linkedin: "See my LinkedIn",
@@ -615,12 +630,14 @@ const en = {
       "Everyone should be able to read and browse this site, with a keyboard or a mouse, zoomed in or not. As a private publisher, Damien Aravena Bravo is not required to publish an accessibility statement; he does so anyway, following the official French template. It covers the whole damien-aravena.fr site.",
     status: {
       title: "Compliance status",
-      text: (rgaa: string) =>
-        `The site is fully compliant with the RGAA, the French general accessibility improvement framework (version ${rgaa}), which is based on WCAG 2.1.`,
+      text: (rgaa: string, date: string) =>
+        `On ${date}, every audited page complied with the RGAA, the French general accessibility improvement framework (version ${rgaa}), which is based on WCAG 2.1.`,
+      since:
+        "The site has changed since then. The PASSE, Dauphinéo and Arrow Block pages, its playable demo and the screenshot viewer have not been audited yet. The home page has also been reorganized.",
     },
     results: {
       title: "Test results",
-      text: "The audit shows that 100% of the applicable criteria are met:",
+      text: "On the audited pages, 100% of the applicable criteria are met:",
       conform: (count: number) => `${count} criteria met;`,
       nonConform: (count: number) => `${count} criteria not met;`,
       notApplicable: (count: number) =>
@@ -634,7 +651,7 @@ const en = {
       method:
         "It is a self-assessment: the publisher audited his own site, criterion by criterion, with Ara, the audit tool of DINUM, the French government's digital agency.",
       pages:
-        "Audited pages: the home page and each of its sections, the project list, the eight project pages, the legal notice, this statement and the site map.",
+        "Audited pages: the home page and each of its sections, the project list, the eight pages published at that date (seven projects and the internship), the legal notice, this statement and the site map.",
       technologies: "Technologies used: HTML, CSS and JavaScript.",
       environment:
         "Checked in Firefox 153 ESR on Linux, with keyboard, mouse and the Orca screen reader, in dark and light themes, on a wide screen and at phone width.",
@@ -682,10 +699,10 @@ const en = {
 } satisfies Dictionary;
 
 /*
- * Le français passe par `withFrenchSpacing` : l'espace devant « ; : ? ! »
+ * Le français passe par `withTypography` : l'espace devant « ; : ? ! »
  * devient insécable, sans qu'on ait à la taper (voir src/lib/typography.ts).
  */
-export const ui: Record<Lang, Dictionary> = { fr: withFrenchSpacing(fr), en };
+export const ui: Record<Lang, Dictionary> = { fr: withTypography(fr), en: withTypography(en) };
 
 /** Les textes d'une langue. */
 export function useTranslations(lang: Lang): Dictionary {

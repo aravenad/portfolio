@@ -21,16 +21,11 @@ const {
   logo,
   icon,
   initials,
-  upcoming = false,
   project,
 } = entry;
 
 const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
-
-/** Sans intitulé propre, l'organisation devient le titre de l'entrée. */
-const heading = title ?? organization;
-const subtitle = title ? organization : undefined;
 ---
 
 {/*
@@ -39,14 +34,8 @@ const subtitle = title ? organization : undefined;
   sous le titre. Les quatre blocs sont posés sur une grille nommée (en bas).
 */}
 <li class="career-item reveal border-b border-zinc-900 py-6 last:border-b-0">
-  {/* Une entrée à venir n'a pas encore de matière : pastille en pointillés. */}
   <span
-    class:list={[
-      "career-logo flex size-12 shrink-0 items-center justify-center rounded-xl border p-2",
-      upcoming
-        ? "border-dashed border-zinc-700"
-        : "border-zinc-800 bg-gradient-to-b from-zinc-800/50 to-zinc-900/60",
-    ]}
+    class="career-logo flex size-12 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-800/50 to-zinc-900/60 p-2"
   >
     {
       logo ? (
@@ -54,7 +43,7 @@ const subtitle = title ? organization : undefined;
       ) : icon ? (
         <Icon name={icon} aria-hidden="true" class="size-6 text-zinc-100" />
       ) : (
-        <span class="font-mono text-[0.7rem] font-bold tracking-tight text-zinc-400">
+        <span class="font-mono text-sm font-bold tracking-tight text-zinc-300">
           {initials}
         </span>
       )
@@ -62,34 +51,21 @@ const subtitle = title ? organization : undefined;
   </span>
 
   <div class="career-head min-w-0">
-    {/*
-      Le titre et la pastille passent à la ligne d'un bloc : sur un écran étroit,
-      la pastille glissée dans le texte se coupait en deux (« À » / « venir »).
-    */}
     {/* h4 : l'entrée relève de l'intertitre « Expérience » ou « Formation » (h3). */}
-    <h4 class="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-zinc-100">
-      {heading}
-      {
-        upcoming && (
-          <span class="whitespace-nowrap rounded-full border border-accent/30 px-2 py-0.5 text-xs font-normal text-accent">
-            {t.career.upcoming}
-          </span>
-        )
-      }
-    </h4>
+    <h4 class="font-medium text-zinc-100">{title}</h4>
 
     <p class="mt-1 text-sm text-zinc-400">
-      {subtitle}{subtitle && location && " · "}
+      {organization}{location && " · "}
       {location && <span class="text-zinc-500">{location}</span>}
     </p>
   </div>
 
-  <p class="career-period mt-2 text-xs uppercase tracking-wide text-zinc-500 lg:mt-1 lg:leading-5">
+  <p class="career-period mt-2 text-sm text-zinc-500 lg:mt-0 lg:leading-6">
     {period}
   </p>
 
   <div class="career-body min-w-0">
-    {description && <p class="mt-3 max-w-2xl text-sm leading-6 text-zinc-500">{description}</p>}
+    {description && <p class="mt-3 max-w-2xl text-[0.9375rem] leading-6 text-zinc-400">{description}</p>}
 
     {
       project && (
@@ -118,12 +94,12 @@ const subtitle = title ? organization : undefined;
                 )}
               </p>
 
-              <p class="mt-1 text-xs uppercase tracking-wide text-zinc-500">
+              <p class="mt-1 text-sm text-zinc-500">
                 {role.period}
               </p>
 
               {role.description && (
-                <p class="mt-2 text-sm leading-6 text-zinc-500">
+                <p class="mt-2 text-[0.9375rem] leading-6 text-zinc-400">
                   {role.description}
                 </p>
               )}
@@ -166,7 +142,7 @@ const subtitle = title ? organization : undefined;
 
   @media (min-width: 64rem) {
     .career-item {
-      grid-template-columns: 11rem 3rem minmax(0, 1fr);
+      grid-template-columns: 13rem 3rem minmax(0, 1fr);
       grid-template-areas:
         "period logo head"
         "period logo body";

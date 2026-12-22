@@ -1,5 +1,5 @@
 import type { Lang } from "../lib/i18n";
-import { withFrenchSpacing } from "../lib/typography";
+import { withTypography } from "../lib/typography";
 import type { Competence } from "../types";
 
 /**
@@ -301,7 +301,7 @@ const en: PnLabels = {
   sae: saeLabel(saeEn),
 };
 
-const pn: Record<Lang, PnLabels> = { fr: withFrenchSpacing(fr), en };
+const pn: Record<Lang, PnLabels> = { fr: withTypography(fr), en: withTypography(en) };
 
 /** Les intitulés du référentiel dans la langue demandée. */
 export function usePn(lang: Lang): PnLabels {

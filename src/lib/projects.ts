@@ -79,3 +79,20 @@ export async function getProjectPaths(lang: Lang = defaultLang) {
     };
   });
 }
+
+/** L'année d'un projet, et celle de sa reprise s'il en a une. */
+export function projectYears(
+  { year, reworked }: { year?: number; reworked?: number },
+  phrase: (year: number, reworked: number) => string,
+): string | undefined {
+  return year && reworked ? phrase(year, reworked) : year?.toString();
+}
+
+/**
+ * Combien de cartes, en tête de la liste, passent à deux par rangée au lieu de
+ * trois : les projets principaux, plus grands, et assez pour que les autres
+ * remplissent leurs rangées de trois, sans carte seule à la fin.
+ */
+export function wideCount(total: number): number {
+  return [4, 2, 6, 0].find((wide) => wide <= total && (total - wide) % 3 === 0) ?? 0;
+}

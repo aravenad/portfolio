@@ -1,6 +1,6 @@
 ---
 title: "Development internship"
-summary: "A 10- to 12-week internship in spring 2027, to complete the second year of my BUT. Company and assignments to come."
+summary: "I am looking for a 10-week development internship in spring 2027, to complete the second year of my BUT."
 tags: []
 kind: "internship"
 status: "a-venir"
@@ -11,19 +11,27 @@ cover: calendar
 
 ## Context
 
-The second year of the BUT in computer science is completed with a 10- to
-12-week internship in a company. Mine will run from April 19 to June 25, 2027,
-with a possible extension to July 9.
+I complete the second year of my BUT in computer science with a 10-week
+internship in a company. It will run from April 19 to June 25, 2027. The
+company can extend it by two weeks, until July 9.
+
+The IUT must approve the subject before the internship agreement is signed.
+For this, the company fills in an approval form, due before March 22, 2027.
 
 ## What I am looking for
 
-- A development assignment, ideally web, though I am open to any kind of
-  application.
+- A development assignment, ideally web. I am open to any kind of application.
 - A company in or around Grenoble, reachable by public transport.
-- Ideally, the opportunity to continue as a work-study student during my third
+- If possible, a work-study placement in the same company during my third
   year.
 
-## Coming next
+## What I can bring
 
-This page will be completed during the internship: the company, my
-assignments, my role in the team, the skills I used and what I learned.
+- **The web**: HTML, CSS, JavaScript, TypeScript, PHP and Symfony. I currently
+  lead the [PASSE](/en/projects/passe/) project, a Symfony application.
+- **Taking over code**: in 2026, I took over [Musigma](/en/projects/musigma/),
+  [Dauphinéo](/en/projects/dauphineo/) and two other projects on my own.
+- **Company experience**: I was an IT technician at Horizon Groupe for a year.
+
+You can write to me from the [Contact section](/en/#contact). My résumé is
+there too.

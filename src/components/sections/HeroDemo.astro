@@ -1,0 +1,52 @@
+---
+import Arrow from "../ui/Arrow.astro";
+import { useTranslations } from "../../data/ui";
+import { getLang } from "../../lib/i18n";
+import { getProjectHref, type Project } from "../../lib/projects";
+import { url } from "../../lib/url";
+
+interface Props {
+  /** Un projet qui a une démo. */
+  project: Project;
+}
+
+/*
+ * Le projet à essayer, dans le hero : une démo jouable en dit plus qu'une
+ * phrase. Le lien mène à la démo de la fiche, qui ne se charge qu'au clic : ici,
+ * seule son image d'attente est téléchargée.
+ *
+ * Une carte à côté de l'accroche sur grand écran, une ligne sous les boutons en
+ * dessous de 64rem.
+ */
+const { project } = Astro.props;
+const { title, teaser, demo } = project.data;
+const lang = getLang(Astro.url.pathname);
+const t = useTranslations(lang);
+---
+
+{
+  demo && (
+    <a
+      href={`${getProjectHref(project, lang)}#demo`}
+      class="page-enter surface-lit group flex max-w-md overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/40 transition hover:border-zinc-600 hover:bg-zinc-800/50 lg:max-w-none lg:flex-col"
+      style="--index: 2"
+    >
+      <img
+        src={`${url(demo.src)}poster.webp`}
+        alt=""
+        width="640"
+        height="640"
+        decoding="async"
+        class="cover-image w-28 shrink-0 object-cover lg:aspect-[5/4] lg:w-full"
+      />
+      <span class="flex min-w-0 flex-col justify-center gap-1 p-4 lg:p-5">
+        <span class="font-medium text-zinc-100">{title}</span>
+        {teaser && <span class="text-sm leading-6 text-zinc-400">{teaser}</span>}
+        <span class="mt-1 flex items-center gap-2 text-sm font-medium text-zinc-200 transition group-hover:text-accent lg:mt-2">
+          {t.hero.demo}
+          <Arrow class="transition group-hover:translate-x-1" />
+        </span>
+      </span>
+    </a>
+  )
+}

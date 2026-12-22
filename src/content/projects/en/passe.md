@@ -1,6 +1,6 @@
 ---
 title: "PASSE"
-summary: "A web application that guides new students in Grenoble facing financial hardship to health and food support, which I am leading as project manager of a team of seven."
+summary: "PASSE is a web application. It guides new students in Grenoble to health and food support. I lead the team of seven."
 teaser: "A web application that guides students to health and food support."
 tags: ["Symfony", "Twig", "PostgreSQL", "Leaflet", "OpenStreetMap", "EasyAdmin", "Figma", "Jira", "Git"]
 kind: "web-app"
@@ -8,13 +8,13 @@ status: "en-cours"
 team: "Team of 7"
 year: 2026
 order: 2
-cover: web
+cover: phone
 featured: true
 role:
-  - "Project manager: a schedule in two-week stages of a V-model, tracked on a Jira Kanban board, progress check-ins and liaising with the mentors."
-  - "Project framing: scope prioritized with the MoSCoW method, a register of constraints and risks scored by criticality, a reduced version of each use case."
-  - "Workload management: the team’s capacity estimated in points, and each stage’s workload checked against it."
-  - "Technical support: the only team member who had used Symfony and Twig before, I help the other six get started with them."
+  - "I am the project manager. I plan the two-week stages of a V-model and track the tasks on a Jira Kanban board. I run the check-ins and liaise with the mentors."
+  - "I framed the project. I prioritized the scope with the MoSCoW method and kept the register of constraints and risks. I planned a reduced version of each use case."
+  - "I estimate the team's capacity in points and compare it with each stage's workload."
+  - "I was the only one who had used Symfony and Twig before. I help the other six get started with them."
 sae: ["3.Real.01"]
 ac: ["AC21.01", "AC21.02", "AC25.02", "AC25.03", "AC25.04", "AC26.02", "AC26.03", "AC26.04"]
 learned:
@@ -26,93 +26,103 @@ learned:
 
 ## Context
 
-SAÉ 3.01, a second-year BUT course project, from October 2026 to January 2027:
-starting from a need described in a few lines, each team of six or seven
-students designs and deploys a secure client-server application, commissioned
-by the Université Grenoble Alpes.
+PASSE is a second-year BUT project (SAÉ 3.Real.01), from October 2026 to January
+2027. The Université Grenoble Alpes commissioned it. Each team of six or seven
+students starts from a need described in a few lines. It designs and deploys a
+secure client-server application.
 
 Our topic targets new students facing financial hardship. Support exists, but
 it is scattered across the student health service, the Crous student services
-and associations: a student arriving in Grenoble on a tight budget doesn't
-know about it, and quickly gives up on a heavy process. PASSE brings it
-together in a phone-first web application that points to the official services
-without replacing them.
+and associations. A student who arrives in Grenoble on a tight budget does not
+know about it. A heavy process quickly puts them off. PASSE brings this
+support together in a phone-first web application. It points to the official
+services and does not replace them.
 
 ## Goals
 
 - Bring together the health and food support services of the Grenoble area.
 - Let anyone browse without an account: service pages, a map of places, a
-  calendar of events. An account, with a short optional questionnaire,
-  personalizes the home page.
-- Reach any service page in three clicks at most, without ever showing the
-  word "hardship", so that no one feels labeled.
-- Let associations update their pages and publish their events, once an
-  administrator has approved their request.
+  calendar of events.
+- Personalize the home page with an account and a short optional
+  questionnaire.
+- Reach any service page in three clicks at most.
+- Never show the word "hardship", so that no one feels labeled.
+- Let associations update their pages and publish their events. An
+  administrator first approves their request.
 - Provide reliable information: every page cites its source and the date it
   was last checked.
-- Comply with GDPR and security practice: minimal data, one consent per
-  purpose, which can be withdrawn from the profile, hashed passwords, HTTPS
-  and the OWASP Top 10.
+- Comply with GDPR: minimal data and one consent per purpose, which can be
+  withdrawn from the profile.
+- Secure the application: hashed passwords, HTTPS and the OWASP Top 10.
 
 ## Work
 
 ### Phase 1: framing and requirements
 
-Delivered on November 20, 2026.
+We delivered this phase on November 20, 2026.
 
-Two national surveys guide the design: one student in three has already
-skipped meals for lack of money, and fewer than three in ten students in
-distress have seen someone. Of five existing solutions we compared, none
-combines filtering by profile, a map, health, food and publishing by local
+Two national surveys guide the design. One student in three has already
+skipped meals for lack of money. Fewer than three in ten students in distress
+have seen someone. We compared five existing solutions. None combines
+filtering by profile, a map, health, food and publishing by local
 associations.
 
-The scope is prioritized with the MoSCoW method, and each risk is scored by
-impact and likelihood: once treated, none exceeds a criticality of 4 out of 9.
-Each use case has a reduced version, to deliver if time runs short. Five
-personas lead to the user stories and use cases, eight of which are essential.
-The non-functional requirements are measurable: a service found in under two
-minutes, WCAG 2.2 level AA, a page displayed in under 2.5 s on 4G.
+We prioritized the scope with the MoSCoW method. We scored each risk by impact
+and likelihood. Once treated, none exceeds a criticality of 4 out of 9. Each
+use case has a reduced version, to deliver if time runs short.
+
+We drew the user stories and use cases from five personas. Eight use cases are
+essential. The non-functional requirements are measurable:
+
+- a service found in under two minutes;
+- WCAG 2.2 level AA;
+- a page displayed in under 2.5 s on 4G.
 
 ### Phase 2: design
 
-Delivered on December 18, 2026. The data model produces a script tested on
-PostgreSQL 17; sequence diagrams, a class diagram and BPMN processes detail
-signing up, publishing an event and an association's account request. The
-mockups, for phone and desktop, are assessed against Bastien and Scapin's
-criteria, and a test plan ties each essential requirement to an observable
-result.
+We delivered this phase on December 18, 2026. The data model produces a script
+tested on PostgreSQL 17. Sequence diagrams, a class diagram and BPMN processes
+describe three journeys: signing up, publishing an event and an association's
+account request.
+
+We drew the mockups for phone and desktop. We assessed them against Bastien
+and Scapin's criteria. A test plan ties each essential requirement to an
+observable result.
 
 ### Architecture and technical choices
 
-The whole team knows PHP, but I was the only one who had used Symfony before:
-the stack stays close to what we know, and I help the other six get started
-with it. Symfony 7.4 and Twig render pages on the server, light on a modest
-phone; PostgreSQL 17 holds the data, Leaflet and OpenStreetMap show the map,
-EasyAdmin runs the back office.
+The whole team knows PHP. I was the only one who had used Symfony before. So
+we chose tools close to what we know:
+
+- **Symfony 7.4 and Twig** render pages on the server. They stay light on a
+  modest phone.
+- **PostgreSQL 17** holds the data.
+- **Leaflet and OpenStreetMap** show the map.
+- **EasyAdmin** runs the back office.
 
 The application will run on two virtual machines at the IUT2. The first hosts
-the staging and demo environments, only the demo being public, over HTTPS; the
-database, on the second, only accepts its connections, over TLS. As there is
-no mail server, emails go out through the Brevo API, and GitLab CI deploys
-staging once the tests pass.
+the staging and demo environments. Only the demo is public, over HTTPS. The
+second hosts the database. It only accepts connections from the first, over
+TLS. We have no mail server: emails go out through the Brevo API. GitLab CI
+deploys staging once the tests pass.
 
 ### Organization
 
-The team, five students from the RA track and two from the DACS track, follows
-a V-model: each design stage prepares the tests that will check it. Stages
-last two weeks and end with a review with the mentors. Tasks are tracked on a
-Jira Kanban board, and a task is only done once a peer has reviewed it and it
-is merged on Git. As project manager, I estimated the team's capacity in
-points, to check each stage's planned workload against it.
+The team has five students from the RA track and two from the DACS track. It
+follows a V-model: each design stage prepares the tests that will check it. A
+stage lasts two weeks and ends with a review with the mentors.
+
+We track tasks on a Jira Kanban board. A task is done once a peer has reviewed
+it and it is merged on Git.
 
 ## Coming next
 
-- **Phase 3**, from January 4 to 22, 2027: developing the essential features,
-  starting with browsing without an account, entering 10 to 20 real, sourced
-  service pages, then end-to-end and accessibility testing.
-- **User testing** on January 19 and 20: twelve students, five of them
-  thinking aloud, and the SUS questionnaire, before the final presentation and
-  demo.
+- **Phase 3**, from January 4 to 22, 2027: we will develop the essential
+  features, starting with browsing without an account. We will enter 10 to 20
+  real, sourced service pages. We will then run end-to-end and accessibility
+  tests.
+- **User testing**, on January 19 and 20: twelve students will try the
+  application, five of them thinking aloud. They will fill in the SUS
+  questionnaire. The final presentation and demo will follow.
 
-This page will be completed as the project progresses: screenshots of the
-application and a review.
+I will add screenshots of the application and a review here.

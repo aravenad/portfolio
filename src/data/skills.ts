@@ -1,14 +1,11 @@
 import type { Skill } from "../types";
-import { withFrenchSpacing } from "../lib/typography";
+import { withTypography } from "../lib/typography";
 
 /*
  * Langages et outils en tuiles. `color`, la couleur de la marque, allume le
  * logo au survol : elle doit tenir 3:1 sur la tuile (WCAG 1.4.11, vérifié par
  * les tests), d'où quelques couleurs adaptées. `colorLight` remplace celles qui
  * disparaîtraient en thème clair.
- *
- * Vingt tuiles, cinq rangées pleines de quatre : en ajouter ou en retirer une
- * laisse une rangée à trous.
  */
 export const technicalSkills: Skill[] = [
   { label: "HTML", icon: "simple-icons:html5", color: "#E34F26" },
@@ -48,6 +45,10 @@ export const technicalSkills: Skill[] = [
     color: "#FFFFFF",
     colorLight: "#000000",
   },
+  // Le cyan officiel tomberait à 1,2:1 sur la tuile claire : en thème clair, le
+  // bleu que react.dev emploie pour ses liens, assombri d'autant qu'il faut.
+  { label: "React", icon: "simple-icons:react", color: "#61DAFB", colorLight: "#087EA4" },
+  { label: "Laravel", icon: "simple-icons:laravel", color: "#FF2D20" },
   // Même correction que CSS pour le bleu ISO C++ (#00599C), à 2,6:1.
   { label: "C++", icon: "simple-icons:cplusplus", color: "#4083B5" },
   // Logo local (src/icons/java.svg) : simple-icons ne publie pas de logo Java,
@@ -121,50 +122,82 @@ export const technicalSkills: Skill[] = [
   { label: "Claude", icon: "simple-icons:claude", color: "#D97757", lineArt: true },
 ];
 
-/*
- * Les tuiles par rangée de quatre, chacune sous son intitulé
- * (`skills.technical.groups` dans ui.ts, même ordre). Sur téléphone, les
- * intitulés s'affichent ; plus large, les cinq rangées forment une seule grille.
+const byLabel = (label: string): Skill => {
+  const skill = technicalSkills.find((candidate) => candidate.label === label);
+  if (!skill) throw new Error(`Compétence inconnue : ${label}`);
+  return skill;
+};
+
+/** Les grandes tuiles : le web, par rangées pleines de quatre. */
+export const mainSkills: Skill[] = [
+  "HTML", "CSS", "JavaScript", "TypeScript",
+  "PHP", "Symfony", "React", "Laravel",
+].map(byLabel);
+
+/**
+ * Les autres, en listes compactes, chacune sous son intitulé
+ * (`skills.technical.groups` dans ui.ts, même ordre).
  */
-const GROUPS = [
-  ["HTML", "CSS", "Tailwind CSS", "Astro"],
-  ["JavaScript", "TypeScript", "PHP", "Symfony"],
+export const otherGroups: Skill[][] = [
   ["Java", "C++", "Python", "Flutter"],
-  ["SQL", "PostgreSQL", "R", "Linux"],
-  ["JUnit", "Git", "GitHub", "Claude"],
-];
+  ["PostgreSQL", "SQL", "R", "Linux"],
+  ["Astro", "Tailwind CSS", "JUnit", "Git", "GitHub", "Claude"],
+].map((labels) => labels.map(byLabel));
 
-export const technicalGroups: Skill[][] = GROUPS.map((labels) =>
-  labels.map((label) => {
-    const skill = technicalSkills.find((candidate) => candidate.label === label);
-    if (!skill) throw new Error(`Compétence inconnue : ${label}`);
-    return skill;
-  }),
-);
-
-export const softSkills: Skill[] = withFrenchSpacing([
-  { label: "Travail en équipe", detail: "Projets de 2 à 7 personnes" },
-  { label: "Gestion de projet", detail: "Chef de projet trois fois · planning, délais" },
-  { label: "Recueil de besoins", detail: "Entretiens client, spécifications" },
-  { label: "Adaptabilité", detail: "Trois postes en un an d'entreprise" },
-  { label: "Rigueur", detail: "Audit et qualification de matériel" },
-  { label: "Reprise de code", detail: "Audit, tests, puis corrections" },
-  { label: "Autonomie", detail: "Projets menés seul de bout en bout" },
-  { label: "Vulgarisation", detail: "Publics non techniques" },
-  { label: "Rédaction technique", detail: "Guides, rapports, choix justifiés" },
-  { label: "Anglais", detail: "Niveau B2 · guides et rapports rédigés" },
+/** Cinq compétences au plus, chacune prouvée par un projet (`project`). */
+export const softSkills: Skill[] = withTypography([
+  {
+    label: "Gestion de projet",
+    detail: "J'ai dirigé quatre équipes, de quatre à sept personnes.",
+    project: "passe",
+  },
+  {
+    label: "Recueil de besoins",
+    detail: "Mon équipe a traduit la demande d'un client en personas et en cas d'utilisation.",
+    project: "dauphineo",
+  },
+  {
+    label: "Reprise de code",
+    detail: "Je reproduis chaque défaut par un test avant de le corriger.",
+    project: "musigma",
+  },
+  {
+    label: "Vulgarisation",
+    detail: "J'ai expliqué une entreprise du numérique à des élèves de troisième.",
+    project: "site-capgemini",
+  },
+  {
+    label: "Anglais, niveau B2",
+    detail: "J'ai rédigé le guide d'installation d'un serveur.",
+    project: "serveur-web-debian",
+  },
 ]);
 
 /** Les mêmes compétences en anglais, dans le même ordre. */
-export const softSkillsEn: Skill[] = [
-  { label: "Teamwork", detail: "Projects with 2 to 7 people" },
-  { label: "Project management", detail: "Project lead three times · planning, deadlines" },
-  { label: "Requirements gathering", detail: "Client interviews, specifications" },
-  { label: "Adaptability", detail: "Three roles in one year" },
-  { label: "Rigor", detail: "Hardware audit and qualification" },
-  { label: "Taking over code", detail: "Audit, tests, then fixes" },
-  { label: "Autonomy", detail: "Solo projects, start to finish" },
-  { label: "Explaining tech", detail: "To non-technical audiences" },
-  { label: "Technical writing", detail: "Guides, reports, justified choices" },
-  { label: "English", detail: "B2 level · writes guides and reports" },
-];
+export const softSkillsEn: Skill[] = withTypography([
+  {
+    label: "Project management",
+    detail: "I have led four teams of four to seven people.",
+    project: "passe",
+  },
+  {
+    label: "Requirements gathering",
+    detail: "My team turned a client's request into personas and use cases.",
+    project: "dauphineo",
+  },
+  {
+    label: "Taking over code",
+    detail: "I reproduce each bug with a test before I fix it.",
+    project: "musigma",
+  },
+  {
+    label: "Explaining tech",
+    detail: "I explained a digital company to middle school students.",
+    project: "site-capgemini",
+  },
+  {
+    label: "English, B2 level",
+    detail: "I wrote the installation guide for a server.",
+    project: "serveur-web-debian",
+  },
+]);

@@ -9,7 +9,7 @@ const viewer = (page: import("@playwright/test").Page) => page.locator("[data-vi
 
 test("agrandit une capture, puis la rend à sa place et au clavier", async ({ page }) => {
   await page.goto("projects/dauphineo");
-  const trigger = page.getByRole("button", { name: /^Page d’accueil de Dauphinéo.*Agrandir l'image$/ });
+  const trigger = page.getByRole("button", { name: /^Page d’accueil de Dauphinéo.*Agrandir l’image$/ });
 
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Capture agrandie" });

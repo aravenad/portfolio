@@ -5,20 +5,24 @@ import Container from "./Container.astro";
 interface Props extends HTMLAttributes<"section"> {
   /** Ancre de la section, utilisée par la navigation. */
   id?: string;
+  /** La suite de la section précédente : l'écart entre les deux se réduit. */
+  joined?: boolean;
 }
 
-const { id, class: className, ...rest } = Astro.props;
+const { id, joined = false, class: className, ...rest } = Astro.props;
 ---
 
 {/*
   Une ancre de la navigation arrête la section sous le header collant (4rem).
-  Sur téléphone, sa marge haute (6rem) laissait alors le titre à 10rem du haut
-  de l'écran, un vide qui donnait l'impression d'arriver trop tôt : la section
-  remonte sous le header, et le titre s'arrête à 2rem de lui.
+  Sur téléphone, elle remonte sous lui, et le titre s'arrête juste dessous.
 */}
 <section
   id={id}
-  class:list={["scroll-mt-0 py-24 sm:scroll-mt-16 sm:py-32 lg:py-40", className]}
+  class:list={[
+    "scroll-mt-0 pb-16 sm:scroll-mt-16 sm:pb-20 lg:pb-24",
+    joined ? "pt-4 sm:pt-0" : "pt-20 sm:pt-20 lg:pt-24",
+    className,
+  ]}
   {...rest}
 >
   <Container>

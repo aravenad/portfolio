@@ -4,7 +4,7 @@ import Container from "../ui/Container.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import { useTranslations } from "../../data/ui";
 import { getLang } from "../../lib/i18n";
-import type { Project } from "../../lib/projects";
+import { wideCount, type Project } from "../../lib/projects";
 
 interface Props {
   /** Les projets de la liste, dans l'ordre. */
@@ -15,6 +15,7 @@ interface Props {
 const { projects } = Astro.props;
 const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
+const wide = wideCount(projects.length);
 ---
 
 <section class="py-16 sm:py-20" aria-labelledby="projects-title">
@@ -27,9 +28,9 @@ const t = useTranslations(lang);
       description={t.projects.listDescription}
     />
 
-    <ul data-project-list class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {projects.map((project) => (
-        <li>
+    <ul data-project-list class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      {projects.map((project, index) => (
+        <li class={index < wide ? "lg:col-span-3" : "lg:col-span-2"}>
           <ProjectCard project={project} headingLevel={2} />
         </li>
       ))}

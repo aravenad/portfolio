@@ -4,12 +4,16 @@ import SettingSwitch from "../ui/SettingSwitch.astro";
 import { navLinks, navLinksEn, site } from "../../data/site";
 import { useTranslations } from "../../data/ui";
 import { getLang, localized, localizedUrl, switchLangPath } from "../../lib/i18n";
-import { ariaCurrentFor } from "../../lib/nav";
+import { ariaCurrentFor, normalizePath } from "../../lib/nav";
 
 const currentPath = Astro.url.pathname;
 const lang = getLang(currentPath);
 const t = useTranslations(lang);
-const links = localized(lang, { fr: navLinks, en: navLinksEn });
+const onHome = normalizePath(currentPath) === normalizePath(localizedUrl("/", lang));
+const links = localized(lang, { fr: navLinks, en: navLinksEn }).map(({ label, href, page }) => ({
+  label,
+  href: onHome ? href : (page ?? href),
+}));
 const otherLang = lang === "fr" ? "en" : "fr";
 
 /** Règle partagée avec le script de resynchronisation : voir src/lib/nav.ts. */

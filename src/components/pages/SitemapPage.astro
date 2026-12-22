@@ -34,8 +34,9 @@ const outbound = (href: string) => (href.startsWith("http") ? "noreferrer" : und
  * et des projets ouvrent donc leur liste.
  */
 const groupTitle = "text-sm font-semibold tracking-wider text-zinc-100 uppercase";
-const list = "mt-4 space-y-3";
-const link = "transition hover:text-zinc-100";
+const list = "mt-2 sm:mt-4 sm:space-y-3";
+/** 44 px de haut sur téléphone, pour le pouce ; `list` y retire alors l'écart. */
+const link = "transition hover:text-zinc-100 max-sm:flex max-sm:min-h-11 max-sm:items-center";
 ---
 
 <BaseLayout title={sitemap.metaTitle} description={sitemap.metaDescription}>

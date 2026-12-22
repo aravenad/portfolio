@@ -2,9 +2,6 @@
 import ReadMore from "../ui/ReadMore.astro";
 import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SkillList from "../ui/SkillList.astro";
-import SkillTile from "../ui/SkillTile.astro";
-import type { Skill } from "../../types";
 
 interface Props {
   id: string;
@@ -12,33 +9,26 @@ interface Props {
   /** Le chapeau, toujours visible ; `paragraphs` se replient dessous. */
   lead: string;
   paragraphs: readonly string[];
-  /** Tuiles par rangées de quatre, chacune sous son intitulé, ou liste détaillée. */
-  groups?: { title: string; skills: Skill[] }[];
-  skills?: Skill[];
-  /** Place les compétences à gauche et le texte à droite. */
-  reverse?: boolean;
+  /** Voir Section.astro. */
+  joined?: boolean;
 }
 
-const { id, title, lead, paragraphs, groups, skills = [], reverse = false } = Astro.props;
-
-/*
- * Sur grand écran, deux rangées : le titre seul, puis le texte et les
- * compétences côte à côte. Les tuiles et la liste partent ainsi de la première
- * ligne du texte, pas du haut du titre. Sur téléphone, une seule colonne dans
- * l'ordre du document : titre, texte, compétences.
+/**
+ * Une section de compétences : le texte à gauche, les compétences (le contenu
+ * du composant) à droite.
+ *
+ * Le texte est plus court qu'elles. Sur grand écran, il reste donc à côté
+ * pendant qu'elles défilent, au lieu de laisser un vide sous lui.
  */
-const textColumn = reverse ? "lg:col-start-2" : "lg:col-start-1";
-const skillsColumn = reverse ? "lg:col-start-1" : "lg:col-start-2";
+const { id, title, lead, paragraphs, joined } = Astro.props;
 ---
 
-<Section id={id} aria-labelledby={`${id}-title`}>
-  <div class="grid items-start lg:grid-cols-2 lg:gap-x-20">
-    <div class:list={["lg:row-start-1", textColumn]}>
+<Section id={id} joined={joined} aria-labelledby={`${id}-title`}>
+  <div class="grid grid-cols-1 items-start gap-y-10 lg:grid-cols-2 lg:gap-x-20">
+    <div class="lg:sticky lg:top-24">
       <SectionHeading headingId={`${id}-title`} title={title} chrome />
-    </div>
 
-    <div class:list={["lg:row-start-2", textColumn]}>
-      <div class="mt-6 text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
+      <div class="mt-6 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
         <p>{lead}</p>
         <ReadMore class="mt-3">
           <div class="flex flex-col gap-4">
@@ -48,35 +38,8 @@ const skillsColumn = reverse ? "lg:col-start-1" : "lg:col-start-2";
       </div>
     </div>
 
-    {/* `lg:mt-6` : la même marge que le texte. */}
-    <div class:list={["mt-10 lg:row-start-2 lg:mt-6", skillsColumn]}>
-      {
-        groups ? (
-          <div class="mx-auto flex max-w-lg flex-col gap-6 sm:gap-3">
-            {/*
-              Une rangée de quatre par groupe. Sur téléphone, l'intitulé dit ce
-              qui les réunit ; plus large, les rangées se suivent en une seule
-              grille, et l'intitulé ne reste que pour les lecteurs d'écran.
-              Entre 640 et 1023 px, la grille passe sous le texte : `max-w-lg`
-              garde aux tuiles leur taille de grand écran.
-            */}
-            {groups.map((group) => (
-              <div>
-                <h3 class="mb-2 text-xs uppercase tracking-wide text-zinc-500 sm:sr-only">
-                  {group.title}
-                </h3>
-                <ul class="grid grid-cols-4 gap-2 sm:gap-3">
-                  {group.skills.map((skill) => (
-                    <SkillTile skill={skill} />
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <SkillList skills={skills} />
-        )
-      }
+    <div class="lg:pt-2">
+      <slot />
     </div>
   </div>
 </Section>

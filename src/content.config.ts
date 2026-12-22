@@ -1,8 +1,8 @@
 import { glob } from "astro/loaders";
-import { defineCollection, z } from "astro:content";
+import { defineCollection, z, type SchemaContext } from "astro:content";
 
 import { AC_CODES, SAE_CODES } from "./data/pn";
-import { frenchSpacing } from "./lib/typography";
+import { typographic } from "./lib/typography";
 import { COVERS, KINDS } from "./types";
 
 /**
@@ -16,9 +16,9 @@ import { COVERS, KINDS } from "./types";
  * comme dans le corps Markdown (voir src/lib/typography.ts). Sans effet sur
  * l'anglais, qui n'en met pas.
  */
-const text = () => z.string().transform(frenchSpacing);
+const text = () => z.string().transform(typographic);
 
-const schema = z.object({
+const schema = ({ image }: SchemaContext) => z.object({
   title: text(),
   /** Résumé affiché sur les cartes. */
   summary: text(),
@@ -41,11 +41,18 @@ const schema = z.object({
   /** Contexte de réalisation : seul, en binôme, en équipe. */
   team: text().optional(),
   year: z.number().optional(),
+  /** L'année où j'ai repris seul un projet terminé, à côté de `year`. */
+  reworked: z.number().optional(),
   /** Ordre d'affichage (croissant). */
   order: z.number().default(99),
   featured: z.boolean().default(false),
   /** Motif de la couverture sur la carte, identique dans les deux langues. */
   cover: z.enum(COVERS).optional(),
+  /**
+   * La capture qui montre le mieux le projet : elle ouvre la fiche, légendée,
+   * et remplace le motif sur la carte. `alt` la décrit, `caption` s'affiche.
+   */
+  screenshot: z.object({ src: image(), alt: text(), caption: text() }).optional(),
   /**
    * Liens publics du projet, en boutons sous l'en-tête de la fiche : le site
    * en ligne et le dépôt du code. Chacun n'est rendu que s'il est renseigné.

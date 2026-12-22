@@ -1,7 +1,7 @@
 import type { Element, ElementContent } from "hast";
 import type { HastPluginDefinition } from "satteri";
 
-import { frenchSpacing } from "./typography";
+import { typographic } from "./typography";
 
 /** Un paragraphe qui ne contient qu'une image, blancs mis à part. */
 function loneImage(paragraph: Element): Element | undefined {
@@ -38,7 +38,7 @@ export const satteriFigures: HastPluginDefinition = {
         type: "element",
         tagName: "figcaption",
         properties: {},
-        children: [{ type: "text", value: frenchSpacing(title.trim().replace(/'/g, "’")) }],
+        children: [{ type: "text", value: typographic(title.trim()) }],
       };
 
       ctx.replaceNode(node, {

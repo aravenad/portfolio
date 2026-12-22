@@ -17,7 +17,6 @@ const brand = brandStyle(skill);
 
 {/* Un élément de la grille des compétences (Skills.astro). */}
 <li
-  title={skill.label}
   data-glyph-hote
   class="skill-tile surface-lit flex aspect-square flex-col items-center justify-center gap-1.5 rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-800/50 to-zinc-900/60 p-2 text-center sm:gap-2 sm:p-3 transition hover:border-zinc-600 hover:from-zinc-800/80 hover:to-zinc-800/60"
   style={brand}
@@ -42,7 +41,7 @@ const brand = brandStyle(skill);
   {/* Inutile de répéter le nom quand la tuile n'affiche que lui. */}
   {
     (skill.icon || skill.short) && (
-      <span class="text-[0.65rem] leading-tight text-zinc-500 sm:uppercase sm:tracking-wide">
+      <span class="text-xs leading-tight text-zinc-400">
         {skill.label}
       </span>
     )

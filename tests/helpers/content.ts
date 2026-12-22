@@ -1,3 +1,4 @@
+import type { ImageMetadata } from "astro";
 import type { AcCode, SaeCode } from "../../src/data/pn";
 import { COVERS, type Cover, type ProjectKind } from "../../src/types";
 import Content from "./Content.astro";
@@ -13,9 +14,11 @@ export interface FixtureProject {
     status: "termine" | "en-cours" | "a-venir";
     team?: string;
     year?: number;
+    reworked?: number;
     order: number;
     featured: boolean;
     cover?: Cover;
+    screenshot?: { src: ImageMetadata; alt: string; caption: string };
     links: { site?: string; repo?: string };
     demo?: { src: string; caption: string };
     role: string[];

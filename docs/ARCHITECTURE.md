@@ -6,7 +6,7 @@ justifie : ce document n'en donne que la carte.
 
 ## 1. En bref
 
-- **Site statique.** Astro génère 36 pages HTML au build, 18 par langue, plus la page 404.
+- **Site statique.** Astro génère 34 pages HTML au build, 17 par langue, page 404 comprise.
   Aucun serveur, aucune base de données : GitHub Pages sert le dossier `dist/`.
 - **Deux langues, deux thèmes.** Français par défaut, anglais sous `/en/` ;
   thème sombre par défaut, clair sur choix du visiteur (§3 et §4).
@@ -51,8 +51,8 @@ src/content/projects/*.md ─┴─> src/lib/projects.ts ─> sections/ ─> com
 
 | URL (français) | Composant | Contenu |
 | :--- | :--- | :--- |
-| `/` | `Home.astro` | Hero, compétences ×2, parcours, projets mis en avant, contact |
-| `/projects` | `ProjectsListPage.astro` | Première page de la liste (6 projets) |
+| `/` | `Home.astro` | Hero, à propos, projets mis en avant, compétences ×2, parcours, contact |
+| `/projects` | `ProjectsListPage.astro` | Tous les projets, les principaux en plus grand |
 | `/projects/<fichier>` | `ProjectDetail.astro` | Une fiche, son sommaire, les projets voisins |
 
 La version anglaise a les mêmes routes, préfixées par `/en` :
@@ -62,10 +62,13 @@ La version anglaise a les mêmes routes, préfixées par `/en` :
   accueil, projets précédent et suivant.
 - **L'accueil** montre les trois premiers projets `featured: true`, ou les trois
   premiers tout court s'il n'y en a aucun.
-- **Chaque carte projet a une couverture** (`ProjectCover.astro`) : un cadrage
-  de la matière du haut de page, sous un motif au trait choisi par `cover`.
-  Pas de capture d'écran : les projets sont trop anciens pour en avoir, et une
-  capture jurerait avec la direction artistique.
+- **Chaque carte projet a une couverture** (`ProjectCover.astro`) : la capture
+  de la fiche (`screenshot`) ou l'image d'attente de sa démo, presque
+  monochrome au repos, en couleurs au survol. Sans image, un cadrage de la
+  matière du haut de page, sous un motif au trait choisi par `cover`.
+- **La liste met en avant ses premières cartes**, à deux par rangée au lieu de
+  trois. `wideCount` (`src/lib/projects.ts`) en choisit le nombre pour que la
+  dernière rangée soit toujours pleine.
 - **Une fiche suit la grille du PPP** : `role` en tête, pour qu'un recruteur le
   lise d'abord, puis le corps Markdown (contexte, objectifs, réalisation,
   résultats), les compétences du PN et `learned`, rendus par
@@ -73,7 +76,9 @@ La version anglaise a les mêmes routes, préfixées par `/en` :
   décisions et résultats, sans le détail des comptes. La fiche
   n'écrit que ses codes de SAÉ et d'AC ; `src/data/pn.ts` en donne les
   intitulés, `src/lib/competences.ts` range les AC par compétence et niveau, et
-  `ProjectCompetences.astro` les affiche.
+  `ProjectCompetences.astro` les affiche, le détail des niveaux et des AC
+  replié. `screenshot` ouvre la fiche avant « Mon rôle », et `reworked` ajoute
+  à l'année celle où le projet a été repris.
 - **Une fiche peut avoir une démo jouable** (`demo`, voir plus bas), montrée
   sous l'en-tête de la fiche par `ProjectDemo.astro`.
 - **Le site vit à la racine de son domaine** (`damien-aravena.fr`, sans
@@ -92,6 +97,11 @@ La version anglaise a les mêmes routes, préfixées par `/en` :
   composant de `components/pages/`, qui s'adapte.
 - **Les textes de l'interface** sont dans `src/data/ui.ts`, un dictionnaire par
   langue de forme identique : un texte oublié dans une langue arrête le build.
+- **La typographie se règle au build** (`src/lib/typography.ts`) : apostrophes
+  courbes et espaces insécables du français. Les textes s'écrivent donc avec
+  l'apostrophe et l'espace du clavier, dans les données comme dans les fiches.
+- **Les textes sont en langue simple** : 25 mots par phrase au plus, une idée
+  par phrase, la voix active, un seul mot par notion, ni slogan ni morale.
 - **Les contenus longs** ont leur version anglaise à côté de la française :
   `navLinksEn`, `softSkillsEn`, `experiencesEn`, `educationEn`, et les fiches de
   `src/content/projects/en/`, sous le même nom de fichier. Les tests vérifient
@@ -230,11 +240,10 @@ titre de l'accueil entre mot par mot, du flou au net (`.blur-word`), en CSS
 seul ; le reste du gabarit monte en fondu (`.page-enter`).
 
 **Textes longs repliés.** Sur l'accueil, À propos et les deux sections de
-compétences n'ouvrent qu'un chapeau (`lead` dans `ui.ts`) ; leurs paragraphes
-passent dans un repli « En savoir plus »
-(`ui/ReadMore.astro`, un `<details>` natif : sans script, et la recherche du
-navigateur le déplie). De même pour le détail des postes d'une entrée du
-parcours.
+compétences n'ouvrent qu'un chapeau (`lead` dans `ui.ts`) ; la suite passe dans
+un repli (`ui/ReadMore.astro`, un `<details>` natif : sans script, et la
+recherche du navigateur le déplie). De même pour le détail des postes d'une
+entrée du parcours et celui des apprentissages d'une fiche.
 
 **Trame de glyphes.** `ui/GlyphField.astro` recompose la matière en glyphes
 ASCII (rampe ` ·:+×xX#`, tramage de Bayer 4×4, IBM Plex Mono) sur un canvas.
@@ -318,7 +327,7 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 | Je veux… | Je fais… |
 | :--- | :--- |
 | **Ajouter un projet** | Prendre modèle sur les fiches de Musigma en [français](../src/content/projects/musigma.md) et en [anglais](../src/content/projects/en/musigma.md). Garder le même nom de fichier dans les deux langues, car il détermine l'URL. Choisir un `order` libre et un `teaser` de 70 caractères maximum pour chaque langue : c'est lui que montrent les cartes, le `summary` ouvrant la fiche. |
-| **Ajouter une compétence** | Une entrée dans `src/data/skills.ts` (technique : une seule liste ; transversale : `softSkills` et `softSkillsEn`, au même rang). Les tuiles techniques vont par rangées de quatre, chacune sous un intitulé (`GROUPS` dans `skills.ts`, `skills.technical.groups` dans `ui.ts`) : les tests refusent une rangée incomplète. Une couleur de marque trop sombre fait échouer les tests : l'éclaircir, comme indiqué en tête du fichier. Une couleur quasi blanche, ou trop pâle pour la tuile claire comme le jaune de JavaScript, demande en plus `colorLight` pour le thème clair. |
+| **Ajouter une compétence** | Une entrée dans `src/data/skills.ts` (technique : une seule liste ; transversale : `softSkills` et `softSkillsEn`, au même rang). Une technique web principale est une tuile (`mainSkills`, par rangées pleines de quatre) ; les autres vont dans une liste de `otherGroups`, dont l'intitulé est dans `ui.ts` (`skills.technical.groups`). Une transversale cite le projet qui la prouve (`project`). Une couleur de marque trop sombre fait échouer les tests : l'éclaircir, comme indiqué en tête du fichier. Une couleur quasi blanche, ou trop pâle pour la tuile claire comme le jaune de JavaScript, demande en plus `colorLight` pour le thème clair. |
 | **Ajouter une expérience** | Une entrée dans `experiences` (ou `education`) et sa traduction au même rang dans `experiencesEn` (ou `educationEn`), dans `src/data/career.ts`. Les formats de période sont décrits en tête du fichier. Les tests comparent les années. |
 | **Modifier un texte de l'interface** | `src/data/ui.ts`, dans les deux langues. |
 | **Ajouter une section à l'accueil** | Un composant dans `sections/` basé sur `ui/Section.astro` avec un `id`, ses textes dans `ui.ts`, placé dans `components/pages/Home.astro`. Pour un lien dans la barre : l'ajouter dans `navLinks` et `navLinksEn` (`src/data/site.ts`), dans l'ordre des sections. |
@@ -336,10 +345,11 @@ En CI, `PLAYWRIGHT_PREBUILT=1` lui fait réutiliser le dossier `dist/` du build.
 Pour une capture légendée, placer le WebP dans `src/assets/projects/<nom>/`.
 Dans la fiche, écrire l'image seule sur sa ligne, avec une description et
 un titre. La fiche anglaise se trouve un niveau plus bas, donc son chemin
-commence par `../../../assets/`.
+commence par `../../../assets/`. Pour en faire la couverture du projet, la
+déclarer plutôt dans l'en-tête, avec `screenshot` (`src`, `alt`, `caption`).
 
 ```md
-![Accueil de Dauphinéo avec la barre de recherche.](../../assets/projects/dauphineo/accueil-fr.webp "La page d'accueil de la démonstration.")
+![Les 46 sites de Dauphinéo, triés par note.](../../assets/projects/dauphineo/explorer-fr.webp "Les 46 sites, triés par note moyenne.")
 ```
 
 Pour un logo de compétence absent de Simple Icons, déposer le SVG dans

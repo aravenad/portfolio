@@ -1,6 +1,6 @@
 ---
 title: "Open Food Facts and the Nutri-Score"
-summary: "Cleaning the Open Food Facts database in PostgreSQL, statistical analysis in R and a report in English about the Nutri-Score."
+summary: "We cleaned the Open Food Facts database in PostgreSQL, analyzed its data in R and wrote a report in English about the Nutri-Score."
 teaser: "Cleaning Open Food Facts data and analyzing the Nutri-Score in R."
 tags: ["PostgreSQL", "SQL", "R", "R Markdown"]
 kind: "database"
@@ -10,7 +10,7 @@ year: 2024
 order: 9
 cover: chart
 role:
-  - "All the work done together: psql exploration and cleaning script, statistics and charts in R, report in English and project framing."
+  - "We did everything together: psql exploration and cleaning script, statistics and charts in R, report in English and project framing."
 sae: ["2.04"]
 ac: ["AC14.01", "AC14.02"]
 learned:
@@ -23,12 +23,14 @@ learned:
 
 ## Context
 
-SAÉ 2.04 in the first year of my BUT, "Using a database", done in pairs from
-April 2 to 9, 2024, at the crossroads of databases, statistics and English.
-The scenario: an open-data association wants to inform consumers about the
-Nutri-Score. The data came from Open Food Facts, a crowd-sourced database, and
-so a messy one: over 3 million rows, about 7 GiB, queried in PostgreSQL with a
-specific question for each pair.
+This first-year BUT project is SAÉ 2.04, "Using a database". We did it in
+pairs from April 2 to 9, 2024. It mixed databases, statistics and English. In
+the scenario, an open-data association wants to inform consumers about the
+Nutri-Score.
+
+The data came from Open Food Facts. Contributors fill in this database, and it
+is messy. It had over 3 million rows, about 7 GiB. We queried it in
+PostgreSQL. Each pair had to answer a specific question.
 
 ## Goals
 
@@ -42,32 +44,30 @@ specific question for each pair.
 
 ### Phase 1: exploration and cleaning
 
-SQL queries first explored the useful fields, a few rows at a time. Cleaning
-removed duplicates and impossible values, and checked barcodes and nutritional
-values; added fields, such as organic or vegan, made the analysis simpler. The
-selected data went through temporary tables before the CSV export.
+We first explored the useful fields with SQL queries, a few rows at a time. We
+removed duplicates and impossible values. We checked barcodes and nutritional
+values. We added fields, such as organic or vegan, to simplify the analysis.
+The selected data went through temporary tables before the CSV export.
 
 ### Phase 2: statistics
 
-Simple statistics described the variables and brought out the outliers, then
-charts and tables answered the question, in the Nutri-Score colors. Everything
-was put together as a PDF with R Markdown.
+Simple statistics described the variables and showed the outliers. Charts and
+tables then answered the question, in the Nutri-Score colors. We put
+everything together as a PDF with R Markdown.
 
 ### Phase 3: report in English
 
-The report introduced the Nutri-Score, the products studied and the outline,
-then announced each chart before interpreting it, with the vocabulary suited
-to each kind of chart.
+The report introduced the Nutri-Score, the products studied and the outline.
+It announced each chart, then interpreted it with the right vocabulary.
 
 ### Project management
 
-Analyzing the brief brought out the constraints, of time, resources and
-technology, then the risks they created. Each risk was scored by criticality,
-impact times likelihood, and given a preventive or corrective measure.
+We listed the constraints of time, resources and technology, then the risks
+they created. We scored each risk by multiplying its impact by its likelihood.
+Each one had a preventive or corrective measure.
 
 ## Results
 
-In one week, the project covered the whole chain of a data study, from a raw
-database of several million rows to a report in English. It showed me how much
-cleaning shapes everything else: without it, the charts tell of trends that
-don't exist.
+In one week, we went from a raw database of several million rows to a report
+in English. Cleaning shapes everything else. Without it, the charts show
+trends that do not exist.

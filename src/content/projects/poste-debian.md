@@ -1,7 +1,7 @@
 ---
 title: "Poste de développement sous Debian"
-summary: "Installation et configuration complète d'un poste de développement sous Debian, du système aux outils."
-teaser: "Installation et configuration d'un poste de travail Debian."
+summary: "J'ai installé et configuré un poste de développement complet sous Debian, du système aux outils."
+teaser: "Un poste de développement Debian, installé du système aux outils."
 tags: ["Linux", "Debian", "KDE Plasma", "JDK", "Git", "NetBeans"]
 kind: "systems"
 status: "termine"
@@ -15,9 +15,9 @@ ac: ["AC13.02", "AC13.03"]
 
 ## Contexte
 
-Projet individuel de BUT Informatique : installer et configurer un poste de
-travail Debian pour le développement logiciel, du système d'exploitation aux
-outils de développement.
+Ce projet individuel de BUT consistait à préparer un poste de travail Debian
+pour le développement logiciel. J'ai installé et configuré le système, puis
+les outils.
 
 ## Objectifs
 
@@ -29,25 +29,25 @@ outils de développement.
 
 ### Installation du système
 
-Image de Debian vérifiée avec `sha512sum`, machine virtuelle créée, puis
-installation : comptes, partitionnement, paquets essentiels et bureau
-KDE/Plasma.
+J'ai vérifié l'image de Debian avec `sha512sum` et créé une machine virtuelle.
+J'ai ensuite installé le système : comptes, partitionnement, paquets
+essentiels et bureau KDE/Plasma.
 
 ### Amélioration du système
 
-`apt` configuré pour les mises à jour et `sudo` pour l'administration ;
-`snapd` et `flatpak` élargissent les sources de logiciels, puis les paquets
-inutiles sont retirés.
+J'ai configuré `apt` pour les mises à jour et `sudo` pour l'administration.
+J'ai ajouté `snapd` et `flatpak` pour accéder à plus de logiciels. J'ai retiré
+les paquets inutiles.
 
 ### Outils de développement
 
-JDK et Git installés par `apt`, chacun vérifié ; NetBeans installé selon trois
-méthodes, archive, snap et flatpak, pour les comparer, avec des liens
-symboliques pour simplifier l'usage des outils.
+J'ai installé le JDK et Git avec `apt`, puis vérifié chacun. J'ai installé
+NetBeans de trois façons pour les comparer : archive, snap et flatpak. J'ai
+créé des liens symboliques pour lancer les outils plus facilement.
 
 ## Résultats
 
-Le poste est opérationnel, avec KDE/Plasma, le JDK, Git et NetBeans. Le projet
-m'a appris l'installation d'un système Linux, la gestion des paquets et la
-configuration d'outils de développement. L'étape suivante serait d'automatiser
-ces installations par un script.
+Le poste fonctionne, avec KDE/Plasma, le JDK, Git et NetBeans. J'ai appris à
+installer un système Linux, à gérer ses paquets et à configurer des outils de
+développement. L'étape suivante serait d'automatiser ces installations avec un
+script.

@@ -28,6 +28,7 @@ const folder = url(src);
 ---
 
 <figure
+  id="demo"
   data-demo
   data-demo-src={folder}
   data-demo-lang={lang}
@@ -36,7 +37,7 @@ const folder = url(src);
   data-demo-stopped={t.projects.demo.stopped}
   data-demo-solved={t.projects.demo.solved}
   aria-label={t.projects.demo.label}
-  class="group mt-10 flow-root max-w-3xl @container sm:mt-14"
+  class="group mt-10 flow-root max-w-3xl scroll-mt-20 @container sm:mt-14"
 >
   <div
     data-demo-stage
@@ -53,7 +54,7 @@ const folder = url(src);
     <a
       href={demoUrl(folder, lang)}
       data-demo-play
-      class="absolute inset-0 flex items-center justify-center group-data-[state=ready]:hidden"
+      class="absolute inset-0 flex items-end justify-center pb-8 group-data-[state=ready]:hidden"
     >
       <span
         class:list={[

@@ -5,12 +5,15 @@ import Contact from "../sections/Contact.astro";
 import Hero from "../sections/Hero.astro";
 import ProjectsPreview from "../sections/ProjectsPreview.astro";
 import Skills from "../sections/Skills.astro";
+import SkillGroups from "../ui/SkillGroups.astro";
+import SkillList from "../ui/SkillList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { softSkills, softSkillsEn, technicalGroups } from "../../data/skills";
+import { softSkills, softSkillsEn } from "../../data/skills";
 import { internship } from "../../data/internship";
 import { site } from "../../data/site";
 import { useTranslations } from "../../data/ui";
 import { getLang, localized } from "../../lib/i18n";
+import { getListedProjects } from "../../lib/projects";
 
 /**
  * L'accueil, dans la langue de l'URL. Rendu par src/pages/index.astro et
@@ -18,6 +21,7 @@ import { getLang, localized } from "../../lib/i18n";
  */
 const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
+const playable = (await getListedProjects(lang)).find((project) => project.data.demo);
 ---
 
 {/*
@@ -31,33 +35,34 @@ const t = useTranslations(lang);
     name={site.name}
     description={t.hero.description}
     availability={internship.open ? t.hero.availability : undefined}
+    playable={playable}
   />
 
   <About />
+
+  {/* Les projets, la preuve de tout le reste, avant les compétences et le parcours. */}
+  <ProjectsPreview />
 
   <Skills
     id="skills"
     title={t.skills.technical.title}
     lead={t.skills.technical.lead}
     paragraphs={t.skills.technical.paragraphs}
-    groups={technicalGroups.map((skills, index) => ({
-      title: t.skills.technical.groups[index],
-      skills,
-    }))}
-  />
+  >
+    <SkillGroups />
+  </Skills>
 
   <Skills
     id="soft-skills"
     title={t.skills.soft.title}
     lead={t.skills.soft.lead}
     paragraphs={t.skills.soft.paragraphs}
-    skills={localized(lang, { fr: softSkills, en: softSkillsEn })}
-    reverse
-  />
+    joined
+  >
+    <SkillList skills={localized(lang, { fr: softSkills, en: softSkillsEn })} />
+  </Skills>
 
   <Career />
-
-  <ProjectsPreview />
 
   <Contact />
 </BaseLayout>

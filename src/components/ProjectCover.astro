@@ -1,20 +1,27 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import type { Cover } from "../types";
 
 interface Props {
   cover?: Cover;
+  /** Une image du projet, à la place du motif. */
+  image?: ImageMetadata | string;
   class?: string;
 }
 
-const { cover, class: className } = Astro.props;
+const { cover, image, class: className } = Astro.props;
 
 /*
- * La couverture d'une carte projet. Pas de capture d'écran : les projets sont
- * anciens, et une capture aurait juré avec le reste du site. À la place, la
- * matière métallique du haut de page (`.project-cover` dans global.css), cadrée
- * différemment pour chaque motif et tramée en glyphes (ui/GlyphField.astro),
- * sous un dessin au trait qui dit de quoi parle le projet : un diagramme de
- * classes, un schéma de base, une fenêtre de navigateur…
+ * La couverture d'une carte projet. Une image du projet s'il y en a une : la
+ * capture de sa fiche, ou l'image d'attente de sa démo. Ses couleurs sont
+ * retenues au repos et reviennent au survol (`.cover-image`, global.css), comme
+ * celles des logos.
+ *
+ * Sinon, la matière métallique du haut de page (`.project-cover` dans
+ * global.css), cadrée différemment pour chaque motif et tramée en glyphes
+ * (ui/GlyphField.astro), sous un dessin au trait qui dit de quoi parle le
+ * projet : un diagramme de classes, un schéma de base, un téléphone…
  *
  * Le dessin est décoratif : le titre de la carte, juste dessous, dit déjà tout.
  * Il suit `currentColor`, donc les deux thèmes sans règle à part ; le seul
@@ -35,18 +42,34 @@ const framing: Record<Cover, string> = {
   calendar: "--cover-x: 62%; --cover-y: 78%",
   cube: "--cover-x: 40%; --cover-y: 44%",
   map: "--cover-x: 90%; --cover-y: 24%",
+  phone: "--cover-x: 28%; --cover-y: 58%",
 };
+
+// Au format de la carte (8:5), la capture tient entière. La vignette du
+// téléphone, étroite, en garde le côté gauche, où est le logo du site ; l'image
+// d'attente d'une démo, elle, se cadre sur son sujet.
+const picture = [
+  "cover-image absolute inset-0 size-full object-cover",
+  typeof image === "string" ? "object-[50%_55%]" : "object-left",
+];
 ---
 
 <div
   aria-hidden="true"
-  class:list={["project-cover relative overflow-hidden border-zinc-800", className]}
-  style={cover ? framing[cover] : undefined}
+  class:list={[!image && "project-cover", "relative overflow-hidden border-zinc-800", className]}
+  style={cover && !image ? framing[cover] : undefined}
 >
-  {/* La matière tramée en glyphes, peinte par GlyphField.astro. */}
-  <canvas data-glyph-cover class="glyph-cover"></canvas>
   {
-    cover && (
+    typeof image === "string" ? (
+      <img src={image} alt="" loading="lazy" decoding="async" class:list={picture} />
+    ) : (
+      image && <Image src={image} alt="" widths={[400, 800]} sizes="(width < 40rem) 7rem, 36rem" class:list={picture} />
+    )
+  }
+  {/* La matière tramée en glyphes, peinte par GlyphField.astro. */}
+  {!image && <canvas data-glyph-cover class="glyph-cover" />}
+  {
+    cover && !image && (
       <svg
         viewBox="0 0 320 180"
         fill="none"
@@ -107,6 +130,27 @@ const framing: Record<Cover, string> = {
             <rect x="128" y="98" width="64" height="46" rx="3" />
             <rect x="200" y="98" width="64" height="46" rx="3" />
             <path d="M64 110h40M64 120h28M136 110h40M136 120h32M208 110h40M208 120h24" />
+          </>
+        )}
+
+        {cover === "phone" && (
+          <>
+            <path d="M30 60h64M30 120h54M226 60h64M236 120h54" stroke-dasharray="4 6" class="opacity-50" />
+            <circle cx="24" cy="60" r="5" />
+            <circle cx="24" cy="120" r="5" />
+            <circle cx="296" cy="60" r="5" />
+            <circle cx="296" cy="120" r="5" />
+            <rect x="112" y="10" width="96" height="160" rx="12" class="fill-zinc-950/70" />
+            <path d="M148 20h24" />
+            <rect x="122" y="32" width="76" height="46" rx="4" />
+            <path d="M122 64l22-14 18 10 36-20" class="opacity-50" />
+            <path d={pin(168, 70)} class="fill-zinc-950 text-accent" stroke="currentColor" />
+            <circle cx="168" cy="53" r="3" class="fill-current text-accent" stroke="none" />
+            <rect x="122" y="86" width="76" height="22" rx="4" />
+            <path d="M130 94h34M130 101h50" />
+            <rect x="122" y="114" width="76" height="22" rx="4" />
+            <path d="M130 122h28M130 129h44" />
+            <rect x="122" y="142" width="76" height="18" rx="4" class="opacity-50" />
           </>
         )}
 

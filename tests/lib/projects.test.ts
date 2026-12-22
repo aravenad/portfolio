@@ -15,7 +15,7 @@ vi.mock("astro:content", () => ({
   },
 }));
 
-const { getFeaturedProjects, getListedProjects, getProjects, getProjectHref, getProjectPaths } = await import("../../src/lib/projects");
+const { getFeaturedProjects, getListedProjects, getProjects, getProjectHref, getProjectPaths, projectYears, wideCount } = await import("../../src/lib/projects");
 
 /** Projet minimal : seuls `order` et `featured` comptent pour ces fonctions. */
 function project(id: string, order: number, featured = false) {
@@ -123,4 +123,22 @@ describe("getProjectPaths", () => {
     expect(paths[0].props.previous).toBeUndefined();
     expect(paths[2].props.next).toBeUndefined();
   });
+});
+
+describe("wideCount", () => {
+  it("remplit les rangées de trois après les grandes cartes", () => {
+    for (let total = 0; total <= 15; total++) {
+      const wide = wideCount(total);
+      expect(wide % 2, `${total} projets`).toBe(0);
+      if (total !== 1) expect((total - wide) % 3, `${total} projets`).toBe(0);
+    }
+    expect(wideCount(10)).toBe(4);
+  });
+});
+
+it("projectYears ajoute l'année de la reprise", () => {
+  const phrase = (year: number, reworked: number) => `${year}, repris en ${reworked}`;
+  expect(projectYears({ year: 2024, reworked: 2026 }, phrase)).toBe("2024, repris en 2026");
+  expect(projectYears({ year: 2025 }, phrase)).toBe("2025");
+  expect(projectYears({}, phrase)).toBeUndefined();
 });

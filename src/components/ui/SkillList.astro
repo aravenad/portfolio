@@ -1,31 +1,39 @@
 ---
+import Arrow from "./Arrow.astro";
+import { getLang } from "../../lib/i18n";
+import { getProjectHref, getProjects } from "../../lib/projects";
 import type { Skill } from "../../types";
 
 interface Props {
   skills: Skill[];
 }
 
+/** Des compétences en liste, chacune avec ce qui la prouve et le projet à lire. */
 const { skills } = Astro.props;
+const lang = getLang(Astro.url.pathname);
+const projects = await getProjects(lang);
 ---
 
 <ul class="border-t border-zinc-900">
   {
-    skills.map((skill) => (
-      <li class="group flex flex-col gap-0.5 border-b border-zinc-900 py-3 transition sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-4">
-        <span class="flex items-baseline gap-3 font-medium text-zinc-200">
-          <span
-            aria-hidden="true"
-            class="h-1 w-1 shrink-0 translate-y-[-0.2rem] rounded-full bg-zinc-600 transition group-hover:bg-accent"
-          />
-          {skill.label}
-        </span>
+    skills.map((skill) => {
+      const project = projects.find(({ id }) => id === skill.project);
 
-        {skill.detail && (
-          <span class="pl-4 text-sm text-zinc-500 sm:pl-0 sm:text-right">
-            {skill.detail}
-          </span>
-        )}
-      </li>
-    ))
+      return (
+        <li class="border-b border-zinc-900 py-5">
+          <p class="font-medium text-zinc-100">{skill.label}</p>
+          <p class="mt-1 text-zinc-400">{skill.detail}</p>
+          {project && (
+            <a
+              href={getProjectHref(project, lang)}
+              class="group mt-1 inline-flex min-h-11 items-center gap-2 text-sm text-zinc-300 transition hover:text-accent sm:min-h-8"
+            >
+              {project.data.title}
+              <Arrow class="transition group-hover:translate-x-1" />
+            </a>
+          )}
+        </li>
+      );
+    })
   }
 </ul>

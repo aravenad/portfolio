@@ -1,4 +1,5 @@
 ---
+import ReadMore from "./ui/ReadMore.astro";
 import { usePn, type AcCode, type SaeCode } from "../data/pn";
 import { useTranslations } from "../data/ui";
 import { groupAc } from "../lib/competences";
@@ -12,8 +13,8 @@ interface Props {
 
 /**
  * La rubrique « Compétences mobilisées » d'une fiche, sous son titre, rendue
- * dans le `.prose` de ProjectDetail.astro : la ou les SAÉ du projet, puis
- * chaque compétence, ses niveaux et leurs AC, avec les intitulés du PN.
+ * dans le `.prose` de ProjectDetail.astro : la ou les SAÉ du projet, ses
+ * compétences, puis leurs niveaux et leurs AC, avec les intitulés du PN.
  */
 const { sae, ac, lang } = Astro.props;
 const t = useTranslations(lang);
@@ -31,26 +32,36 @@ const groups = groupAc(ac);
   )
 }
 
-{
-  groups.map(({ competence, levels }) => (
-    <>
-      <h3>{t.projects.competences[competence]}</h3>
-      {levels.map(({ level, codes }) => (
-        <>
-          <p class="pn-level">
-            <strong>{pn.level(level)}</strong> · {pn.levels[competence][level - 1]}
-          </p>
-          <ul class="pn-ac">
-            {codes.map((code) => (
-              <li>
-                {/* L'espace sépare le code de l'intitulé pour les lecteurs d'écran ; la grille l'ignore. */}
-                <span class="pn-code">{code}</span>{" "}
-                <span>{pn.ac[code]}</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      ))}
-    </>
-  ))
-}
+{/*
+  Les compétences d'abord, d'un coup d'œil. Le détail des niveaux et des AC, que
+  lit surtout un enseignant, est replié : il faisait à lui seul plus d'un écran.
+*/}
+<ul>
+  {groups.map(({ competence }) => <li>{t.projects.competences[competence]}</li>)}
+</ul>
+
+<ReadMore label={t.projects.sections.competencesDetail} class="pn-detail">
+  {
+    groups.map(({ competence, levels }) => (
+      <>
+        <h3>{t.projects.competences[competence]}</h3>
+        {levels.map(({ level, codes }) => (
+          <>
+            <p class="pn-level">
+              <strong>{pn.level(level)}</strong> · {pn.levels[competence][level - 1]}
+            </p>
+            <ul class="pn-ac">
+              {codes.map((code) => (
+                <li>
+                  {/* L'espace sépare le code de l'intitulé pour les lecteurs d'écran ; la grille l'ignore. */}
+                  <span class="pn-code">{code}</span>{" "}
+                  <span>{pn.ac[code]}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </>
+    ))
+  }
+</ReadMore>

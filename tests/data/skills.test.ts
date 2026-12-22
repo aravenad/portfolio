@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { technicalGroups, technicalSkills } from "../../src/data/skills";
+import { mainSkills, otherGroups, technicalSkills } from "../../src/data/skills";
 import { useTranslations } from "../../src/data/ui";
 
 /** Luminance relative sRGB, définition WCAG. */
@@ -49,13 +49,13 @@ describe("compétences techniques", () => {
     expect(new Set(labels).size).toBe(labels.length);
   });
 
-  it("range chaque tuile une fois, par rangées pleines de quatre", () => {
+  it("range chaque compétence une fois, les tuiles par rangées pleines de quatre", () => {
     // Une tuile de plus ou de moins laisse une rangée à trous.
-    for (const group of technicalGroups) expect(group).toHaveLength(4);
-    const grouped = technicalGroups.flat().map((skill) => skill.label);
+    expect(mainSkills.length % 4).toBe(0);
+    const grouped = [...mainSkills, ...otherGroups.flat()].map((skill) => skill.label);
     expect(grouped.toSorted()).toEqual(technicalSkills.map((skill) => skill.label).toSorted());
     for (const lang of ["fr", "en"] as const) {
-      expect(useTranslations(lang).skills.technical.groups).toHaveLength(technicalGroups.length);
+      expect(useTranslations(lang).skills.technical.groups).toHaveLength(otherGroups.length);
     }
   });
 

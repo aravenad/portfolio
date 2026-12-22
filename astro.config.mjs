@@ -14,7 +14,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 import { satteri } from '@astrojs/markdown-satteri';
 
-import { satteriFrenchSpacing } from './src/lib/typography.ts';
+import { satteriTypography } from './src/lib/typography.ts';
 
 import { satteriExternalLinks } from './src/lib/external-links.ts';
 
@@ -74,7 +74,7 @@ export default defineConfig({
   // figure légendée (src/lib/figures.ts).
   markdown: {
     processor: satteri({
-      mdastPlugins: [satteriFrenchSpacing],
+      mdastPlugins: [satteriTypography],
       hastPlugins: [satteriExternalLinks, satteriFigures],
     }),
   },
