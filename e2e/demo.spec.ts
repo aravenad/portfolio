@@ -26,6 +26,9 @@ test("ne charge la démo qu'au clic, puis lui donne la place et le clavier", asy
   await expect(iframe).toHaveAttribute("sandbox", "allow-scripts");
   await expect(iframe).toHaveAttribute("src", "/demos/arrow-block/?lang=fr&sound=1&theme=dark");
   await expect(frame(page).locator("canvas")).toBeVisible();
+  // Le tutoriel se passe d'un clic et laisse place au premier niveau.
+  await frame(page).getByRole("button", { name: "Passer le tutoriel" }).click();
+  await expect(frame(page).locator("#lvl")).toHaveText("1/3");
   // Le clavier est dans le jeu : Échap y ouvre la pause.
   await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).toBe("IFRAME");
   await page.keyboard.press("Escape");

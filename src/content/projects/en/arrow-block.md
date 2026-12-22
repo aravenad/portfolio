@@ -87,8 +87,9 @@ script went from 229 to 115 KB compressed.
 
 The camera frames itself. The first version kept turning and sometimes hid the
 playable cubes. The second casts rays through the grid to measure what the
-player sees. It picks the best of 96 views. Across 240 simulated levels,
-rotations drop from 369 to 7.
+player sees. It picks the best of 96 views. Simulated games showed that stones
+pushed it too far back in 168 of the 360 levels. This no longer happens in any
+of them.
 
 ### Balancing
 
@@ -114,8 +115,9 @@ format. The Flutter version does not have the new interface yet.
 ### Demo
 
 The demo on this page is the web version cut down to three levels, followed by
-the infinite mode. It runs in an isolated frame that talks to the page through
-messages. It can also be played with the keyboard.
+the infinite mode. A short tutorial, which can be skipped, first explains how to
+play. It runs in an isolated frame that talks to the page through messages. It
+can also be played with the keyboard.
 
 ## Results
 

@@ -89,8 +89,9 @@ script de la démo est passé de 229 à 115 Ko compressés.
 
 La caméra se cadre seule. La première version tournait sans cesse et cachait
 parfois les cubes jouables. La seconde lance des rayons dans la grille pour
-mesurer ce que le joueur voit. Elle choisit la meilleure vue parmi 96. Sur 240
-niveaux simulés, les rotations passent de 369 à 7.
+mesurer ce que le joueur voit. Elle choisit la meilleure vue parmi 96. Des
+parties simulées ont montré que les pierres la faisaient trop reculer dans 168
+niveaux sur 360. Ce n’est plus le cas dans aucun.
 
 ### Équilibrage
 
@@ -118,9 +119,10 @@ interface.
 
 ### Démo
 
-La démo de cette page est la version web réduite à trois niveaux, suivis du
-mode infini. Elle tourne dans un cadre isolé, qui communique avec la page par
-messages. Elle se joue aussi au clavier.
+La démo de cette page est la version web réduite à trois niveaux, suivis du mode
+infini. Un court tutoriel, que l’on peut passer, explique d’abord comment jouer.
+Elle tourne dans un cadre isolé, qui communique avec la page par messages. Elle
+se joue aussi au clavier.
 
 ## Résultats
 
