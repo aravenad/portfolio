@@ -36,7 +36,7 @@ const title = "text-sm lg:pl-4 font-semibold text-zinc-100";
          * d'alignement. Ce bloc est une cellule de grille, et une cellule est
          * étirée par défaut : il prenait toute la hauteur de la colonne de
          * texte, or un élément aussi haut que son bloc conteneur n'a aucune
-         * course — il ne peut donc jamais coller. Ramené à la hauteur de son
+         * course : il ne peut donc jamais coller. Ramené à la hauteur de son
          * contenu, il retrouve la place de glisser. Le retirer ne casse rien de
          * visible : le sommaire reste au bon endroit, il défile simplement avec
          * le texte.
@@ -55,7 +55,7 @@ const title = "text-sm lg:pl-4 font-semibold text-zinc-100";
       <nav data-toc="compact" aria-label={t.toc.title} class="lg:hidden">
         {/*
           Deux filets plutôt qu'une carte : c'est déjà la façon dont la fiche
-          sépare ses parties — sous l'en-tête, au-dessus des projets voisins —
+          sépare ses parties, sous l'en-tête, au-dessus des projets voisins,
           et un encadré ferait du sommaire un objet à part sur la page. Celui du
           haut est le filet de l'en-tête, contre lequel le sommaire se loge ;
           il n'en pose donc qu'un, en dessous.

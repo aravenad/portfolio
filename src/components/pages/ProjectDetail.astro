@@ -105,7 +105,7 @@ const schema =
         }
 
         {/*
-          Chaque point précède son élément, dans une marge que le bloc rogne à
+          Un filet précède chaque élément, dans une marge que le bloc rogne à
           gauche : au retour à la ligne, il ne reste seul ni en fin ni en début.
         */}
         <div class="mt-5 overflow-hidden text-sm text-zinc-500">
@@ -113,9 +113,7 @@ const schema =
             {
               [t.projects.status[status], t.projects.kinds[kind], ...meta].map((item, index) => (
                 <span class:list={["relative pl-5", index === 0 && (status === "en-cours" ? "text-accent" : "text-zinc-400")]}>
-                  <span aria-hidden="true" class="absolute left-2 text-zinc-700">
-                    ·
-                  </span>
+                  <span aria-hidden="true" class="absolute top-1 left-2.5 h-3 w-px bg-zinc-700"></span>
                   {item}
                 </span>
               ))
@@ -172,7 +170,7 @@ const schema =
 
       {/*
         Le sommaire occupe la marge droite à partir de `lg`, et passe au-dessus
-        du corps de texte en dessous — c'est aussi son ordre dans le document,
+        du corps de texte en dessous : c'est aussi son ordre dans le document,
         donc celui du clavier et des lecteurs d'écran : on sait ce que contient
         la fiche avant d'y entrer.
 

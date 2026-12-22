@@ -403,9 +403,9 @@ request vers `main`, ou à la main (onglet Actions, « Run workflow »).
 - **Actions épinglées par empreinte de commit**, pas par tag (un tag peut être
   déplacé). Dependabot (`.github/dependabot.yml`) propose chaque semaine les
   montées de version des actions et des dépendances npm.
-- **Concurrence** — chaque nouvelle révision annule la vérification précédente
+- **Concurrence** : chaque nouvelle révision annule la vérification précédente
   de la même pull request. Les déploiements se suivent sans s'interrompre.
-- **Ubuntu** — les deux jobs utilisent `ubuntu-26.04`. La CI utilise les
+- **Ubuntu** : les deux jobs utilisent `ubuntu-26.04`. La CI utilise les
   bibliothèques système déjà présentes. Au changement d'image, vérifier
   que Chromium démarre toujours avec `playwright install --only-shell chromium`.
 - **Côté GitHub** : Pages a pour source « GitHub Actions », et l'environnement

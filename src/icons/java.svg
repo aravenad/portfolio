@@ -3,7 +3,7 @@
     Logo Java, repris de devicon (jeu `devicon-plain`, licence MIT).
 
     simple-icons ne publie pas de logo Java : la marque est déposée et le jeu ne
-    la redistribue pas — vérifié, aucune icône `java` parmi ses 3 733.
+    la redistribue pas : aucune icône `java` parmi ses 3 733.
 
     Le tracé d'origine est sur un viewBox de 128. Il a été remis à l'échelle sur
     24, celui de simple-icons, pour que la correction de poids optique de
@@ -11,7 +11,7 @@
     s'applique ici comme aux autres logos au trait.
 
     La mise à l'échelle est exacte : le tracé n'emploie que M/m/C/c/S/s, donc
-    aucun arc, aucun drapeau ni angle à préserver — tout nombre est une longueur.
+    aucun arc, aucun drapeau ni angle à préserver : tout nombre est une longueur.
     Rendus à 600 px, l'original et cette version ne diffèrent sur aucun pixel
     hors anticrénelage de bord.
 

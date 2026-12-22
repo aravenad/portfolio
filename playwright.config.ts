@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * Tests de bout en bout : le site construit, servi à la racine, dans un
- * vrai Chromium. Ils couvrent ce que Vitest ne voit pas — les `<script>` des
+ * vrai Chromium. Ils couvrent ce que Vitest ne voit pas : les `<script>` des
  * composants, qui relient les règles de `src/lib/` au DOM (voir §5 de
  * docs/ARCHITECTURE.md).
  */
@@ -41,7 +41,7 @@ export default defineConfig({
   //
   // `--ignore-lock` garde `astro preview` au premier plan. Sans lui, Astro 7 le
   // passe en arrière-plan quand il se croit lancé par un outil automatisé et
-  // rend la main aussitôt — Playwright croit alors que le serveur est tombé.
+  // rend la main aussitôt : Playwright croit alors que le serveur est tombé.
   webServer: {
     command: process.env.PLAYWRIGHT_PREBUILT === "1" ? preview : `npm run build && ${preview}`,
     url: `http://127.0.0.1:${port}/`,

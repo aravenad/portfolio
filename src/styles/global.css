@@ -283,7 +283,7 @@ body::after {
 
 /*
  * Lettrage chromé. Un dégradé argent découpé par le texte, qui rejoue le reflet
- * des rubans de la bannière. Réservé aux très grands corps — sous ~2rem, les
+ * des rubans de la bannière. Réservé aux très grands corps : sous ~2rem, les
  * bandes du dégradé se lisent comme un défaut de rendu plutôt que comme un
  * reflet, et le contraste s'effondre sur les stops sombres.
  *
@@ -774,7 +774,7 @@ html {
  * Le header est collant sur 4rem : une ancre du sommaire s'arrêterait sinon
  * derrière lui, et le titre visé serait le seul mot que le lecteur ne verrait
  * pas. Même rôle que le `scroll-mt-16` des sections de l'accueil, avec une
- * marge un peu plus large — un titre de chapitre respire mieux que le haut
+ * marge un peu plus large : un titre de chapitre respire mieux que le haut
  * d'une section.
  */
 .prose :is(h2, h3) {

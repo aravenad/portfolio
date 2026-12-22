@@ -21,8 +21,8 @@ function createContainer() {
 }
 
 /**
- * Rend une page entière — `BaseLayout` émet un document complet, `<head>`
- * compris — et renvoie ce document tel quel.
+ * Rend une page entière : `BaseLayout` émet un document complet, `<head>`
+ * compris, et renvoie ce document tel quel.
  */
 export async function renderPage(
   Component: unknown,

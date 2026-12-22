@@ -60,8 +60,8 @@ describe("compétences techniques", () => {
   });
 
   it("garde le logo lisible sur la tuile une fois teinté", () => {
-    // WCAG 1.4.11 : 3:1 pour un objet graphique. Un hex de marque très sombre —
-    // le cas d'OpenJDK, de GitHub ou du marine de Flutter — doit être adapté avant
+    // WCAG 1.4.11 : 3:1 pour un objet graphique. Un hex de marque très sombre,
+    // le cas d'OpenJDK, de GitHub ou du marine de Flutter, doit être adapté avant
     // d'entrer ici, sinon le survol efface le logo au lieu de le révéler.
     for (const skill of technicalSkills) {
       for (const color of [skill.color, skill.color2]) {

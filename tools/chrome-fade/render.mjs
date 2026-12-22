@@ -1,18 +1,18 @@
 /**
  * Rastérise chrome-fade.svg en PNG, fidèlement : c'est Chrome qui dessine le
- * SVG, filtres `feTurbulence` et `feDisplacementMap` compris — ImageMagick et
+ * SVG, filtres `feTurbulence` et `feDisplacementMap` compris : ImageMagick et
  * librsvg ne les rendent pas à l'identique.
  *
  *   node tools/chrome-fade/render.mjs
  *
  * Sortie : src/assets/chrome-fade.webp, blanc et transparence, sans perte, à la
- * taille du viewBox (1600 × 1024) — 104 Ko, contre 174 Ko en PNG pour les mêmes
+ * taille du viewBox (1600 × 1024) : 104 Ko, contre 174 Ko en PNG pour les mêmes
  * pixels. Réduite de moitié, l'image faisait apparaître vingt fois plus de
  * pixels différents du SVG sur la page rendue : la pleine taille reste.
  *
  * Pourquoi une image : un masque SVG est redessiné à chaque palier de zoom.
  * Avec ces deux filtres, sur la surface du haut de page, le zoom au pavé
- * tactile de Firefox saccadait — fond et contenu ensemble.
+ * tactile de Firefox saccadait : fond et contenu ensemble.
  */
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";

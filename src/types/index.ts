@@ -79,7 +79,7 @@ export interface Skill {
   icon?: string;
   /**
    * Logo dessiné au trait plutôt qu'en glyphe plein. Déclenche une correction
-   * de poids optique dans la tuile — voir SkillTile.astro.
+   * de poids optique dans la tuile, voir SkillTile.astro.
    */
   lineArt?: boolean;
   /** Précision affichée à côté du libellé dans la variante liste. */
@@ -91,7 +91,7 @@ export interface Skill {
   /**
    * Seconde couleur de marque, pour les rares logos bicolores. Elle est exposée
    * au logo sous `--logo-accent` au survol ; à lui de décider quelles parties la
-   * prennent. Seul Java s'en sert aujourd'hui — sa vapeur.
+   * prennent. Seul Java s'en sert aujourd'hui : sa vapeur.
    */
   color2?: string;
   /**

@@ -53,7 +53,7 @@ export const technicalSkills: Skill[] = [
   // Même correction que CSS pour le bleu ISO C++ (#00599C), à 2,6:1.
   { label: "C++", icon: "simple-icons:cplusplus", color: "#4083B5" },
   // Logo local (src/icons/java.svg) : simple-icons ne publie pas de logo Java,
-  // la marque étant déposée. Celui-ci vient de devicon, sous licence MIT — voir
+  // la marque étant déposée. Celui-ci vient de devicon, sous licence MIT. Voir
   // l'en-tête du fichier. Comme toutes les tasses Java, c'est un dessin au
   // trait qui ne couvre que 12 % de sa boîte contre 33 à 64 % pour ses
   // voisins : d'où `lineArt`, qui le remonte à 18 %.
@@ -81,11 +81,11 @@ export const technicalSkills: Skill[] = [
     color: "#54C5F8",
     colorLight: "#02569B",
   },
-  // SQL n'a pas de logo — c'est une norme ISO. Le cylindre générique
+  // SQL n'a pas de logo : c'est une norme ISO. Le cylindre générique
   // (src/icons/database.svg) est le seul pictogramme non-marque de la grille,
   // posé pour que cette tuile ne soit plus la seule sans glyphe. Pas de `color`
   // non plus : sans marque, pas de couleur de marque, la tuile ne se teinte donc
-  // pas au survol — `--skill-color` retombe sur `currentColor`.
+  // pas au survol : `--skill-color` retombe sur `currentColor`.
   { label: "SQL", icon: "database" },
   // L'éléphant est un dessin au trait, comme la tasse Java : 19 % d'encre là où
   // le Git et le GitHub de la même rangée en peignent 43 à 46 %. `lineArt` le

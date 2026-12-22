@@ -4,7 +4,7 @@
 
 # Portfolio
 
-**[damien-aravena.fr](https://damien-aravena.fr/)** · [English version](https://damien-aravena.fr/en/)
+**[damien-aravena.fr](https://damien-aravena.fr/)** ([English version](https://damien-aravena.fr/en/))
 
 [![Publication](https://github.com/aravenad/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/aravenad/portfolio/actions/workflows/deploy.yml)
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)

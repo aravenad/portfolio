@@ -103,7 +103,7 @@ const fr = {
       },
       {
         label: "Formation",
-        value: "BUT Informatique, deuxième année · IUT2 Grenoble",
+        value: "BUT Informatique, deuxième année à l'IUT2 Grenoble",
       },
       { label: "Métier visé", value: "Développeur web, et plus largement développeur d'applications" },
       { label: "Mobilité", value: "Grenoble et alentours, en transports en commun" },
@@ -442,7 +442,7 @@ const en = {
       },
       {
         label: "Studies",
-        value: "BUT in computer science, 2nd year · IUT2 Grenoble",
+        value: "BUT in computer science, 2nd year at IUT2 Grenoble",
       },
       { label: "Target role", value: "Web developer, and more broadly application developer" },
       { label: "Location", value: "The Grenoble area, by public transport" },

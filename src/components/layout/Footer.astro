@@ -27,17 +27,13 @@ const pageLink = "inline-flex min-h-11 items-center whitespace-nowrap transition
       Sur téléphone, la ligne ne tient plus : le droit d'auteur d'un côté, les
       liens des pages de l'autre, chacun sur sa ligne. Ces liens vont alors à
       la ligne entre eux, jamais au milieu d'un intitulé, et se séparent par
-      un espace plutôt que par des points : un point resterait sinon seul en
-      bout de ligne.
+      un simple espace, comme sur grand écran.
     */}
     <p class="flex flex-col gap-1 lg:block">
       <span>© {year} {site.author}. {t.footer.rights}</span>
-      <span class="flex flex-wrap gap-x-5 lg:inline">
-        <span aria-hidden="true" class="mx-2 hidden text-zinc-700 lg:inline">·</span>
+      <span class="flex flex-wrap gap-x-5 lg:ml-6 lg:inline-flex">
         <a href={localizedUrl("/sitemap", lang)} class={pageLink}>{t.footer.sitemap}</a>
-        <span aria-hidden="true" class="mx-2 hidden text-zinc-700 lg:inline">·</span>
         <a href={localizedUrl("/legal", lang)} class={pageLink}>{t.footer.legal}</a>
-        <span aria-hidden="true" class="mx-2 hidden text-zinc-700 lg:inline">·</span>
         <a href={localizedUrl("/accessibility", lang)} class={pageLink}>{t.footer.accessibility}</a>
       </span>
     </p>

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 /**
  * `astro:content` est un module virtuel construit au build : hors d'un rendu
  * Astro, il n'a pas de collection à lire. On le remplace par un jeu de projets
- * maîtrisé — ce qui est de toute façon préférable, puisque les tests portent ici
+ * maîtrisé, ce qui est de toute façon préférable, puisque les tests portent ici
  * sur le tri et la sélection, pas sur le contenu réel du dossier.
  */
 const entries = vi.hoisted(() => ({ value: [] as unknown[], collection: "" }));

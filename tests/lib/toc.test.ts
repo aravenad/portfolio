@@ -34,7 +34,7 @@ describe("le défilement d'une fiche, de bout en bout", () => {
    * Les deux fonctions prises ensemble, sur une fiche aux proportions réelles :
    * un long chapeau, des sections plus courtes que la fenêtre, un pied de page
    * ras. C'est le seul test qui voit ce que voit le lecteur, et le seul qui ait
-   * attrapé les deux défauts de la première version — le sommaire éteint
+   * attrapé les deux défauts de la première version : le sommaire éteint
    * pendant le cinquième du défilement, et les dernières entrées jamais
    * atteintes. Vérifié d'abord dans le navigateur sur une vraie fiche, puis
    * figé ici.

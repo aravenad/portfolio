@@ -58,7 +58,7 @@ interface PnLabels {
   /** Intitulé de chaque niveau, du premier au dernier atteint dans le parcours. */
   levels: Record<Competence, readonly string[]>;
   ac: Record<AcCode, string>;
-  /** « SAÉ 1.04 · Création d'une base de données », ou le stage seul. */
+  /** « SAÉ 1.04 : Création d'une base de données », ou le stage seul. */
   sae: (code: SaeCode) => string;
 }
 
@@ -105,8 +105,8 @@ const saeEn: Record<SaeCode, string> = {
 };
 
 /** Le stage n'a pas d'autre code que « STAGE » : son intitulé suffit. */
-const saeLabel = (titles: Record<SaeCode, string>) => (code: SaeCode) =>
-  code.startsWith("STAGE") ? titles[code] : `SAÉ ${code} · ${titles[code]}`;
+const saeLabel = (titles: Record<SaeCode, string>, colon: string) => (code: SaeCode) =>
+  code.startsWith("STAGE") ? titles[code] : `SAÉ ${code}${colon}${titles[code]}`;
 
 const fr: PnLabels = {
   level: (level) => `Niveau ${level}`,
@@ -204,7 +204,7 @@ const fr: PnLabels = {
     "AC36.03": "Guider la conduite du changement informatique au sein d'une organisation",
     "AC36.04": "Accompagner le management de projet informatique",
   },
-  sae: saeLabel(saeFr),
+  sae: saeLabel(saeFr, " : "),
 };
 
 const en: PnLabels = {
@@ -298,7 +298,7 @@ const en: PnLabels = {
     "AC36.03": "Guide IT change management within an organization",
     "AC36.04": "Support IT project management",
   },
-  sae: saeLabel(saeEn),
+  sae: saeLabel(saeEn, ": "),
 };
 
 const pn: Record<Lang, PnLabels> = { fr: withTypography(fr), en: withTypography(en) };

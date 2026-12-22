@@ -48,7 +48,7 @@ const groups = groupAc(ac);
         {levels.map(({ level, codes }) => (
           <>
             <p class="pn-level">
-              <strong>{pn.level(level)}</strong> · {pn.levels[competence][level - 1]}
+              <strong>{pn.level(level)}</strong>{lang === "fr" ? "\u00A0: " : ": "}{pn.levels[competence][level - 1]}
             </p>
             <ul class="pn-ac">
               {codes.map((code) => (

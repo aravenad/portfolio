@@ -115,7 +115,7 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
     {/*
       La matière du fond n'était découverte qu'une fois la feuille de style
       reçue et analysée. Mesuré sur le build, en 4G lente : découverte à 377 ms
-      contre 172 ms pour le CSS — le fond apparaissait visiblement après le
+      contre 172 ms pour le CSS : le fond apparaissait visiblement après le
       texte. La trame ne la lit qu'une fois son script chargé, plus tard encore.
 
       Ce préchargement la rend visible dès le HTML, en parallèle du CSS. C'est
@@ -175,7 +175,7 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
     {/*
       Ce script est volontairement en ligne et bloquant : il doit s'exécuter
       AVANT le premier rendu. Posé dans un module différé, les blocs
-      s'afficheraient puis disparaîtraient pour se révéler — un clignotement pire
+      s'afficheraient puis disparaîtraient pour se révéler : un clignotement pire
       que l'absence d'animation.
 
       Le garde-fou compte autant que le drapeau : si le module qui révèle les
@@ -224,7 +224,7 @@ const ogImage = { src: new URL(url("/og-v6.jpg"), Astro.site), width: 1200, heig
         /*
           `setAttribute` / `hasAttribute` plutôt que `dataset` : une valeur de
           dataset vide est une chaîne vide, donc FAUSSE. Un test `if (!dataset.x)`
-          se déclenche alors même quand le drapeau est posé — c'est ce qui faisait
+          se déclenche alors même quand le drapeau est posé : c'est ce qui faisait
           sortir l'observateur aussitôt et retirer le drapeau à tous les coups.
         */
         const arm = (root) => {

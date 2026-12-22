@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <!--
     Le D reprend le lettrage chromé du hero : un dégradé argent, éclairé depuis
-    le haut à gauche. Les arrêts sont plus contrastés qu'en grand format — à
+    le haut à gauche. Les arrêts sont plus contrastés qu'en grand format, à
     16 px, un dégradé doux se lirait comme un aplat gris.
   -->
   <linearGradient id="chrome" x1="0" y1="0" x2="0.45" y2="1">

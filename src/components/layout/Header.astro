@@ -50,7 +50,7 @@ const switches = [
 <header class="page-enter page-enter-down sticky top-0 z-50">
   {/*
     Le fond flouté est un calque séparé : un élément portant `backdrop-filter`
-    isole ses descendants, et le panneau du menu — s'il était à l'intérieur —
+    isole ses descendants, et le panneau du menu, s'il était à l'intérieur,
     n'aurait plus la page comme arrière-plan à flouter.
   */}
   <div
@@ -525,7 +525,7 @@ const switches = [
    *
    * `scrollTo` est appelé sans `behavior` : il suit alors le `scroll-behavior`
    * de la feuille de style, qui respecte déjà `prefers-reduced-motion`. Le
-   * clavier et le clic du milieu restent intacts — seul le clic simple, sans
+   * clavier et le clic du milieu restent intacts : seul le clic simple, sans
    * modificateur, est détourné.
    */
   (() => {

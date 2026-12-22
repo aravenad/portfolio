@@ -4,7 +4,7 @@ import type { MarkdownHeading } from "astro";
  * Règles du sommaire des fiches projet, isolées du composant qui les affiche.
  *
  * Elles vivent ici pour être vérifiables : la moitié d'entre elles ne s'exécute
- * que dans le navigateur, au défilement, où rien ne signale une erreur — le
+ * que dans le navigateur, au défilement, où rien ne signale une erreur : le
  * mauvais titre est simplement surligné. Deux bugs n'ont été mesurés qu'une
  * fois le défilement rejoué de bout en bout (voir tests/lib/toc.test.ts).
  */
@@ -20,7 +20,7 @@ const READING_LINE = 0.3;
  *
  * Le `h1` est le titre de la fiche, affiché juste au-dessus : le reprendre
  * n'ajouterait qu'un lien vers l'écran courant. Au-delà du `h3`, les entrées
- * deviennent trop nombreuses et trop longues pour une colonne de 15 rem — un
+ * deviennent trop nombreuses et trop longues pour une colonne de 15 rem : un
  * sommaire qui déborde ne se lit plus d'un coup d'œil, et c'est tout ce qu'on
  * lui demande.
  */

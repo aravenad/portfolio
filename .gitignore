@@ -40,7 +40,7 @@ Claude outputs/
 
 # étude de direction artistique du fond métallique : 38 Mo de sources, de
 # rendus et de variantes, dont un GIF de comparaison de 19,6 Mo. Atelier, pas
-# livrable — seuls les fichiers retenus vivent dans src/assets/.
+# livrable : seuls les fichiers retenus vivent dans src/assets/.
 tools/metal-study/
 
 # Tout ce qui sert aux candidatures, hors du site : kit CV (sources HTML,

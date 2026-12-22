@@ -1,5 +1,5 @@
 # Deux écosystèmes à surveiller : les dépendances npm, et les actions du
-# workflow — épinglées par empreinte de commit, donc invisibles autrement.
+# workflow : épinglées par empreinte de commit, donc invisibles autrement.
 version: 2
 updates:
   - package-ecosystem: npm
